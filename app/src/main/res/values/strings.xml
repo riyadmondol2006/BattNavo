@@ -1,0 +1,665 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="app_name" translatable="false">BattNavo</string>
+    <string name="no_value" translatable="false">–</string>
+    <string name="unit_percent">%1$s%%</string>
+    <string name="unit_percent_hour">%1$s%%/h</string>
+    <string name="unit_ma">%1$s mA</string>
+    <string name="unit_mah">%1$s mAh</string>
+    <string name="unit_w">%1$s W</string>
+    <string name="unit_wh">%1$s Wh</string>
+    <string name="unit_v">%1$s V</string>
+    <string name="unit_c">%1$s °C</string>
+    <string name="unit_f">%1$s °F</string>
+    <string name="unit_mhz">%1$s MHz</string>
+    <string name="unit_s">%1$s s</string>
+    <string name="unit_cycles">%1$s cycles</string>
+    <string name="dur_dh">%1$dd %2$dh</string>
+    <string name="dur_hm">%1$dh %2$dm</string>
+    <string name="dur_m">%1$dm</string>
+    <string name="range">%1$s → %2$s</string>
+    <string name="range_levels">%1$s → %2$s in %3$s</string>
+    <string name="since">Since %1$s</string>
+
+    <!-- navigation -->
+    <string name="tab_home">Now</string>
+    <string name="tab_charge">Charge</string>
+    <string name="tab_usage">Usage</string>
+    <string name="tab_health">Health</string>
+    <string name="tab_history">History</string>
+    <string name="settings">Settings</string>
+    <string name="back">Back</string>
+    <string name="more">More options</string>
+    <string name="menu_guide">Setup guide</string>
+    <string name="menu_exit">Exit and stop monitoring</string>
+    <string name="next">Next</string>
+    <string name="start">Start</string>
+    <string name="ok">OK</string>
+    <string name="cancel">Cancel</string>
+    <string name="save">Save</string>
+    <string name="saved">Saved</string>
+    <string name="delete">Delete</string>
+    <string name="dismiss">Dismiss</string>
+    <string name="allow">Allow</string>
+    <string name="granted">Allowed</string>
+    <string name="view">View</string>
+    <string name="less">Show less</string>
+    <string name="show_all">Show all %1$d</string>
+    <string name="try_again">Try again</string>
+    <string name="turn_on">Turn on</string>
+    <string name="grant_access">Open settings</string>
+    <string name="failed">That did not work. Please try again.</string>
+    <string name="hide_tip">Hide this tip</string>
+    <string name="how_it_works">How this works</string>
+    <string name="not_set">Not set</string>
+    <string name="automatic">Automatic</string>
+
+    <!-- measurements -->
+    <string name="current">Current</string>
+    <string name="power">Power</string>
+    <string name="voltage">Voltage</string>
+    <string name="temperature">Temperature</string>
+    <string name="level">Battery level</string>
+    <string name="energy">Energy</string>
+    <string name="total">Total</string>
+    <string name="average">Average</string>
+    <string name="right_now">Right now</string>
+    <string name="screen_on">Screen on</string>
+    <string name="screen_off">Screen off</string>
+    <string name="screen_time">Screen time</string>
+    <string name="deep_sleep">Deep sleep</string>
+    <string name="awake">Awake</string>
+    <string name="use_mixed">Mixed use</string>
+    <string name="not_measured">Not measured</string>
+    <string name="peak_power">Peak power</string>
+    <string name="average_power">Average power</string>
+    <string name="max_temp">Highest temperature</string>
+    <string name="efficiency">Efficiency</string>
+    <string name="estimated">Estimated capacity</string>
+    <string name="design">Design capacity</string>
+    <string name="measuring">Measuring…</string>
+    <string name="status_title">Right now</string>
+    <string name="speed_now">Speed</string>
+
+    <!-- states and status notification -->
+    <string name="state_charging">Charging</string>
+    <string name="state_discharging">On battery</string>
+    <string name="state_full">Full</string>
+    <string name="dial_full">You can unplug now</string>
+    <string name="dial_topping">Still topping up</string>
+    <string name="time_left">%1$s left</string>
+    <string name="time_to">%1$s to %2$s</string>
+    <string name="status_starting">Starting battery monitoring…</string>
+    <string name="status_full">Fully charged</string>
+    <string name="status_charging">%1$s · %2$s to %3$s</string>
+    <string name="status_charging_plain">%1$s · Charging</string>
+    <string name="status_discharging">%1$s · %2$s left</string>
+    <string name="status_detail_charge">Added %1$s (%2$s) in %3$s</string>
+    <string name="status_detail_use">Screen on %1$s · Screen off %2$s · Deep sleep %3$s</string>
+    <string name="channel_status">Battery status</string>
+    <string name="channel_status_min">Battery status (no status bar icon)</string>
+    <string name="channel_charge">Charge alarm</string>
+    <string name="channel_charge_loud">Charge alarm (loud)</string>
+    <string name="channel_charge_quiet">Alerts during quiet hours</string>
+    <string name="channel_warnings">Heat, low battery and drain alerts</string>
+    <string name="channel_updates">App updates</string>
+
+    <!-- alerts -->
+    <string name="alert_target_title">Time to unplug</string>
+    <string name="alert_target_text">Your battery reached %1$s. Unplugging now keeps it healthy for longer.</string>
+    <string name="alert_target_skip">Keep charging this time</string>
+    <string name="alert_full_title">Battery is really full</string>
+    <string name="alert_full_text">Current has stopped flowing into the battery. You can unplug the charger.</string>
+    <string name="alert_hot_title">Battery is getting hot</string>
+    <string name="alert_hot_text">It is at %1$s. Unplug the charger, close heavy apps or move the phone somewhere cooler.</string>
+    <string name="alert_low_title">Battery is low</string>
+    <string name="alert_low_text">%1$s left.</string>
+    <string name="alert_drain_title">Unusual drain while idle</string>
+    <string name="alert_drain_text">The battery is dropping much faster than normal with the screen off. Tap to see what changed.</string>
+
+    <!-- home -->
+    <string name="monitor_off_title">Monitoring is off</string>
+    <string name="monitor_off_text">BattNavo is not measuring your battery, so history and estimates have paused.</string>
+    <string name="monitor_start">Start monitoring</string>
+    <string name="live_title">Live graph</string>
+    <string name="live_note">Values below zero mean the battery is draining.</string>
+    <string name="waiting_unplugged">Current readings start once the sensor has been checked. Unplug the charger for a minute with the screen on.</string>
+    <string name="time_left_title">Time left</string>
+    <string name="time_charge_title">Time to charge</string>
+    <string name="until">Until %1$s</string>
+    <string name="at_this_rate">At this rate</string>
+    <string name="system_estimate">Android expects a full battery in %1$s</string>
+    <string name="based_week">From your last 7 days</string>
+    <string name="rough_note">Still learning how you use your phone, so these are rough</string>
+    <string name="night_title">Last night</string>
+    <string name="night_used">Used</string>
+    <string name="night_rate">Idle drain</string>
+    <string name="night_good">A quiet night. Your phone slept well.</string>
+    <string name="night_ok">Normal idle drain for a phone with notifications on.</string>
+    <string name="night_awake">Something kept your phone awake for much of the night. A stuck sync or a recently installed app is the usual cause.</string>
+    <string name="night_high">Your phone slept, but still used a lot. Weak signal is a common cause; try flight mode or Wi-Fi only overnight.</string>
+    <string name="tools_title">Tools</string>
+    <string name="add_widget">Add home screen widget</string>
+    <string name="add_tile">Add quick settings tile</string>
+    <string name="add_tile_note">Power and temperature in the notification shade</string>
+    <string name="notice_notify_title">Notifications are off</string>
+    <string name="notice_notify_text">The charge alarm cannot reach you without them.</string>
+    <string name="notice_power_title">Allow background use</string>
+    <string name="notice_power_text">Android may pause BattNavo to save power, which leaves holes in your data.</string>
+    <string name="notice_sensor_title">No current readings</string>
+    <string name="notice_sensor_text">This phone does not report battery current. Percentages and times still work, but mA, W and capacity stay empty.</string>
+    <string name="notice_dual_title">Does your phone have two battery cells?</string>
+    <string name="notice_dual_text">Measured capacity is about half of what it should be, which happens when a dual-cell phone reports only one cell.</string>
+    <string name="notice_gap_title">Monitoring was stopped</string>
+    <string name="notice_gap_text">Your phone shut BattNavo down on %1$s for %2$s. A system setting can prevent this.</string>
+    <string name="show_fix">Show me how</string>
+
+    <!-- charge -->
+    <string name="alarm_title">Charge alarm</string>
+    <string name="alarm_slider">Remind me at %1$s</string>
+    <string name="alarm_gain">Wears the battery about %1$s× slower than charging to 100%%</string>
+    <string name="alarm_no_gain">Charging this high wears the battery fastest</string>
+    <string name="alarm_cost">%1$s → %2$s costs %3$s of wear</string>
+    <string name="alarm_off">Turn this on to be reminded to unplug.</string>
+    <string name="alarm_note">Apps cannot stop charging by themselves, so BattNavo reminds you, or switches off a smart plug.</string>
+    <string name="charge_empty_title">No charge recorded yet</string>
+    <string name="charge_empty_text">Plug in your charger. Speed, power, wear and capacity appear here.</string>
+    <string name="charged_title">Charged</string>
+    <string name="charged_last">Last charge</string>
+    <string name="speed_title">Charging speed</string>
+    <string name="wear_title">Battery wear</string>
+    <string name="wear_label">Wear</string>
+    <string name="score">Score</string>
+    <string name="score_of">%1$s / 5</string>
+    <string name="wear_explain">Charging from %1$s to %2$s causes %3$s of wear for %4$s of charge, an efficiency of %5$s. A full 0 to 100%% charge is exactly one cycle at 100%% efficiency. The last percents cost the most, because the battery sits at its highest voltage there.</string>
+    <string name="capacity_title">Capacity in this charge</string>
+    <string name="capacity_note">One charge is only a hint. The Health page combines several.</string>
+    <string name="capacity_wait" formatted="false">Available after charging by 5%.</string>
+    <string name="valid_ok">This charge counts towards battery health.</string>
+    <string name="valid_open">Keep charging. This charge will count once it is long enough.</string>
+    <string name="valid_short">Too short to judge battery health.</string>
+    <string name="valid_no_current">No current readings in this charge.</string>
+    <string name="valid_gap">Monitoring was interrupted during this charge, so it does not count.</string>
+    <string name="valid_high">Unusually high result, ignored for battery health.</string>
+    <string name="valid_low">Unusually low result, ignored for battery health.</string>
+    <string name="valid_excluded">Excluded by you</string>
+    <string name="valid_not_charge">Not a charge.</string>
+    <string name="tip_charger_title">Test a charger or cable</string>
+    <string name="tip_charger">Plug it in, turn the screen off for a few minutes, then look at the screen-off speed. With the screen on, part of the power goes to the display.</string>
+    <string name="tip_chargetime_title">About charging time</string>
+    <string name="tip_chargetime">The estimate starts fresh with every charge, because each charger and cable is different. It settles after the first few percent.</string>
+    <string name="tip_full_title" formatted="false">100% is not always full</string>
+    <string name="tip_full" formatted="false">Many phones show 100% while current still flows. For a true full charge, wait for the “Battery is really full” alert. You can turn it on in Settings.</string>
+
+    <!-- usage -->
+    <string name="usage_empty_title">Nothing recorded yet</string>
+    <string name="usage_empty_text">Unplug your phone and use it for a while. Drain, deep sleep and app usage appear here.</string>
+    <string name="used_title">Used</string>
+    <string name="used_last">Last use on battery</string>
+    <string name="drain_speed_title">Drain speed</string>
+    <string name="drain_speed">Drain speed</string>
+    <string name="sleep_title">Deep sleep</string>
+    <string name="sleep_note">Share of screen-off time spent in the lowest power state</string>
+    <string name="sleep_wait">Turn the screen off for a while to measure this.</string>
+    <string name="sleep_of">%1$s of %2$s screen off</string>
+    <string name="apps_title">Apps</string>
+    <string name="apps_note">Measured while each app was on screen</string>
+    <string name="apps_permission">To split drain between apps, BattNavo needs usage access. App names and times stay on this phone.</string>
+    <string name="apps_wait">Use your phone for a minute and apps will show up here.</string>
+    <string name="battery_used">Battery used</string>
+    <string name="this_session">This session</string>
+    <string name="last_7_days">Last 7 days</string>
+    <string name="on_screen_for">On screen %1$s</string>
+    <string name="average_title">Average drain</string>
+    <string name="average_basis">Based on %1$s in %2$s with the screen on and %3$s in %4$s with it off.</string>
+    <string name="full_battery_title">A full battery lasts</string>
+    <string name="full_battery_note" formatted="false">From 100% to 0% at your average drain</string>
+    <string name="tip_sleep_title">What is deep sleep?</string>
+    <string name="tip_sleep">With the screen off, the processor should be asleep most of the time. If the share is very low, an app may be stuck. Restarting the phone often helps.</string>
+    <string name="tip_units_title">mA, mAh and W</string>
+    <string name="tip_units">mA is how fast charge flows, mAh is how much has flowed. Using 1000 mA for 2 hours takes 2000 mAh. W is power: current times voltage.</string>
+    <string name="tip_estimates_title">How time left is worked out</string>
+    <string name="tip_estimates">BattNavo looks at your last 7 days, separately for screen on and screen off. The more you use your phone on battery, the better it gets.</string>
+
+    <!-- health -->
+    <string name="health_title">Battery health</string>
+    <string name="health_empty" formatted="false">Charge by at least 15% for a first estimate. Charges of 60% or more give a reliable one.</string>
+    <string name="health_provisional">Early estimate: %1$s to %2$s</string>
+    <string name="health_range">Most likely between %1$s and %2$s</string>
+    <string name="confidence_high">High confidence: recent charges agree with each other.</string>
+    <string name="confidence_medium">Medium confidence. A few more long charges will narrow this down.</string>
+    <string name="confidence_low" formatted="false">Low confidence. Try a charge from below 20% to 80% or more.</string>
+    <string name="health_more">More about your battery</string>
+    <string name="set_design">Change design capacity</string>
+    <string name="design_label">Capacity in mAh</string>
+    <string name="design_help">The capacity your battery had when new. Look for the typical value in your phone\'s specifications.</string>
+    <string name="detect">Detect</string>
+    <string name="capacity_time_title">Capacity over time</string>
+    <string name="capacity_time_wait">The chart appears after two charges that count.</string>
+    <string name="legend_average">Average of 5 charges</string>
+    <string name="legend_trend">Trend</string>
+    <string name="this_charge">This charge</string>
+    <string name="average_of_5">Average of 5</string>
+    <string name="loss_year">Loss per year</string>
+    <string name="predicted_on">Expected on %1$s</string>
+    <string name="open_session">Open this charge</string>
+    <string name="wear_chart_title">Wear over time</string>
+    <string name="wear_chart_note">Added up from every charge</string>
+    <string name="wear_wait">Wear adds up here after your first charge.</string>
+    <string name="wear_selected">%1$s: %2$s → %3$s, %4$s</string>
+    <string name="per_day">Cycles per day</string>
+    <string name="last_full_title">Last full charge</string>
+    <string name="last_full_none" formatted="false">No full charge seen yet. Start one from below 15% and leave the charger in until the battery is really full.</string>
+    <string name="last_full_note">A full charge now and then keeps the percentage accurate. Once a month is enough.</string>
+    <string name="tip_health_title">How health is measured</string>
+    <string name="tip_health" formatted="false">BattNavo counts the mAh that flow in while the percentage rises. Long charges say more than short ones, so only charges of 60% or more count and the result is the average of the last five.</string>
+    <string name="span_month">30 days</string>
+    <string name="span_quarter">3 months</string>
+    <string name="span_year">1 year</string>
+    <string name="span_all">All</string>
+    <string name="dual_hint">Shows only half the capacity you expect? Check this.</string>
+
+    <!-- history -->
+    <string name="history_chart_title">Overview</string>
+    <string name="history_empty">Charges and time on battery are listed here.</string>
+    <string name="daily">Daily</string>
+    <string name="weekly">Weekly</string>
+    <string name="monthly">Monthly</string>
+    <string name="week_of">Week of %1$s</string>
+    <string name="filter_all">All</string>
+    <string name="show_excluded">Show excluded</string>
+    <string name="row_capacity">Capacity %1$s</string>
+    <string name="session_charge">Charge</string>
+    <string name="session_use">On battery</string>
+    <string name="session_chart">During this session</string>
+    <string name="exclude">Leave out of battery health</string>
+    <string name="exclude_note">Use this when something went wrong with this charge.</string>
+    <string name="delete_title">Delete this session?</string>
+    <string name="delete_text">Its readings and app usage are deleted too. This cannot be undone.</string>
+    <string name="charger_used">Charger</string>
+    <string name="charger_used_note">Name it to compare your chargers and cables</string>
+    <string name="charger_name">Charger or cable</string>
+
+    <!-- chargers -->
+    <string name="chargers_title">Compare chargers</string>
+    <string name="chargers_note">Find your fastest charger and cable</string>
+    <string name="chargers_how_title">How to compare</string>
+    <string name="chargers_how" formatted="false">Open a charge in History and give the charger a name, like “Desk 65 W” or “Car cable”. BattNavo ranks them by power with the screen off. Start each test at a similar battery level, because charging slows down above 80%.</string>
+
+    <!-- facts -->
+    <string name="facts_title">Battery details</string>
+    <string name="facts_note">Cycle count, age and condition</string>
+    <string name="facts_system">Reported by your phone</string>
+    <string name="facts_system_note">Phones decide how much of this they share</string>
+    <string name="facts_hidden">Hidden</string>
+    <string name="facts_measured">Measured by BattNavo</string>
+    <string name="cycle_count">Charge cycles</string>
+    <string name="system_health">Health</string>
+    <string name="condition">Condition</string>
+    <string name="manufactured">Made on</string>
+    <string name="first_used">First used</string>
+    <string name="technology">Technology</string>
+    <string name="charge_now">Charge inside</string>
+    <string name="cycles_seen">Cycles since install</string>
+    <string name="raw_reading">Raw sensor reading</string>
+    <string name="cond_good">Good</string>
+    <string name="cond_hot">Overheating</string>
+    <string name="cond_cold">Too cold</string>
+    <string name="cond_dead">Dead</string>
+    <string name="cond_voltage">Voltage too high</string>
+    <string name="cond_unknown">Unknown</string>
+    <string name="grant_title">Unlock hidden details</string>
+    <string name="grant_text">Android 14 and newer keep the battery\'s age and health behind a permission that only a computer can grant. Connect your phone with USB debugging on and run:</string>
+    <string name="limit_title">Stop charging automatically</string>
+    <string name="limit_text" formatted="false">Many phones can stop at 80% by themselves. If yours can, the switch is in Android\'s battery settings. It works well together with BattNavo.</string>
+    <string name="open_battery_settings">Open battery settings</string>
+
+    <!-- overlay -->
+    <string name="overlay_title">Floating meter</string>
+    <string name="overlay_note">Live values on top of other apps</string>
+    <string name="overlay_permission">Allow BattNavo to appear on top of other apps to use the floating meter.</string>
+    <string name="overlay_show">Show floating meter</string>
+    <string name="overlay_show_note">Drag it anywhere on the screen</string>
+    <string name="overlay_lock">Lock position</string>
+    <string name="overlay_lock_note">Touches pass through to the app below</string>
+    <string name="overlay_values">Values</string>
+    <string name="overlay_size">Text size</string>
+    <string name="overlay_opacity">Background</string>
+    <string name="overlay_reset">Reset position</string>
+    <string name="metric_time">Time left</string>
+    <string name="metric_cpu">Processor</string>
+    <string name="cpu_title">Processor speed</string>
+    <string name="cpu_note">Current clock speed of each core</string>
+    <string name="cpu_hidden">This phone hides processor speeds from apps.</string>
+    <string name="cpu_core">Core %1$d</string>
+
+    <!-- calibration -->
+    <string name="calibrate_title">Sensor check</string>
+    <string name="calibrate_note">Finds out how your phone reports current</string>
+    <string name="calibrate_sensor">Current sensor</string>
+    <string name="calibrate_text">Phones report battery current in different units and directions. BattNavo watches the sensor for a few seconds to find out which way yours works.</string>
+    <string name="calibrate_unplug">Unplug the charger to begin.</string>
+    <string name="calibrate_running">Reading the sensor. Keep the screen on…</string>
+    <string name="calibrate_done">All set. Your sensor works.</string>
+    <string name="calibrate_failed">This phone does not report battery current. Levels, times and temperature still work.</string>
+    <string name="calibrate_unit">Unit</string>
+    <string name="calibrate_polarity">Direction</string>
+    <string name="calibrate_rate">New value every</string>
+    <string name="calibrate_draw">Drawing now</string>
+    <string name="polarity_standard">Standard</string>
+    <string name="polarity_reversed">Reversed</string>
+    <string name="polarity_unsigned">Not reported</string>
+    <string name="calibrate_manual">Set by hand</string>
+    <string name="calibrate_manual_note">Only needed when the readings look wrong</string>
+    <string name="measure_again">Measure again</string>
+    <string name="dual_title">Two battery cells</string>
+    <string name="dual_note">Turn on if your phone reports only half of the real current.</string>
+    <string name="series_title">Cells are in series</string>
+    <string name="series_note">Halves the voltage. Only for phones that show more than 7 V.</string>
+
+    <!-- settings -->
+    <string name="set_alerts">Alerts</string>
+    <string name="set_alarm_note">Reminds you at %1$s</string>
+    <string name="set_target">Remind me at</string>
+    <string name="set_repeat">Repeat the reminder</string>
+    <string name="repeat_never">Never</string>
+    <string name="set_loud">Loud alarm</string>
+    <string name="set_loud_note">Rings at alarm volume until you unplug or dismiss it</string>
+    <string name="set_full">Really full</string>
+    <string name="set_full_note" formatted="false">When current stops flowing, not just at 100%</string>
+    <string name="set_hot">Hot battery</string>
+    <string name="set_hot_limit">Alert from</string>
+    <string name="set_low">Low battery</string>
+    <string name="set_low_limit">Alert at</string>
+    <string name="set_drain">Unusual idle drain</string>
+    <string name="set_drain_note">When the battery drops much faster than usual with the screen off</string>
+    <string name="set_quiet">Quiet hours</string>
+    <string name="set_quiet_note">Alerts arrive without sound</string>
+    <string name="quiet_from">From</string>
+    <string name="quiet_to">To</string>
+    <string name="set_sound">Sound and vibration</string>
+    <string name="set_sound_note">Opens Android\'s settings for the charge alarm</string>
+    <string name="set_chime">Save the chime</string>
+    <string name="set_chime_note">Adds the BattNavo sound to your notification sounds</string>
+    <string name="chime_saved">Saved to your notification sounds</string>
+    <string name="set_status">Status notification</string>
+    <string name="set_icon">Status bar icon</string>
+    <string name="icon_ring">Ring</string>
+    <string name="icon_percent">Percent</string>
+    <string name="set_details">Show details</string>
+    <string name="set_live">Live update while charging</string>
+    <string name="set_live_note">Shows charging power in the status bar and progress on the lock screen</string>
+    <string name="set_min">Hide the status bar icon</string>
+    <string name="set_min_note">Moves the notification to the silent section</string>
+    <string name="set_lock">Show on lock screen</string>
+    <string name="set_channels">Notification settings</string>
+    <string name="set_channels_note">Opens Android\'s settings for this notification</string>
+    <string name="set_look">Appearance</string>
+    <string name="set_theme">Theme</string>
+    <string name="theme_system">Same as system</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="theme_amoled">Black</string>
+    <string name="set_dynamic">Use wallpaper colors</string>
+    <string name="set_temp">Temperature unit</string>
+    <string name="set_language">Language</string>
+    <string name="set_battery">Battery and measuring</string>
+    <string name="set_measure">Measuring method</string>
+    <string name="measure_counter">Charge counter</string>
+    <string name="measure_current">Current sensor</string>
+    <string name="counter_good">Your phone has a precise charge counter</string>
+    <string name="counter_bad">Your phone\'s charge counter is too coarse</string>
+    <string name="counter_unknown">Still checking your phone\'s charge counter</string>
+    <string name="set_wake">Measure charging precisely</string>
+    <string name="set_wake_note">Keeps the processor awake while charging if your phone has no precise charge counter</string>
+    <string name="set_ignore_high">Ignore very high results</string>
+    <string name="set_ignore_high_note" formatted="false">Skips charges above 125% health</string>
+    <string name="set_ignore_low">Ignore very low results</string>
+    <string name="set_ignore_low_note" formatted="false">Skips charges below 60% health</string>
+    <string name="set_min_delta">Shortest charge that counts</string>
+    <string name="set_data">Data</string>
+    <string name="set_apps">Track app usage</string>
+    <string name="set_apps_note">Needs usage access. Stays on this phone.</string>
+    <string name="set_keep">Keep detailed readings</string>
+    <string name="set_keep_note">Sessions are kept forever. Only the graphs are trimmed.</string>
+    <string name="set_broadcast">Automation events</string>
+    <string name="set_broadcast_note">Sends com.riyadm.BattNavo.EVENT broadcasts for Tasker and similar apps</string>
+    <string name="set_reliable">Reliability</string>
+    <string name="set_power_note">Keeps measurements free of holes</string>
+    <string name="set_oem">Tips for your phone brand</string>
+    <string name="set_oem_note">Opens dontkillmyapp.com</string>
+    <string name="set_gaps">Warn when monitoring was stopped</string>
+    <string name="set_about">About</string>
+    <string name="version">Version %1$s</string>
+    <string name="set_auto_update">Check for updates daily</string>
+    <string name="set_auto_update_note">Asks GitHub for the newest version. Nothing about you or your phone is sent.</string>
+    <string name="set_tips">Show all tips again</string>
+    <string name="set_verbose">Detailed log</string>
+    <string name="set_diagnostics">Share diagnostics</string>
+    <string name="set_diagnostics_note">Creates a report you can review before sending</string>
+    <string name="set_feedback">Send feedback</string>
+    <string name="set_feedback_note">Report a problem or suggest a feature</string>
+    <string name="set_source">Source code</string>
+    <string name="privacy_note">No ads, no accounts, no tracking. Your battery data stays on this phone.</string>
+    <string name="changelog_title">What\'s new</string>
+
+    <!-- backup -->
+    <string name="backup_title">Backup and export</string>
+    <string name="backup_note">Save, restore or open in a spreadsheet</string>
+    <string name="backup_auto">Automatic backup</string>
+    <string name="backup_auto_note">Pick a place once. A cloud folder such as Google Drive works too.</string>
+    <string name="backup_auto_on">Back up automatically</string>
+    <string name="backup_last">Last backup %1$s</string>
+    <string name="backup_every">How often</string>
+    <string name="backup_wifi">Only on Wi-Fi</string>
+    <string name="backup_samples">Include detailed readings</string>
+    <string name="backup_samples_note">Makes the file much larger</string>
+    <string name="backup_manual">Backup file</string>
+    <string name="backup_save">Save a backup now</string>
+    <string name="backup_restore">Restore a backup</string>
+    <string name="backup_restore_note">Adds missing sessions. Nothing on this phone is deleted.</string>
+    <string name="export_title">Export to CSV</string>
+    <string name="export_note">For spreadsheets</string>
+    <string name="export_sessions">Sessions</string>
+    <string name="export_samples">Detailed readings</string>
+
+    <!-- updates -->
+    <string name="update_title">App updates</string>
+    <string name="update_available_title">Version %1$s is available</string>
+    <string name="update_available_text">Tap to see what changed and install it.</string>
+    <string name="update_checking">Checking for updates…</string>
+    <string name="update_current">You have the newest version.</string>
+    <string name="update_checked">Checked %1$s</string>
+    <string name="update_check">Check now</string>
+    <string name="update_size">%1$s MB</string>
+    <string name="update_install">Download and install</string>
+    <string name="update_downloading">Downloading %1$s</string>
+    <string name="update_installing">Installing. Android may ask you to confirm.</string>
+    <string name="update_permission">Allow BattNavo to install apps, then come back and continue.</string>
+    <string name="update_open_page">Open in browser</string>
+    <string name="update_err_offline">Could not reach GitHub. Check your connection.</string>
+    <string name="update_err_none">No published version was found.</string>
+    <string name="update_err_file">The download was damaged, so it was not installed.</string>
+    <string name="update_err_signature">The new version is signed with a different key, so it was not installed.</string>
+    <string name="update_err_install">Android could not install the update.</string>
+
+    <!-- onboarding -->
+    <string name="intro_title">Know your battery</string>
+    <string name="intro_text">BattNavo measures what really flows in and out of your battery, and shows how long it will last.</string>
+    <string name="intro_point_1">See real capacity in mAh, not a guess</string>
+    <string name="intro_point_2">Charge smarter and slow down wear</string>
+    <string name="intro_point_3">Free, no ads, and your data stays on your phone</string>
+    <string name="intro_protect_title">Charge a little less, keep it for longer</string>
+    <string name="intro_protect_text">A battery wears fastest when it is nearly full. Pick a limit and BattNavo reminds you to unplug.</string>
+    <string name="intro_measure_title">Check the sensor</string>
+    <string name="intro_measure_skip">Charging right now? Skip this. BattNavo does the check by itself the next time you unplug.</string>
+    <string name="intro_permissions_title">Let it run</string>
+    <string name="intro_permissions_text">BattNavo needs to stay active to measure. You can change these at any time.</string>
+    <string name="perm_notify">Notifications</string>
+    <string name="perm_notify_text">For the charge alarm and live status</string>
+    <string name="perm_power">Background use</string>
+    <string name="perm_power_text">Keeps measurements free of holes</string>
+    <string name="perm_usage">Usage access (optional)</string>
+    <string name="perm_usage_text">Shows how much battery each app uses</string>
+    <string name="widget_name">Battery status</string>
+    <string name="widget_text">Level, power, temperature and time left</string>
+
+    <!-- home and tools -->
+    <string name="add_alarm_tile">Add alarm switch tile</string>
+    <string name="add_alarm_tile_note">Turns the charge alarm on and off from quick settings</string>
+    <string name="less_of">Decrease: %1$s</string>
+    <string name="more_of">Increase: %1$s</string>
+    <string name="show_more">Show more</string>
+    <string name="not_reported">Not reported</string>
+
+    <!-- alerts -->
+    <string name="alert_cold_title">Battery is very cold</string>
+    <string name="alert_cold_text">It is at %1$s. Charging a cold battery damages it, so let it warm up first.</string>
+    <string name="alert_snooze">Again in %1$s</string>
+    <string name="set_cold">Cold battery</string>
+    <string name="set_cold_note">Charging below freezing causes lasting damage</string>
+    <string name="set_cold_limit">Alert below</string>
+    <string name="set_ring">Ring for</string>
+    <string name="ring_forever">Until dismissed</string>
+    <string name="set_speak">Speak alerts</string>
+    <string name="set_speak_note">Reads each alert aloud, except during quiet hours</string>
+
+    <!-- status icon, unused apps, screen saver -->
+    <string name="icon_two">%1$s and %2$s</string>
+    <string name="set_icon_charging">Show the icon only while charging</string>
+    <string name="set_unused">Keep permissions</string>
+    <string name="set_unused_note">Stops Android from switching BattNavo off when you do not open it for months</string>
+    <string name="dream_title">Charging screen saver</string>
+    <string name="dream_note">Choose BattNavo as your screen saver to see the dial while charging</string>
+    <string name="edge_title">Battery line</string>
+    <string name="edge_note">A thin line along the top edge that shows the level</string>
+
+    <!-- charge -->
+    <string name="power_in">Power into the battery</string>
+    <string name="class_slow">Charging slowly</string>
+    <string name="class_normal">Normal charging</string>
+    <string name="class_fast">Fast charging</string>
+    <string name="class_rapid">Very fast charging</string>
+    <string name="valid_old">Measured with your previous battery.</string>
+
+    <!-- smart plug -->
+    <string name="plug_title">Stop charging with a smart plug</string>
+    <string name="plug_note">Switches the plug off at your limit, no root needed</string>
+    <string name="plug_text">Android does not let apps stop charging. A smart plug can: BattNavo calls an address when your battery reaches the limit, and another one when it runs low.</string>
+    <string name="plug_on">Control my plug</string>
+    <string name="plug_on_note">Switches off at %1$s, the same limit as the charge alarm</string>
+    <string name="plug_permission">Android needs your permission before apps can reach devices on your home network.</string>
+    <string name="plug_off_url">Switch off</string>
+    <string name="plug_off_note">Called when the battery reaches %1$s</string>
+    <string name="plug_on_url">Switch on (optional)</string>
+    <string name="plug_on_url_note">Called when the battery drops to %1$s</string>
+    <string name="plug_address">Address</string>
+    <string name="plug_test">Test now</string>
+    <string name="plug_test_ok">It worked</string>
+    <string name="plug_test_failed">No answer</string>
+    <string name="plug_low">Switch on at</string>
+    <string name="plug_post">Send as POST</string>
+    <string name="plug_post_note">Needed for Home Assistant webhooks</string>
+    <string name="plug_examples">Examples</string>
+
+    <!-- background activity -->
+    <string name="background_title">Background activity</string>
+    <string name="background_note">What drains the battery while you are not looking</string>
+    <string name="background_grant">Android keeps statistics about every app, but shows them only to apps you approve from a computer. Connect your phone with USB debugging on and run these two commands:</string>
+    <string name="background_failed">Your phone did not return any statistics.</string>
+    <string name="background_since">Since the last full charge</string>
+    <string name="background_span">%1$s on battery, measured by Android</string>
+    <string name="background_empty">Nothing here yet.</string>
+    <string name="background_info">Apps that keep the phone awake use power even with the screen off. If one stands out, check its background and sync settings, or uninstall it for a day and compare.</string>
+    <string name="kept_awake">Kept awake</string>
+    <string name="wakelocks">Wakelocks</string>
+    <string name="kernel_wakelocks">Hardware</string>
+    <string name="wakeups">Wake-ups: %1$d</string>
+
+    <!-- earbuds and watch -->
+    <string name="gadgets_title">Earbuds and watch</string>
+    <string name="gadgets_note">Battery level of connected Bluetooth devices</string>
+    <string name="gadgets_permission">Allow access to nearby devices to see the battery level of your headphones, watch and other Bluetooth devices.</string>
+    <string name="gadgets_none">No connected device found. Connect your headphones or watch and they appear here.</string>
+    <string name="gadgets_info">Not every device tells Android its level. Earbuds usually report one value for both sides.</string>
+
+    <!-- charger test -->
+    <string name="test_title">One-minute test</string>
+    <string name="test_note">Compares chargers and cables right away</string>
+    <string name="test_running" tools:ignore="PluralsCandidate">%1$d seconds left. Leave the phone alone for a fair result.</string>
+    <string name="test_plug_in">Plug in the charger you want to test.</string>
+    <string name="test_at">at %1$s</string>
+
+    <!-- usage -->
+    <string name="since_full_title">Since you last charged up</string>
+    <string name="since_full_note">From %1$s on %2$s, short top-ups included</string>
+    <string name="time_passed">Time passed</string>
+    <string name="topped_up">Added</string>
+    <string name="screen_per_full">A full battery gives you about %1$s of screen time</string>
+    <string name="screen_full_short">Screen time per full battery</string>
+    <string name="os_update_title">After the system update</string>
+    <string name="os_update_note">The week before and after %1$s</string>
+    <string name="before">Before</string>
+    <string name="after">After</string>
+
+    <!-- health -->
+    <string name="health_quick">Quick guess from the charge counter: %1$s</string>
+    <string name="verdict_new">Like new</string>
+    <string name="verdict_good">Normal wear, nothing to do</string>
+    <string name="verdict_worn">Worn, but usable</string>
+    <string name="verdict_replace">Time to think about a new battery</string>
+    <string name="replaced_title">I replaced the battery</string>
+    <string name="replaced_note">Measure the new one from scratch and keep the history</string>
+    <string name="replaced_text">Battery health will use only charges from now on. Older sessions stay in your history. You can undo this later.</string>
+    <string name="replaced_since">New battery since %1$s. Tap to undo.</string>
+    <string name="start_fresh">Start fresh</string>
+    <string name="share_report">Share a report</string>
+    <string name="share_report_note">A picture with the key figures, for a warranty claim or a forum</string>
+
+    <!-- history -->
+    <string name="hours_24">24 hours</string>
+    <string name="hours_48">48 hours</string>
+    <string name="show_short">Show short ones</string>
+
+    <!-- widgets -->
+    <string name="widget_style">Widget style</string>
+    <string name="widget_solid">Card</string>
+    <string name="widget_glass">Dark glass</string>
+    <string name="widget_none">None, only text</string>
+    <string name="widget_values_note">Up to three. The first one is shown largest.</string>
+    <string name="widget_level">Large percentage</string>
+    <string name="widget_level_text">Only the level, easy to read</string>
+    <string name="widget_graph">Battery graph</string>
+    <string name="widget_graph_text">The last 24 hours</string>
+    <string name="plug_network">Works only on the Wi-Fi network you are on when you turn this on.</string>
+    <string name="skip_active">Charging past the limit this time</string>
+
+    <plurals name="days_ago">
+        <item quantity="one">%1$d day ago</item>
+        <item quantity="other">%1$d days ago</item>
+    </plurals>
+    <plurals name="health_basis">
+        <item quantity="one">Based on %1$d charge and %2$s measured.</item>
+        <item quantity="other">Based on %1$d charges and %2$s measured.</item>
+    </plurals>
+    <plurals name="charges">
+        <item quantity="one">%1$d charge</item>
+        <item quantity="other">%1$d charges</item>
+    </plurals>
+    <plurals name="restored">
+        <item quantity="one">%1$d session restored</item>
+        <item quantity="other">%1$d sessions restored</item>
+    </plurals>
+
+    <string-array name="changelog_1_0">
+        <item>Live current, power, voltage and temperature with graphs</item>
+        <item>Charge alarm with wear and lifespan estimates</item>
+        <item>Battery health with a confidence range, trend and forecast</item>
+        <item>Drain by screen on, screen off, deep sleep and app</item>
+        <item>Night report, unusual drain and heat alerts</item>
+        <item>Charger comparison, floating meter, widget and quick settings tile</item>
+        <item>Backup, CSV export and built-in updates</item>
+        <item>Smart plug control that really stops charging at your limit</item>
+        <item>Background activity and wakelocks, charger test, and battery levels of earbuds and watches</item>
+    </string-array>
+</resources>

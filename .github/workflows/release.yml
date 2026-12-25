@@ -1,0 +1,116 @@
+name: Build and release
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  # Every push to main gets its own release, so never cancel one that is running.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    permissions:
+      contents: write
+    env:
+      BUILD_NUMBER: ${{ github.run_number }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+
+      - name: Install Android SDK packages
+        run: |
+          set +o pipefail
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.2" "build-tools;37.0.0" > /dev/null
+
+      - name: Test and lint
+        run: ./gradlew testDebugUnitTest lintDebug --console=plain
+
+      - name: Load the signing key
+        id: key
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          missing=()
+          for name in KEYSTORE_BASE64 KEYSTORE_PASSWORD KEY_ALIAS KEY_PASSWORD; do
+            [ -n "${!name}" ] || missing+=("$name")
+          done
+          if [ ${#missing[@]} -gt 0 ]; then
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::No release was published. Missing secrets: ${missing[*]}. Run scripts/setup-signing.sh once to add them."
+            exit 0
+          fi
+          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/release.jks"
+          echo "ready=true" >> "$GITHUB_OUTPUT"
+
+      - name: Build the signed APK
+        if: steps.key.outputs.ready == 'true'
+        env:
+          KEYSTORE_FILE: ${{ runner.temp }}/release.jks
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          # The configuration cache would write the passwords to disk.
+          ./gradlew assembleRelease --no-configuration-cache --console=plain
+          mkdir -p dist
+          cp app/build/outputs/apk/release/app-release.apk "dist/BattNavo-1.0.$BUILD_NUMBER.apk"
+          "$ANDROID_HOME/build-tools/37.0.0/apksigner" verify --print-certs "dist/BattNavo-1.0.$BUILD_NUMBER.apk"
+
+      - name: Check that installed copies can update to this build
+        if: steps.key.outputs.ready == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cert() { "$ANDROID_HOME/build-tools/37.0.0/apksigner" verify --print-certs "$1" 2> /dev/null | sed -n 's/.*certificate SHA-256 digest: //p' | head -n 1; }
+          if gh release view > /dev/null 2>&1; then
+            mkdir -p previous
+            gh release download --pattern '*.apk' --dir previous
+            old=$(cert previous/*.apk)
+            new=$(cert dist/*.apk)
+            if [ -n "$old" ] && [ "$old" != "$new" ]; then
+              echo "::error::This build is signed with a different key than the last release. Restore the original key in the repository secrets."
+              exit 1
+            fi
+          fi
+
+      - name: Publish the release
+        if: steps.key.outputs.ready == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="v1.0.$BUILD_NUMBER"
+          previous=$(git describe --tags --abbrev=0 --match 'v*' 2>/dev/null || true)
+          git log --no-merges --format='- %s' "${previous:+$previous..}HEAD" | head -n 40 > notes.md
+          [ -s notes.md ] || echo "- Maintenance build" > notes.md
+          if gh release view "$tag" > /dev/null 2>&1; then
+            gh release upload "$tag" dist/*.apk --clobber
+          else
+            gh release create "$tag" dist/*.apk --title "BattNavo 1.0.$BUILD_NUMBER" --notes-file notes.md --target "$GITHUB_SHA"
+          fi
+
+      - name: Remove the signing key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/release.jks"

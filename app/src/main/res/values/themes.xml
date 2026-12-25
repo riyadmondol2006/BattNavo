@@ -1,0 +1,12 @@
+<resources>
+    <style name="Theme.BattNavo" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="android:windowBackground">@color/window</item>
+        <item name="colorPrimary">@color/brand</item>
+        <item name="colorAccent">@color/brand</item>
+    </style>
+    <style name="Theme.BattNavo.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/brand_deep</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+        <item name="postSplashScreenTheme">@style/Theme.BattNavo</item>
+    </style>
+</resources>

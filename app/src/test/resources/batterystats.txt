@@ -1,0 +1,100 @@
+Discharge step durations:
+  #0: +21s279ms to 69 (screen-on, power-save-off, device-idle-off)
+  Estimated discharge time remaining: +23m24s414ms
+  Estimated screen on time: 35m 27s 900ms 
+
+Statistics since last charge:
+  System starts: 0, currently on battery: true
+  Estimated battery capacity: 10.0 mAh
+  Last learned battery capacity: 3000 mAh
+  Min learned battery capacity: 3000 mAh
+  Max learned battery capacity: 3000 mAh
+  Time on battery: 2m 14s 997ms (77.3%) realtime, 2m 14s 997ms (100.0%) uptime
+  Time on battery screen off: 38s 612ms (28.6%) realtime, 38s 612ms (28.6%) uptime
+  Time on battery screen doze: 0ms (0.0%)
+  Total run time: 2m 54s 568ms realtime, 2m 54s 568ms uptime
+  Battery time remaining: 23m 24s 414ms 
+  Discharge: 0 mAh
+  Screen off discharge: 0 mAh
+  Screen doze discharge: 0 mAh
+  Screen on discharge: 0 mAh
+  Device light doze discharge: 0 mAh
+  Device deep doze discharge: 0 mAh
+  Start clock time: 2026-12-26-08-35-14
+  Screen on: 1m 36s 385ms (71.4%) 1x, Interactive: 1m 35s 920ms (71.1%)
+  Screen brightnesses:
+    dark 3ms (0.0%)
+
+  Estimated power use (mAh):
+    Capacity: 3000, Computed drain: 1320, actual drain: 1290-1350
+    Global
+      screen: 0.00402 apps: 0.00402 duration: 1m 36s 385ms 
+      cpu: 0.00282 apps: 0.00280
+      audio: 0.000102 apps: 0.000102 duration: 923ms 
+      mobile_radio: 0.000583 [energy consumption] apps: 0 duration: 20s 96ms 
+      sensors: 0.0891 apps: 0.0891
+      gnss: 0.000480 apps: 0.000479
+      wifi: 0.0000242 apps: 0.0000242
+      wakelock: 0.00107 apps: 0.000280 duration: 38s 612ms 
+      idle: 0.00375 apps: 0 duration: 2m 14s 997ms 
+      GPU: 0.000500 apps: 0
+    UID 1000: 0.0811 ( cpu=0.000622 audio=0.000102 (923ms) sensors=0.0804 (1m 36s 423ms) wakelock=0.00000075 (27ms) ) 
+    UID u0a143: 0.00959 bg: 0.00000500 fgs: 0.000280 ( cpu=0.0000840 cpu:bg=0.00000100 cpu:fgs=0.0000830 sensors=0.00876 (10s 517ms) gnss=0.000479 (9s 998ms) gnss:bg=0.00000400 gnss:fgs=0.000197 wakelock=0.000266 (9s 583ms) ) 
+    UID 0: 0.00129 ( cpu=0.000497 wakelock=0.000793 (28s 533ms) ) 
+    UID u0a210: 0.00110 fg: 0.00109 cached: 0.0000100 ( cpu=0.00110 cpu:fg=0.00109 cpu:cached=0.0000100 ) 
+    UID u0a181: 0.000105 ( cpu=0.000105 ) 
+    UID u0a144: 0.0000894 bg: 0.00000100 fgs: 0.0000220 ( cpu=0.0000890 cpu:bg=0.00000100 cpu:fgs=0.0000220 wakelock=0.00000036 (13ms) ) 
+    UID u0a150: 0.0000890 bg: 0.0000230 fgs: 0.0000100 ( cpu=0.0000880 cpu:bg=0.0000230 cpu:fgs=0.0000100 wakelock=0.00000103 (37ms) ) 
+    UID u0a179: 0.0000700 fg: 0.00000100 fgs: 0.0000690 ( cpu=0.0000700 cpu:fg=0.00000100 cpu:fgs=0.0000690 ) 
+    UID u0a137: 0.0000527 ( cpu=0.0000200 wifi=0.0000217 wakelock=0.0000110 (395ms) ) 
+    UID 1036: 0.0000360 ( cpu=0.0000360 ) 
+    UID u0a142: 0.0000320 fgs: 0.00000500 cached: 0.0000270 ( cpu=0.0000320 cpu:fgs=0.00000500 cpu:cached=0.0000270 ) 
+    UID 1041: 0.0000190 ( cpu=0.0000190 ) 
+    UID 1001: 0.00000825 ( cpu=0.00000800 wakelock=0.00000025 (9ms) ) 
+    UID 1046: 0.00000400 ( cpu=0.00000400 ) 
+    UID u0a134: 0.00000400 ( cpu=0.00000400 ) 
+    UID 1010: 0.00000350 ( cpu=0.00000100 wifi=0.00000250 ) 
+    UID 1073: 0.00000300 ( cpu=0.00000300 ) 
+
+  All kernel wake locks:
+  Kernel Wake lock emulator_wake_lock: 38s 614ms (0 times) realtime
+  Kernel Wake lock PowerManagerService.WakeLocks: 10s 81ms (1 times) realtime
+  Kernel Wake lock PowerManagerService.Broadcasts: 59ms (2 times) realtime
+  Kernel Wake lock PowerManagerService.Display: 20ms (1 times) realtime
+  Kernel Wake lock PowerManager.SuspendLockout: 15ms (0 times) realtime
+  Kernel Wake lock : 5ms (8 times) realtime
+
+  All partial wake locks:
+  Wake lock u0a143 CollectionLib-SigCollector: 9s 560ms (1 times) max=10009 actual=10009 realtime
+  Wake lock u0a137 NetworkLocationLocator: 395ms (1 times) max=792 actual=792 realtime
+  Wake lock u0a150 *job*/com.google.android.inputmethod.latin/androidx.work.impl.background.systemjob.SystemJobService: 37ms (1 times) max=89 actual=89 realtime
+  Wake lock 1000 ActivityManager-Sleep: 22ms (1 times) max=43 actual=43 realtime
+  Wake lock u0a168 *job*/com.google.android.apps.photos/.dbprocessor.impl.DatabaseProcessorJobService: 15ms (1 times) max=35 actual=35 realtime
+  Wake lock u0a144 *job*/com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService: 14ms (1 times) max=41 actual=41 realtime
+  Wake lock u0a143 CallbackRunner: 11ms (5 times) max=24 actual=35 realtime
+  Wake lock 1001 *telephony-radio*: 9ms (6 times) max=16 actual=24 realtime
+  Wake lock u0a143 CMWakeLock: 9ms (2 times) max=23 actual=29 realtime
+  Wake lock 1000 *location*:GnssLocationProvider: 3ms (7 times) max=1 actual=7 realtime
+  Wake lock 1000 WifiSuspend: 2ms (1 times) max=6 actual=6 realtime
+  Wake lock u0a143 GCoreFlp: 2ms (4 times) max=1 actual=4 realtime
+  Wake lock u0a137 *telephony-radio* realtime
+  Wake lock u0a143 *alarm* realtime
+  Wake lock u0a143 Wakeful StateMachine: GeofencerStateMachine realtime
+  Wake lock u0a143 PendingIntentClient realtime
+  Wake lock u0a143 *location* realtime
+
+  Resource Power Manager Stats
+    CPU.Idle: 15s 0ms realtime (980 times)
+    Display.On: 15s 0ms realtime (980 times)
+    Display.Off: 15s 0ms realtime (980 times)
+    CPU.Active: 15s 0ms realtime (980 times)
+
+  CPU scaling:  policy0: 1 2 policy1: 1 2 policy2: 1 2 policy3: 1 2
+
+  1000:
+    Wakeup alarm *walarm*:WriteBufferAlarm: 3 times
+    Wake lock ActivityManager-Sleep: 22ms partial (1 times) max=43 actual=43, 22ms background partial (1 times) max=43 realtime
+  u0a143:
+    Wakeup alarm *walarm*:com.example, two: 39 times
+  Wake lock u0a77 name: with (odd) parts: 1d 2h 3m 4s 5ms (12 times) max=9 actual=9 realtime
+
