@@ -51,8 +51,8 @@ data class Live(
     val profile: UsageProfile,
     val capacityMah: Double,
     val systemChargeMs: Long?,
-    /** Plugged in, but nothing has flowed for half an hour: the phone is holding a charge limit. */
-    val stalled: Boolean = false,
+    /** Plugged in, but the phone has stopped charging before the battery is full. */
+    val held: Boolean = false,
 ) {
     val full get() = session.fullTime != null
 }
@@ -71,6 +71,7 @@ class Monitor(private val app: App) {
     private var sensor: Triple<CurrentUnit?, CurrentSign, Boolean>? = null
     private var clockTrusted = true
     private var stalledSince = 0L
+    private var pausedSince = 0L
     private val apps = AppUsageTracker(app)
     private var probe = CounterProbe()
     private val mutex = Mutex()
@@ -279,6 +280,7 @@ class Monitor(private val app: App) {
             settledAt = if (step.closed != null) now.elapsedMs + SETTLE else 0
             warmup.clear()
             stalledSince = now.elapsedMs
+            pausedSince = now.elapsedMs
             _trace.value = emptyList()
             probe = CounterProbe()
             lastSampleLevel = -1
@@ -334,7 +336,11 @@ class Monitor(private val app: App) {
         _trace.value = (_trace.value + TracePoint(now.wallMs, now.currentMa, now.powerW, now.tempC, now.voltageMv)).takeLast(180)
         val idle = (smooth?.let { abs(it) } ?: Double.MAX_VALUE) < maxOf(80.0, capacity * 0.02)
         if (!now.charging || !idle || levelMoved) stalledSince = now.elapsedMs
-        _live.value = Live(now, session, smooth ?: now.currentMa, profile, capacity, systemMs, now.elapsedMs - stalledSince > STALL)
+        if (!now.paused) pausedSince = now.elapsedMs
+        // Phones that do not report the pause are noticed once nothing has flowed for a long time.
+        val still = now.elapsedMs - pausedSince >= PAUSE || now.elapsedMs - stalledSince > STALL
+        val held = still && now.charging && now.level < 100 && session.fullTime == null
+        _live.value = Live(now, session, smooth ?: now.currentMa, profile, capacity, systemMs, held)
         val fired = alerts.evaluate(now, session.fullTime != null, idleRate, profile.offPctH, s.alerts)
         saveAlerts()
         return fired
@@ -477,6 +483,8 @@ class Monitor(private val app: App) {
         private const val KEY_ALERTS = "alerts"
         private const val SETTLE = 60_000L
         private const val STALL = 30 * 60_000L
+        /** Chargers renegotiate now and then; a real pause lasts longer. */
+        private const val PAUSE = 15_000L
 
         fun isUnrestricted(context: Context) = context.getSystemService(PowerManager::class.java).isIgnoringBatteryOptimizations(context.packageName)
     }

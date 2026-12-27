@@ -75,6 +75,8 @@
     <string name="status_title">এই মুহূর্তে</string>
     <string name="speed_now">গতি</string>
     <string name="state_charging">চার্জ হচ্ছে</string>
+    <string name="state_held">চার্জ হচ্ছে না</string>
+    <string name="held_note">আপনার ফোন চার্জ থামিয়ে রেখেছে</string>
     <string name="state_discharging">ব্যাটারিতে চলছে</string>
     <string name="state_full">ফুল</string>
     <string name="dial_full">এখন চার্জার খুলতে পারেন</string>

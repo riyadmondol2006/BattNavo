@@ -75,6 +75,8 @@
     <string name="status_title">Jelenleg</string>
     <string name="speed_now">Sebesség</string>
     <string name="state_charging">Töltés</string>
+    <string name="state_held">Nem töltődik</string>
+    <string name="held_note">A telefon szüneteltette a töltést</string>
     <string name="state_discharging">Akkumulátorról</string>
     <string name="state_full">Feltöltve</string>
     <string name="dial_full">Most már lehúzhatja</string>

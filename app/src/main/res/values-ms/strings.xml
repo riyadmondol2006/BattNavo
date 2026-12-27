@@ -75,6 +75,8 @@
     <string name="status_title">Sekarang</string>
     <string name="speed_now">Kelajuan</string>
     <string name="state_charging">Mengecas</string>
+    <string name="state_held">Tidak mengecas</string>
+    <string name="held_note">Dijeda oleh telefon anda</string>
     <string name="state_discharging">Guna bateri</string>
     <string name="state_full">Penuh</string>
     <string name="dial_full">Anda boleh cabut sekarang</string>

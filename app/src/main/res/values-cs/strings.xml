@@ -75,6 +75,8 @@
     <string name="status_title">Právě teď</string>
     <string name="speed_now">Rychlost</string>
     <string name="state_charging">Nabíjí se</string>
+    <string name="state_held">Nenabíjí se</string>
+    <string name="held_note">Telefon nabíjení pozastavil</string>
     <string name="state_discharging">Na baterii</string>
     <string name="state_full">Nabito</string>
     <string name="dial_full">Můžete odpojit</string>

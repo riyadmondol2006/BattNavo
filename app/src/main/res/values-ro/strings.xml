@@ -75,6 +75,8 @@
     <string name="status_title">Chiar acum</string>
     <string name="speed_now">Viteză</string>
     <string name="state_charging">Se încarcă</string>
+    <string name="state_held">Nu se încarcă</string>
+    <string name="held_note">Încărcare întreruptă de telefon</string>
     <string name="state_discharging">Pe baterie</string>
     <string name="state_full">Plină</string>
     <string name="dial_full">Puteți deconecta acum</string>

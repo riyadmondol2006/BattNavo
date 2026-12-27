@@ -86,12 +86,12 @@ internal class Ink(val text: GlanceColor, val soft: GlanceColor, val bar: Glance
 
 internal class Reading(val c: Context, val now: Snapshot, val live: Live?, val s: Settings, val f: Fmt, val style: WidgetStyle) {
     val state: String
-        get() = c.getString(if (live?.full == true) R.string.state_full else if (now.charging) R.string.state_charging else R.string.state_discharging)
+        get() = c.getString(if (live?.full == true) R.string.state_full else if (live?.held == true) R.string.state_held else if (now.charging) R.string.state_charging else R.string.state_discharging)
 
     val left: String?
         get() = live?.let {
             when {
-                it.full -> null
+                it.full || it.held -> null
                 now.charging -> {
                     val goal = if (s.alarmOn && now.level < s.target) s.target else 100
                     Predictor.charge(it.session, now.level, goal, it.smoothMa, now.screenOn, it.capacityMah).mixedMs?.let { ms -> c.getString(R.string.time_to, f.duration(ms), f.pct(goal)) }

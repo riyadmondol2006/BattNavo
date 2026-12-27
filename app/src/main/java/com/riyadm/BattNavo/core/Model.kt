@@ -27,6 +27,8 @@ data class Snapshot(
     val cycleCount: Int? = null,
     val healthCode: Int = 0,
     val technology: String? = null,
+    /** Plugged in, but the phone says it is not charging: it holds a limit of its own, or is too hot or cold. */
+    val paused: Boolean = false,
 ) {
     val charging: Boolean get() = plug != Plug.NONE
     val powerW: Double? get() = currentMa?.let { it * voltageMv / 1_000_000.0 }
@@ -91,8 +93,8 @@ data class Session(
     val levelDelta get() = if (charging) endLevel - startLevel else startLevel - endLevel
     val avgTempC get() = if (activeMs > 0) (tempMsSum / activeMs).toFloat() else maxTempC
     val sleepShare get() = if (offMs > 0) sleepMs.toDouble() / offMs else 0.0
-    /** End of useful time: once full, trickle time no longer counts. */
-    val spanMs get() = (fullTime ?: endTime) - startTime
+    /** Useful time: waiting on the charger, once full or at the phone's own limit, does not count. */
+    val spanMs get() = if (charging) activeMs + gapMs else endTime - startTime
 }
 
 @Serializable

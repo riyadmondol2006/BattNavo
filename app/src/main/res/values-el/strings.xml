@@ -75,6 +75,8 @@
     <string name="status_title">Αυτή τη στιγμή</string>
     <string name="speed_now">Ταχύτητα</string>
     <string name="state_charging">Φορτίζει</string>
+    <string name="state_held">Δεν φορτίζει</string>
+    <string name="held_note">Το τηλέφωνο έκανε παύση της φόρτισης</string>
     <string name="state_discharging">Με μπαταρία</string>
     <string name="state_full">Πλήρης</string>
     <string name="dial_full">Μπορείτε να αποσυνδέσετε</string>

@@ -75,6 +75,8 @@
     <string name="status_title">現在の状態</string>
     <string name="speed_now">速度</string>
     <string name="state_charging">充電中</string>
+    <string name="state_held">充電していません</string>
+    <string name="held_note">スマートフォンが充電を一時停止しています</string>
     <string name="state_discharging">電池使用中</string>
     <string name="state_full">満充電</string>
     <string name="dial_full">充電器を外せます</string>

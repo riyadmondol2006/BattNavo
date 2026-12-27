@@ -75,6 +75,8 @@
     <string name="status_title">Trenutno</string>
     <string name="speed_now">Brzina</string>
     <string name="state_charging">Puni se</string>
+    <string name="state_held">Ne puni se</string>
+    <string name="held_note">Telefon je pauzirao punjenje</string>
     <string name="state_discharging">Na bateriji</string>
     <string name="state_full">Puna</string>
     <string name="dial_full">Možete da isključite</string>

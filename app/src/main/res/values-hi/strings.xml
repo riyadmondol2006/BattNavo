@@ -75,6 +75,8 @@
     <string name="status_title">इस समय</string>
     <string name="speed_now">गति</string>
     <string name="state_charging">चार्ज हो रही है</string>
+    <string name="state_held">चार्ज नहीं हो रही है</string>
+    <string name="held_note">आपके फ़ोन ने चार्जिंग रोक रखी है</string>
     <string name="state_discharging">बैटरी पर</string>
     <string name="state_full">फ़ुल</string>
     <string name="dial_full">अब आप चार्जर निकाल सकते हैं</string>

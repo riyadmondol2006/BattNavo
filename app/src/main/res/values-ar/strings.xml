@@ -75,6 +75,8 @@
     <string name="status_title">الآن</string>
     <string name="speed_now">السرعة</string>
     <string name="state_charging">جارٍ الشحن</string>
+    <string name="state_held">لا يتم الشحن</string>
+    <string name="held_note">أوقفه هاتفك مؤقتًا</string>
     <string name="state_discharging">على البطارية</string>
     <string name="state_full">ممتلئة</string>
     <string name="dial_full">يمكنك فصل الشاحن الآن</string>

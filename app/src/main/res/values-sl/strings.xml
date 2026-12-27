@@ -75,6 +75,8 @@
     <string name="status_title">Trenutno</string>
     <string name="speed_now">Hitrost</string>
     <string name="state_charging">Polnjenje</string>
+    <string name="state_held">Se ne polni</string>
+    <string name="held_note">Telefon je začasno ustavil polnjenje</string>
     <string name="state_discharging">Na bateriji</string>
     <string name="state_full">Polna</string>
     <string name="dial_full">Zdaj lahko izključite</string>

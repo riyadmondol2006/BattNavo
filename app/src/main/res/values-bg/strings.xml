@@ -75,6 +75,8 @@
     <string name="status_title">В момента</string>
     <string name="speed_now">Скорост</string>
     <string name="state_charging">Зарежда се</string>
+    <string name="state_held">Не се зарежда</string>
+    <string name="held_note">Спряно временно от телефона</string>
     <string name="state_discharging">На батерия</string>
     <string name="state_full">Заредена</string>
     <string name="dial_full">Можете да изключите</string>

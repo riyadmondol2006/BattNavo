@@ -88,6 +88,8 @@ class BatteryReader(private val context: Context) {
             cycleCount = cycles(i),
             healthCode = i?.getIntExtra(BatteryManager.EXTRA_HEALTH, 0) ?: 0,
             technology = i?.getStringExtra(BatteryManager.EXTRA_TECHNOLOGY)?.takeIf { it.isNotBlank() },
+            // Some phones report this state while charging; a real current proves them wrong.
+            paused = plug != Plug.NONE && status == BatteryManager.BATTERY_STATUS_NOT_CHARGING && (ma ?: 0.0) < 150,
         )
     }
 

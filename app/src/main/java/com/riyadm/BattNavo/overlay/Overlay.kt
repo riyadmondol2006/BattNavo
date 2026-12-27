@@ -71,7 +71,8 @@ class Overlay(private val service: Service) {
                 Metric.VOLTAGE -> f.volts(now.voltageMv)
                 Metric.LEVEL -> f.pct(now.level)
                 Metric.TIME_LEFT -> f.duration(
-                    if (now.charging) Predictor.charge(l.session, now.level, 100, l.smoothMa, true, l.capacityMah).mixedMs
+                    if (l.full || l.held) null
+                    else if (now.charging) Predictor.charge(l.session, now.level, 100, l.smoothMa, true, l.capacityMah).mixedMs
                     else l.profile.remainingMs(now.level, l.profile.onPctH),
                 )
                 Metric.CPU -> Cpu.summary(f)

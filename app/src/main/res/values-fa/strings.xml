@@ -75,6 +75,8 @@
     <string name="status_title">همین حالا</string>
     <string name="speed_now">سرعت</string>
     <string name="state_charging">در حال شارژ</string>
+    <string name="state_held">شارژ نمی‌شود</string>
+    <string name="held_note">گوشی شارژ را موقتاً متوقف کرده است</string>
     <string name="state_discharging">روی باتری</string>
     <string name="state_full">پر</string>
     <string name="dial_full">اکنون می‌توانید شارژر را جدا کنید</string>

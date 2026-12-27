@@ -75,6 +75,8 @@
     <string name="status_title">Ara mateix</string>
     <string name="speed_now">Velocitat</string>
     <string name="state_charging">S\'està carregant</string>
+    <string name="state_held">No s\'està carregant</string>
+    <string name="held_note">El telèfon ha posat la càrrega en pausa</string>
     <string name="state_discharging">Amb bateria</string>
     <string name="state_full">Plena</string>
     <string name="dial_full">Ja el pots desendollar</string>

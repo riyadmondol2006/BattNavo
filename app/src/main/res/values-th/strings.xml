@@ -75,6 +75,8 @@
     <string name="status_title">ขณะนี้</string>
     <string name="speed_now">ความเร็ว</string>
     <string name="state_charging">กำลังชาร์จ</string>
+    <string name="state_held">ไม่ได้ชาร์จ</string>
+    <string name="held_note">โทรศัพท์หยุดชาร์จชั่วคราว</string>
     <string name="state_discharging">ใช้แบตเตอรี่</string>
     <string name="state_full">เต็ม</string>
     <string name="dial_full">ถอดสายชาร์จได้แล้ว</string>

@@ -266,13 +266,15 @@ private fun DialCard(l: Live, s: Settings, onClick: () -> Unit) {
     val t = LocalTones.current
     val now = l.now
     val color = when {
+        l.held -> MaterialTheme.colorScheme.primary
         now.charging -> t.charge
         now.level <= 15 -> t.heat
         else -> MaterialTheme.colorScheme.primary
     }
-    val state = stringResource(if (l.full) R.string.state_full else if (now.charging) R.string.state_charging else R.string.state_discharging)
+    val state = stringResource(if (l.full) R.string.state_full else if (l.held) R.string.state_held else if (now.charging) R.string.state_charging else R.string.state_discharging)
     val left = when {
         l.full -> stringResource(R.string.dial_full)
+        l.held -> stringResource(R.string.held_note)
         now.charging && now.level >= 100 -> stringResource(R.string.dial_topping)
         now.charging -> {
             val goal = if (s.alarmOn && now.level < s.target) s.target else 100
@@ -283,7 +285,7 @@ private fun DialCard(l: Live, s: Settings, onClick: () -> Unit) {
     }
     Panel(onClick = onClick) {
         Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-            Dial(now.level, s.target.takeIf { s.alarmOn }, color, t.drain, now.charging && !l.full, "$state, ${f.pct(now.level)}, $left") {
+            Dial(now.level, s.target.takeIf { s.alarmOn }, color, t.drain, now.charging && !l.full && !l.held, "$state, ${f.pct(now.level)}, $left") {
                 Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.padding(horizontal = 46.dp)) {
                     Text(state, style = MaterialTheme.typography.labelLarge, color = color)
                     Text(f.pct(now.level), style = Figures.hero, maxLines = 1, softWrap = false)
@@ -307,6 +309,7 @@ private fun TimeCard(l: Live, s: Settings) {
     val now = l.now
     if (now.charging) {
         if (l.full) return Panel(stringResource(R.string.time_charge_title)) { Muted(stringResource(R.string.alert_full_text)) }
+        if (l.held) return Panel(stringResource(R.string.time_charge_title)) { Muted(stringResource(R.string.held_note)) }
         Panel(stringResource(R.string.time_charge_title)) { ChargeTimes(l, s) }
     } else Panel(stringResource(R.string.time_left_title), note = if (l.profile.rough) stringResource(R.string.rough_note) else stringResource(R.string.based_week)) {
         Stats {

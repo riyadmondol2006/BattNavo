@@ -75,6 +75,8 @@
     <string name="status_title">현재 상태</string>
     <string name="speed_now">속도</string>
     <string name="state_charging">충전 중</string>
+    <string name="state_held">충전 중 아님</string>
+    <string name="held_note">휴대전화가 충전을 일시중지함</string>
     <string name="state_discharging">배터리 사용 중</string>
     <string name="state_full">충전 완료</string>
     <string name="dial_full">이제 충전기를 분리해도 됩니다</string>

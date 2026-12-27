@@ -106,6 +106,7 @@ private fun Saver(app: App) {
                 Spacer(Modifier.height(20.dp))
                 val left = when {
                     l.full -> c.getString(R.string.dial_full)
+                    l.held -> c.getString(R.string.held_note)
                     l.now.charging -> Predictor.charge(l.session, l.now.level, 100, l.smoothMa, true, l.capacityMah).mixedMs?.let { c.getString(R.string.time_to, f.duration(it), f.pct(100)) }
                     else -> null
                 }

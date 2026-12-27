@@ -75,6 +75,8 @@
     <string name="status_title">Lige nu</string>
     <string name="speed_now">Hastighed</string>
     <string name="state_charging">Oplader</string>
+    <string name="state_held">Oplader ikke</string>
+    <string name="held_note">Sat på pause af telefonen</string>
     <string name="state_discharging">På batteri</string>
     <string name="state_full">Fuldt</string>
     <string name="dial_full">Du kan tage stikket ud nu</string>

@@ -75,6 +75,8 @@
     <string name="status_title">Зараз</string>
     <string name="speed_now">Швидкість</string>
     <string name="state_charging">Заряджається</string>
+    <string name="state_held">Не заряджається</string>
+    <string name="held_note">Телефон призупинив заряджання</string>
     <string name="state_discharging">Від батареї</string>
     <string name="state_full">Заряджено</string>
     <string name="dial_full">Можна від’єднувати</string>

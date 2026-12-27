@@ -196,8 +196,10 @@ class SessionEngine {
             sleepMah = 0.0
         }
         val on = prev.screenOn
-        val countMs = if (frozen) 0L else awakeMs
-        val countSleep = if (frozen) 0L else slept
+        // Hours spent waiting at the phone's own charge limit say nothing about how fast it charges.
+        val waiting = frozen || s0.charging && prev.paused && now.paused
+        val countMs = if (waiting) 0L else awakeMs
+        val countSleep = if (waiting) 0L else slept
         if (on) { pendOn += awakeMah; pendOnMs += countMs } else { pendAwake += awakeMah; pendAwakeMs += countMs }
         pendSleep += sleepMah
         pendSleepMs += countSleep

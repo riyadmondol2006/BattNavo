@@ -64,7 +64,7 @@ fun ChargeScreen(vm: MainViewModel, s: Settings, go: (String) -> Unit) {
                 card("empty") { Panel(stringResource(R.string.charge_empty_title)) { Muted(stringResource(R.string.charge_empty_text)) } }
             } else {
                 if (charging) card("status") { StatusCard(l!!) }
-                if (charging && !l!!.full) card("times") { Panel(stringResource(R.string.time_charge_title)) { ChargeTimes(l, s) } }
+                if (charging && !l!!.full && !l.held) card("times") { Panel(stringResource(R.string.time_charge_title)) { ChargeTimes(l, s) } }
                 card("totals") { ChargeTotals(shown, charging) }
                 card("speed") { ChargeSpeed(shown, l.takeIf { charging }) }
                 card("wear") { WearCard(shown, s) }

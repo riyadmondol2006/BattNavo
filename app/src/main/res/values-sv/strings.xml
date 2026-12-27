@@ -75,6 +75,8 @@
     <string name="status_title">Just nu</string>
     <string name="speed_now">Hastighet</string>
     <string name="state_charging">Laddar</string>
+    <string name="state_held">Laddar inte</string>
+    <string name="held_note">Pausad av telefonen</string>
     <string name="state_discharging">På batteri</string>
     <string name="state_full">Fullt</string>
     <string name="dial_full">Du kan dra ur laddaren nu</string>

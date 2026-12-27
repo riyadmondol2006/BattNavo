@@ -75,6 +75,8 @@
     <string name="status_title">இப்போது</string>
     <string name="speed_now">வேகம்</string>
     <string name="state_charging">சார்ஜ் ஆகிறது</string>
+    <string name="state_held">சார்ஜ் ஆகவில்லை</string>
+    <string name="held_note">உங்கள் ஃபோன் சார்ஜ் செய்வதை இடைநிறுத்தியுள்ளது</string>
     <string name="state_discharging">பேட்டரியில்</string>
     <string name="state_full">முழுமை</string>
     <string name="dial_full">இப்போது சார்ஜரை எடுக்கலாம்</string>

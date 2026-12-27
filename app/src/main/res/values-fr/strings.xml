@@ -75,6 +75,8 @@
     <string name="status_title">En ce moment</string>
     <string name="speed_now">Vitesse</string>
     <string name="state_charging">En charge</string>
+    <string name="state_held">Pas en charge</string>
+    <string name="held_note">Charge mise en pause par le téléphone</string>
     <string name="state_discharging">Sur batterie</string>
     <string name="state_full">Pleine</string>
     <string name="dial_full">Vous pouvez débrancher</string>

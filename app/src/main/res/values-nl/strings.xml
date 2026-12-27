@@ -75,6 +75,8 @@
     <string name="status_title">Op dit moment</string>
     <string name="speed_now">Snelheid</string>
     <string name="state_charging">Opladen</string>
+    <string name="state_held">Laadt niet op</string>
+    <string name="held_note">Gepauzeerd door je telefoon</string>
     <string name="state_discharging">Op batterij</string>
     <string name="state_full">Vol</string>
     <string name="dial_full">Je kunt nu loskoppelen</string>

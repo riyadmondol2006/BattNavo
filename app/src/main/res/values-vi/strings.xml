@@ -75,6 +75,8 @@
     <string name="status_title">Ngay lúc này</string>
     <string name="speed_now">Tốc độ</string>
     <string name="state_charging">Đang sạc</string>
+    <string name="state_held">Không sạc</string>
+    <string name="held_note">Điện thoại đã tạm dừng sạc</string>
     <string name="state_discharging">Đang dùng pin</string>
     <string name="state_full">Đầy</string>
     <string name="dial_full">Bạn có thể rút sạc</string>

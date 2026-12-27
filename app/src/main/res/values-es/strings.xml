@@ -75,6 +75,8 @@
     <string name="status_title">Ahora mismo</string>
     <string name="speed_now">Velocidad</string>
     <string name="state_charging">Cargando</string>
+    <string name="state_held">No se está cargando</string>
+    <string name="held_note">Tu teléfono ha pausado la carga</string>
     <string name="state_discharging">Con batería</string>
     <string name="state_full">Llena</string>
     <string name="dial_full">Ya puedes desenchufar</string>

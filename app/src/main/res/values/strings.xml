@@ -83,6 +83,8 @@
 
     <!-- states and status notification -->
     <string name="state_charging">Charging</string>
+    <string name="state_held">Not charging</string>
+    <string name="held_note">Paused by your phone</string>
     <string name="state_discharging">On battery</string>
     <string name="state_full">Full</string>
     <string name="dial_full">You can unplug now</string>

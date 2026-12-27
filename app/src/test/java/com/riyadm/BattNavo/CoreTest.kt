@@ -148,6 +148,25 @@ class SessionEngineTest {
         assertEquals(33 * MIN, e.session!!.spanMs)
     }
 
+    /** A Pixel 6 set to stop at 80 % sat there on the charger, reporting "not charging". */
+    @Test fun waitingAtThePhonesOwnLimitIsNotChargingTime() {
+        val e = SessionEngine()
+        val cfg = MeasureConfig(capacityMah = 4000.0)
+        for (m in 0..60) e.step(snap(m * MIN, 60 + m / 3, 800.0, charging = true, screenOn = false), cfg)
+        for (h in 1..8) e.step(snap(h * HOUR + MIN, 80, 1.0, charging = true, screenOn = false).copy(paused = true), cfg)
+        val s = e.session!!
+        assertEquals(80, s.endLevel)
+        assertTrue("${s.spanMs / MIN} min", s.spanMs in HOUR..HOUR + MIN)
+        assertEquals(800.0, s.totalMah, 15.0)
+        val desk = Chargers.compare(listOf(s.copy(charger = "Desk", open = false))).single()
+        assertEquals(800.0, desk.avgMa, 25.0)
+        // The phone tops itself up later: that part is charging again.
+        e.step(snap(9 * HOUR, 80, 800.0, charging = true, screenOn = false), cfg)
+        e.step(snap(9 * HOUR + 3 * MIN, 81, 800.0, charging = true, screenOn = false), cfg)
+        assertEquals(81, e.session!!.endLevel)
+        assertTrue(e.session!!.spanMs > s.spanMs)
+    }
+
     @Test fun resumesAfterRestartAndMarksTheGap() {
         val e = SessionEngine()
         val cfg = MeasureConfig(capacityMah = 4000.0)

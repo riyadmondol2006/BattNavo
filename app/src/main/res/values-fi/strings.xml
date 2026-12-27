@@ -75,6 +75,8 @@
     <string name="status_title">Juuri nyt</string>
     <string name="speed_now">Nopeus</string>
     <string name="state_charging">Latautuu</string>
+    <string name="state_held">Ei lataudu</string>
+    <string name="held_note">Puhelin keskeytti latauksen</string>
     <string name="state_discharging">Akkukäytöllä</string>
     <string name="state_full">Täynnä</string>
     <string name="dial_full">Voit nyt irrottaa laturin</string>

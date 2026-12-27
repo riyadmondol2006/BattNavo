@@ -111,13 +111,14 @@ class Notifications(private val app: App) {
         val session = l.session
         val target = if (s.alarmOn && now.level < s.target) s.target else 100
         val left = when {
-            l.full -> null
+            l.full || l.held -> null
             now.charging -> Predictor.charge(session, now.level, target, l.smoothMa, now.screenOn, l.capacityMah).mixedMs
             else -> l.profile.remainingMs(now.level, l.profile.mixedPctH)
         }
         val title = when {
             l.full -> c.getString(R.string.status_full)
             now.charging && left != null -> c.getString(R.string.status_charging, f.pct(now.level), f.duration(left), f.pct(target))
+            l.held -> f.pct(now.level) + " · " + c.getString(R.string.state_held)
             now.charging -> c.getString(R.string.status_charging_plain, f.pct(now.level))
             else -> c.getString(R.string.status_discharging, f.pct(now.level), f.duration(left))
         }
@@ -135,7 +136,7 @@ class Notifications(private val app: App) {
             .setContentIntent(open(if (now.charging) "charge" else "usage", if (now.charging) 1 else 2))
             .setForegroundServiceBehavior(NotificationCompat.FOREGROUND_SERVICE_IMMEDIATE)
 
-        if (Build.VERSION.SDK_INT >= 36 && s.liveUpdate && now.charging && !l.full) {
+        if (Build.VERSION.SDK_INT >= 36 && s.liveUpdate && now.charging && !l.full && !l.held) {
             // A charge has a start and an end, which is exactly what Android's live updates are for.
             b.setStyle(
                 NotificationCompat.ProgressStyle()
@@ -263,7 +264,7 @@ class Notifications(private val app: App) {
             IconStyle.POWER_TEMPERATURE -> (watts() ?: "${now.level}%") to degrees()
             IconStyle.PERCENT_POWER -> now.level.toString() to (watts() ?: degrees())
             IconStyle.TIME_LEFT -> {
-                val ms = if (l.full) null else if (now.charging) Predictor.charge(l.session, now.level, 100, l.smoothMa, now.screenOn, l.capacityMah).mixedMs
+                val ms = if (l.full || l.held) null else if (now.charging) Predictor.charge(l.session, now.level, 100, l.smoothMa, now.screenOn, l.capacityMah).mixedMs
                 else l.profile.remainingMs(now.level, l.profile.mixedPctH)
                 val min = ms?.let { (it / 60_000).toInt() }
                 if (min == null) now.level.toString() to "%" else if (min >= 60) (min / 60).toString() to "h" else min.toString() to "min"

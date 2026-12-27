@@ -75,6 +75,8 @@
     <string name="status_title">Şu anda</string>
     <string name="speed_now">Hız</string>
     <string name="state_charging">Şarj oluyor</string>
+    <string name="state_held">Şarj olmuyor</string>
+    <string name="held_note">Telefonunuz şarjı duraklattı</string>
     <string name="state_discharging">Pilde</string>
     <string name="state_full">Dolu</string>
     <string name="dial_full">Fişten çekebilirsiniz</string>

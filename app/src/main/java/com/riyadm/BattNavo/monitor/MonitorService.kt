@@ -108,7 +108,7 @@ class MonitorService : LifecycleService() {
         }
         shownLevel = now.level
         shownCharging = now.charging
-        holdWakeLock(now.charging && !live.full && !live.stalled && s.wakeWhileCharging && !s.useCounter)
+        holdWakeLock(now.charging && !live.full && !live.held && s.wakeWhileCharging && !s.useCounter)
         withContext(Dispatchers.Main) {
             overlay.update(live, s)
             edge.update(live, s)

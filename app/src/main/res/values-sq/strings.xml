@@ -75,6 +75,8 @@
     <string name="status_title">Pikërisht tani</string>
     <string name="speed_now">Shpejtësia</string>
     <string name="state_charging">Po karikohet</string>
+    <string name="state_held">Nuk po karikohet</string>
+    <string name="held_note">Karikimi u ndërpre përkohësisht nga telefoni</string>
     <string name="state_discharging">Me bateri</string>
     <string name="state_full">E plotë</string>
     <string name="dial_full">Mund ta hiqni nga karikimi</string>
