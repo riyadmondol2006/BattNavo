@@ -70,13 +70,15 @@ adb shell am broadcast -n com.riyadm.BattNavo.debug/com.riyadm.BattNavo.SeedRece
 
 ### Releases
 
-Every push to `main` is tested, built, signed and published as `v1.0.<run number>`. This needs a signing key in the repository secrets. Run this once:
+Every push to `main` is tested, built, signed and published as `v1.0.<run number>`. Add `[skip ci]` to a commit message to push without a release.
+
+This needs a signing key in the repository secrets. Either set the four secrets below by hand, or run this once to create a key and set them:
 
 ```bash
 ./scripts/setup-signing.sh
 ```
 
-It creates the key in `~/.battnavo-signing` and sets `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS` and `KEY_PASSWORD`. Back that folder up: Android accepts updates only when they are signed with the same key.
+It creates the key in `~/.battnavo-signing` and sets `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS` and `KEY_PASSWORD`. Whichever way you choose, back the key up: Android accepts updates only when they are signed with the same one.
 
 ## How it is built
 
