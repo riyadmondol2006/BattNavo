@@ -91,7 +91,7 @@ class Backup(private val context: Context, private val db: BatteryDb) {
         Restored(file.settings, same, count)
     }
 
-    suspend fun exportSessionsCsv(uri: Uri) = withContext(Dispatchers.IO) {
+    suspend fun exportSessionsCsv(uri: Uri, designMah: Double) = withContext(Dispatchers.IO) {
         write(uri) { out ->
             out.appendLine("type,start,end,start_level,end_level,screen_on_min,screen_off_awake_min,deep_sleep_min,gap_min,total_mah,screen_on_mah,screen_off_mah,energy_wh,avg_temp_c,max_temp_c,peak_ma,peak_w,wear_cycles,est_capacity_mah,charger,excluded")
             dao.allSessions().forEach { s ->
@@ -103,8 +103,8 @@ class Backup(private val context: Context, private val db: BatteryDb) {
                         min(s.onMs), min(s.awakeMs), min(s.sleepMs), min(s.gapMs),
                         n(s.totalMah, 1), n(s.onMah, 1), n(s.offMah, 1), n(s.energyMwh / 1000, 3),
                         n(s.avgTempC.toDouble(), 1), n(s.maxTempC.toDouble(), 1), n(s.peakMa, 0), n(s.peakMw / 1000, 2),
-                        if (s.charging) n(Wear.cycles(s.startLevel, s.endLevel), 4) else "",
-                        if (s.charging) Health.capacityOf(s)?.let { n(it, 0) } ?: "" else "",
+                        if (s.charging) n(Wear.of(s, designMah), 4) else "",
+                        Health.capacityOf(s)?.takeIf { s.charging || s.counted }?.let { n(it, 0) } ?: "",
                         csvText(s.charger), s.excluded,
                     ).joinToString(","),
                 )

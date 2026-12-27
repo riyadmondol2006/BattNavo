@@ -218,10 +218,8 @@
     <string name="detect">Detectați</string>
     <string name="capacity_time_title">Capacitatea în timp</string>
     <string name="capacity_time_wait">Graficul apare după două încărcări care contează.</string>
-    <string name="legend_average">Media a 5 încărcări</string>
     <string name="legend_trend">Tendință</string>
     <string name="this_charge">Această încărcare</string>
-    <string name="average_of_5">Media din 5</string>
     <string name="loss_year">Pierdere pe an</string>
     <string name="predicted_on">Estimat pe %1$s</string>
     <string name="open_session">Deschideți încărcarea</string>
@@ -234,7 +232,7 @@
     <string name="last_full_none" formatted="false">Încă nu am văzut o încărcare completă. Porniți una de sub 15% și lăsați încărcătorul conectat până când bateria e plină cu adevărat.</string>
     <string name="last_full_note">O încărcare completă din când în când păstrează procentul precis. O dată pe lună ajunge.</string>
     <string name="tip_health_title">Cum se măsoară sănătatea</string>
-    <string name="tip_health" formatted="false">BattNavo numără mAh care intră în timp ce procentul crește. Încărcările lungi spun mai mult decât cele scurte, așa că doar cele de 60% sau mai mult contează, iar rezultatul este media ultimelor cinci.</string>
+    <string name="tip_health">BattNavo învață cât valorează fiecare procent pe telefonul dvs. și le adună. Încărcările mari și cele cu adevărat complete contează cel mai mult, iar citirile vechi sau ciudate pierd din greutate. O încărcare completă din când în când face rezultatul mai precis.</string>
     <string name="span_month">30 de zile</string>
     <string name="span_quarter">3 luni</string>
     <string name="span_year">1 an</string>
@@ -573,6 +571,18 @@
     <string name="widget_graph_text">Ultimele 24 de ore</string>
     <string name="plug_network">Funcționează doar în rețeaua Wi-Fi la care ești conectat când activezi.</string>
     <string name="skip_active">De data aceasta încarcă peste limită</string>
+    <string name="gauge_says">Cipul de măsurare al telefonului indică %1$s</string>
+    <string name="method_full">Citită direct la o încărcare cu adevărat completă</string>
+    <string name="method_level">Citită din contorul de încărcare</string>
+    <string name="method_span">Măsurată în această sesiune</string>
+    <string name="loss_none">Deocamdată nu există nicio pierdere măsurabilă.</string>
+    <string name="cycle_note">Un ciclu înseamnă o baterie întreagă încărcată și consumată, oricât de des ați conectat încărcătorul</string>
+    <string name="cycle_phone">Numărate de telefon de când bateria era nouă</string>
+    <string name="cycle_estimate">Estimate după obiceiurile dvs. de la %1$s</string>
+    <string name="cycle_wait">BattNavo poate estima acest lucru după aproximativ o săptămână.</string>
+    <string name="per_year">Cicluri pe an</string>
+    <string name="in_use_since">Telefon folosit din</string>
+    <string name="wear_extra">Căldura, frigul sau încărcarea rapidă au adăugat %1$s</string>
 
     <plurals name="days_ago">
         <item quantity="one">Acum %1$d zi</item>
@@ -580,9 +590,9 @@
         <item quantity="other">Acum %1$d de zile</item>
     </plurals>
     <plurals name="health_basis">
-        <item quantity="one">Pe baza a %1$d încărcare și %2$s măsurați.</item>
-        <item quantity="few">Pe baza a %1$d încărcări și %2$s măsurați.</item>
-        <item quantity="other">Pe baza a %1$d de încărcări și %2$s măsurați.</item>
+        <item quantity="one">Pe baza a %1$d măsurătoare și %2$s încărcare.</item>
+        <item quantity="few">Pe baza a %1$d măsurători și %2$s încărcare.</item>
+        <item quantity="other">Pe baza a %1$d de măsurători și %2$s încărcare.</item>
     </plurals>
     <plurals name="charges">
         <item quantity="one">%1$d încărcare</item>

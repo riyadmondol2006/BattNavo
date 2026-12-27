@@ -67,7 +67,7 @@ fun ChargeScreen(vm: MainViewModel, s: Settings, go: (String) -> Unit) {
                 if (charging && !l!!.full) card("times") { Panel(stringResource(R.string.time_charge_title)) { ChargeTimes(l, s) } }
                 card("totals") { ChargeTotals(shown, charging) }
                 card("speed") { ChargeSpeed(shown, l.takeIf { charging }) }
-                card("wear") { WearCard(shown) }
+                card("wear") { WearCard(shown, s) }
                 card("capacity") { CapacityCard(shown, s, go) }
             }
             if (!s.plugOn) card("plug") { Panel(stringResource(R.string.plug_title), onClick = { go("plug") }) { Muted(stringResource(R.string.plug_note)) } }
@@ -201,17 +201,22 @@ private fun ChargeSpeed(s: Session, l: Live?) {
 }
 
 @Composable
-fun WearCard(s: Session) {
+fun WearCard(s: Session, settings: Settings) {
     val f = LocalFmt.current
     val t = LocalTones.current
-    val wear = Wear.cycles(s.startLevel, s.endLevel)
-    val eff = Wear.efficiency(s.startLevel, s.endLevel)
+    val stress = Wear.stressOf(s, settings.designMah.toDouble())
+    val wear = Wear.cycles(s.startLevel, s.endLevel) * stress
+    val eff = Wear.efficiency(s.startLevel, s.endLevel) / stress
     var more by remember { mutableStateOf(false) }
     Panel(stringResource(R.string.wear_title)) {
         Stats {
             Stat(stringResource(R.string.wear_label), f.cycles(wear))
             Stat(stringResource(R.string.efficiency), f.pct(eff * 100), color = if (eff >= 1.4) t.charge else if (eff < 0.8) t.drain else MaterialTheme.colorScheme.onSurface)
             Stat(stringResource(R.string.score), stringResource(R.string.score_of, f.num(Wear.score(eff), 1)))
+        }
+        if (stress >= 1.05) {
+            Gap(10.dp)
+            Text(stringResource(R.string.wear_extra, f.pct((stress - 1) * 100)), style = MaterialTheme.typography.bodyMedium, color = t.drain)
         }
         if (more) {
             Gap(10.dp)

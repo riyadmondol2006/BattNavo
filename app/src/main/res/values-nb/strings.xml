@@ -218,10 +218,8 @@
     <string name="detect">Oppdag</string>
     <string name="capacity_time_title">Kapasitet over tid</string>
     <string name="capacity_time_wait">Grafen vises etter to ladinger som teller.</string>
-    <string name="legend_average">Snitt av 5 ladinger</string>
     <string name="legend_trend">Trend</string>
     <string name="this_charge">Denne ladingen</string>
-    <string name="average_of_5">Snitt av 5</string>
     <string name="loss_year">Tap per år</string>
     <string name="predicted_on">Ventet %1$s</string>
     <string name="open_session">Åpne denne ladingen</string>
@@ -234,7 +232,7 @@
     <string name="last_full_none" formatted="false">Ingen full lading sett ennå. Start under 15 % og la laderen stå i til batteriet er helt fullt.</string>
     <string name="last_full_note">En full lading av og til holder prosenten nøyaktig. Én gang i måneden er nok.</string>
     <string name="tip_health_title">Slik måles tilstanden</string>
-    <string name="tip_health" formatted="false">BattNavo teller mAh som går inn mens prosenten stiger. Lange ladinger sier mer enn korte, så bare ladinger på 60 % eller mer teller, og resultatet er snittet av de fem siste.</string>
+    <string name="tip_health">BattNavo lærer hva hver eneste prosent er verdt på telefonen din, og legger dem sammen. Store ladinger og ekte fulle ladinger teller mest, mens gamle og rare målinger får mindre vekt. En full lading nå og da gir et skarpere resultat.</string>
     <string name="span_month">30 dager</string>
     <string name="span_quarter">3 måneder</string>
     <string name="span_year">1 år</string>
@@ -573,14 +571,26 @@
     <string name="widget_graph_text">De siste 24 timene</string>
     <string name="plug_network">Fungerer bare på Wi-Fi-nettverket du er på når du slår dette på.</string>
     <string name="skip_active">Lader forbi grensen denne gangen</string>
+    <string name="gauge_says">Telefonens egen målebrikke sier %1$s</string>
+    <string name="method_full">Avlest direkte ved en ekte full lading</string>
+    <string name="method_level">Avlest fra ladningstelleren</string>
+    <string name="method_span">Målt under denne ladingen</string>
+    <string name="loss_none">Ingen målbart tap så langt.</string>
+    <string name="cycle_note">Én syklus er ladning tilsvarende et fullt batteri inn og ut, uansett hvor mange ganger du koblet til</string>
+    <string name="cycle_phone">Telt av telefonen siden batteriet var nytt</string>
+    <string name="cycle_estimate">Anslått ut fra vanene dine siden %1$s</string>
+    <string name="cycle_wait">BattNavo kan anslå dette etter omtrent en uke.</string>
+    <string name="per_year">Sykluser per år</string>
+    <string name="in_use_since">Telefonen i bruk siden</string>
+    <string name="wear_extra">Varme, kulde eller hurtiglading la til %1$s</string>
 
     <plurals name="days_ago">
         <item quantity="one">%1$d dag siden</item>
         <item quantity="other">%1$d dager siden</item>
     </plurals>
     <plurals name="health_basis">
-        <item quantity="one">Basert på %1$d lading og %2$s målt.</item>
-        <item quantity="other">Basert på %1$d ladinger og %2$s målt.</item>
+        <item quantity="one">Basert på %1$d måling og %2$s ladning.</item>
+        <item quantity="other">Basert på %1$d målinger og %2$s ladning.</item>
     </plurals>
     <plurals name="charges">
         <item quantity="one">%1$d lading</item>

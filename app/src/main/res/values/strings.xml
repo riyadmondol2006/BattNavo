@@ -236,10 +236,8 @@
     <string name="detect">Detect</string>
     <string name="capacity_time_title">Capacity over time</string>
     <string name="capacity_time_wait">The chart appears after two charges that count.</string>
-    <string name="legend_average">Average of 5 charges</string>
     <string name="legend_trend">Trend</string>
     <string name="this_charge">This charge</string>
-    <string name="average_of_5">Average of 5</string>
     <string name="loss_year">Loss per year</string>
     <string name="predicted_on">Expected on %1$s</string>
     <string name="open_session">Open this charge</string>
@@ -252,7 +250,7 @@
     <string name="last_full_none" formatted="false">No full charge seen yet. Start one from below 15% and leave the charger in until the battery is really full.</string>
     <string name="last_full_note">A full charge now and then keeps the percentage accurate. Once a month is enough.</string>
     <string name="tip_health_title">How health is measured</string>
-    <string name="tip_health" formatted="false">BattNavo counts the mAh that flow in while the percentage rises. Long charges say more than short ones, so only charges of 60% or more count and the result is the average of the last five.</string>
+    <string name="tip_health" formatted="false">BattNavo learns what every single percent is worth on your phone and adds them up. Wide charges and real full charges count most, while old and odd readings fade. A full charge now and then makes the result sharper.</string>
     <string name="span_month">30 days</string>
     <string name="span_quarter">3 months</string>
     <string name="span_year">1 year</string>
@@ -634,13 +632,27 @@
     <string name="plug_network">Works only on the Wi-Fi network you are on when you turn this on.</string>
     <string name="skip_active">Charging past the limit this time</string>
 
+    <!-- capacity and cycles -->
+    <string name="gauge_says">Your phone\'s own fuel gauge says %1$s</string>
+    <string name="method_full">Read directly at a real full charge</string>
+    <string name="method_level">Read from the charge counter</string>
+    <string name="method_span">Measured over this session</string>
+    <string name="loss_none">No measurable loss so far.</string>
+    <string name="cycle_note">One cycle is a full battery of charge in and out, however many times you plugged in</string>
+    <string name="cycle_phone">Counted by your phone since the battery was new</string>
+    <string name="cycle_estimate">Estimated from your habits since %1$s</string>
+    <string name="cycle_wait">BattNavo can estimate this after about a week.</string>
+    <string name="per_year">Cycles per year</string>
+    <string name="in_use_since">Phone in use since</string>
+    <string name="wear_extra">Heat, cold or fast charging added %1$s</string>
+
     <plurals name="days_ago">
         <item quantity="one">%1$d day ago</item>
         <item quantity="other">%1$d days ago</item>
     </plurals>
     <plurals name="health_basis">
-        <item quantity="one">Based on %1$d charge and %2$s measured.</item>
-        <item quantity="other">Based on %1$d charges and %2$s measured.</item>
+        <item quantity="one">Based on %1$d measurement and %2$s of charge.</item>
+        <item quantity="other">Based on %1$d measurements and %2$s of charge.</item>
     </plurals>
     <plurals name="charges">
         <item quantity="one">%1$d charge</item>

@@ -218,10 +218,8 @@
     <string name="detect">Kesan</string>
     <string name="capacity_time_title">Kapasiti mengikut masa</string>
     <string name="capacity_time_wait">Carta muncul selepas dua cas yang dikira.</string>
-    <string name="legend_average">Purata 5 cas</string>
     <string name="legend_trend">Arah aliran</string>
     <string name="this_charge">Cas ini</string>
-    <string name="average_of_5">Purata 5</string>
     <string name="loss_year">Kehilangan setahun</string>
     <string name="predicted_on">Dijangka pada %1$s</string>
     <string name="open_session">Buka cas ini</string>
@@ -234,7 +232,7 @@
     <string name="last_full_none" formatted="false">Belum ada cas penuh. Mulakan dari bawah 15% dan biarkan pengecas terpasang sehingga bateri benar-benar penuh.</string>
     <string name="last_full_note">Cas penuh sekali-sekala mengekalkan ketepatan peratusan. Sebulan sekali sudah memadai.</string>
     <string name="tip_health_title">Cara kesihatan diukur</string>
-    <string name="tip_health" formatted="false">BattNavo mengira mAh yang mengalir masuk semasa peratusan naik. Cas panjang lebih bermakna, jadi hanya cas 60% atau lebih dikira dan hasilnya ialah purata lima yang terakhir.</string>
+    <string name="tip_health">BattNavo mempelajari nilai setiap peratus pada telefon anda dan menjumlahkannya. Cas berjulat luas dan cas penuh yang sebenar paling diambil kira, manakala bacaan lama dan ganjil semakin kurang pengaruhnya. Cas penuh sekali-sekala menjadikan keputusan lebih tepat.</string>
     <string name="span_month">30 hari</string>
     <string name="span_quarter">3 bulan</string>
     <string name="span_year">1 tahun</string>
@@ -573,12 +571,24 @@
     <string name="widget_graph_text">24 jam yang lalu</string>
     <string name="plug_network">Hanya berfungsi pada rangkaian Wi-Fi yang anda sambungkan semasa menghidupkannya.</string>
     <string name="skip_active">Kali ini mengecas melebihi had</string>
+    <string name="gauge_says">Cip pengukur bateri telefon anda menunjukkan %1$s</string>
+    <string name="method_full">Dibaca terus semasa cas benar-benar penuh</string>
+    <string name="method_level">Dibaca daripada pembilang cas</string>
+    <string name="method_span">Diukur sepanjang sesi ini</string>
+    <string name="loss_none">Setakat ini tiada kehilangan yang boleh diukur.</string>
+    <string name="cycle_note">Satu kitaran ialah cas sebanyak satu bateri penuh masuk dan keluar, tidak kira berapa kali anda memasang pengecas</string>
+    <string name="cycle_phone">Dikira oleh telefon anda sejak bateri masih baharu</string>
+    <string name="cycle_estimate">Dianggarkan daripada tabiat anda sejak %1$s</string>
+    <string name="cycle_wait">BattNavo boleh menganggarkannya selepas kira-kira seminggu.</string>
+    <string name="per_year">Kitaran setahun</string>
+    <string name="in_use_since">Telefon diguna sejak</string>
+    <string name="wear_extra">Haba, sejuk atau pengecasan pantas menambah %1$s</string>
 
     <plurals name="days_ago">
         <item quantity="other">%1$d hari lalu</item>
     </plurals>
     <plurals name="health_basis">
-        <item quantity="other">Berdasarkan %1$d cas dan %2$s diukur.</item>
+        <item quantity="other">Berdasarkan %1$d ukuran dan %2$s cas.</item>
     </plurals>
     <plurals name="charges">
         <item quantity="other">%1$d cas</item>

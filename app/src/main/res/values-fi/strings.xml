@@ -218,10 +218,8 @@
     <string name="detect">Tunnista</string>
     <string name="capacity_time_title">Kapasiteetti ajan mittaan</string>
     <string name="capacity_time_wait">Kaavio näkyy kahden mukaan lasketun latauksen jälkeen.</string>
-    <string name="legend_average">5 latauksen keskiarvo</string>
     <string name="legend_trend">Trendi</string>
     <string name="this_charge">Tämä lataus</string>
-    <string name="average_of_5">5 keskiarvo</string>
     <string name="loss_year">Menetys vuodessa</string>
     <string name="predicted_on">Odotettu %1$s</string>
     <string name="open_session">Avaa tämä lataus</string>
@@ -234,7 +232,7 @@
     <string name="last_full_none" formatted="false">Täyttä latausta ei ole vielä nähty. Aloita lataus alle 15 %:sta ja pidä laturi kiinni, kunnes akku on aivan täynnä.</string>
     <string name="last_full_note">Silloin tällöin tehty täysi lataus pitää prosenttilukeman tarkkana. Kerran kuussa riittää.</string>
     <string name="tip_health_title">Näin kunto mitataan</string>
-    <string name="tip_health" formatted="false">BattNavo laskee, montako mAh virtaa akkuun prosenttiluvun noustessa. Pitkät lataukset kertovat enemmän kuin lyhyet, joten vain vähintään 60 % lataukset lasketaan, ja tulos on viiden viimeisimmän keskiarvo.</string>
+    <string name="tip_health">BattNavo oppii, mitä jokainen prosentti vastaa puhelimessasi, ja laskee ne yhteen. Laajat lataukset ja aidosti täydet lataukset painavat eniten, kun taas vanhat ja poikkeavat lukemat häipyvät. Täysi lataus silloin tällöin tarkentaa tulosta.</string>
     <string name="span_month">30 päivää</string>
     <string name="span_quarter">3 kuukautta</string>
     <string name="span_year">1 vuosi</string>
@@ -573,14 +571,26 @@
     <string name="widget_graph_text">Viimeiset 24 tuntia</string>
     <string name="plug_network">Toimii vain siinä Wi-Fi-verkossa, jossa olet, kun otat tämän käyttöön.</string>
     <string name="skip_active">Lataa tällä kertaa rajan yli</string>
+    <string name="gauge_says">Puhelimen oman mittaussirun mukaan %1$s</string>
+    <string name="method_full">Luettu suoraan aidosti täydessä latauksessa</string>
+    <string name="method_level">Luettu latauslaskurista</string>
+    <string name="method_span">Mitattu tämän jakson aikana</string>
+    <string name="loss_none">Toistaiseksi ei mitattavaa hävikkiä.</string>
+    <string name="cycle_note">Yksi sykli on akullinen varausta sisään ja ulos, kytkitpä laturin kuinka monta kertaa tahansa</string>
+    <string name="cycle_phone">Puhelimesi laskema siitä asti, kun akku oli uusi</string>
+    <string name="cycle_estimate">Arvioitu tottumuksistasi alkaen %1$s</string>
+    <string name="cycle_wait">BattNavo voi arvioida tämän noin viikon kuluttua.</string>
+    <string name="per_year">Syklejä vuodessa</string>
+    <string name="in_use_since">Puhelin käytössä alkaen</string>
+    <string name="wear_extra">Kuumuus, kylmyys tai pikalataus lisäsi %1$s</string>
 
     <plurals name="days_ago">
         <item quantity="one">%1$d päivä sitten</item>
         <item quantity="other">%1$d päivää sitten</item>
     </plurals>
     <plurals name="health_basis">
-        <item quantity="one">Perustuu %1$d lataukseen, mitattu %2$s.</item>
-        <item quantity="other">Perustuu %1$d lataukseen, mitattu %2$s.</item>
+        <item quantity="one">Perustuu %1$d mittaukseen ja %2$s lataukseen.</item>
+        <item quantity="other">Perustuu %1$d mittaukseen ja %2$s lataukseen.</item>
     </plurals>
     <plurals name="charges">
         <item quantity="one">%1$d lataus</item>

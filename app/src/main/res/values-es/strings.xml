@@ -218,10 +218,8 @@
     <string name="detect">Detectar</string>
     <string name="capacity_time_title">Capacidad en el tiempo</string>
     <string name="capacity_time_wait">La gráfica aparece tras dos cargas que cuenten.</string>
-    <string name="legend_average">Media de 5 cargas</string>
     <string name="legend_trend">Tendencia</string>
     <string name="this_charge">Esta carga</string>
-    <string name="average_of_5">Media de 5</string>
     <string name="loss_year">Pérdida al año</string>
     <string name="predicted_on">Previsto para el %1$s</string>
     <string name="open_session">Abrir esta carga</string>
@@ -234,7 +232,7 @@
     <string name="last_full_none" formatted="false">Aún no se ha visto una carga completa. Empieza una desde menos del 15 % y deja el cargador hasta que la batería esté llena del todo.</string>
     <string name="last_full_note">Una carga completa de vez en cuando mantiene el porcentaje preciso. Basta con una al mes.</string>
     <string name="tip_health_title">Cómo se mide la salud</string>
-    <string name="tip_health" formatted="false">BattNavo cuenta los mAh que entran mientras sube el porcentaje. Las cargas largas dicen más que las cortas, así que solo cuentan las del 60 % o más y el resultado es la media de las cinco últimas.</string>
+    <string name="tip_health">BattNavo aprende cuánto vale cada punto de porcentaje en tu móvil y los suma. Las cargas amplias y las completas reales son las que más cuentan, y las lecturas antiguas o raras van perdiendo peso. Una carga completa de vez en cuando afina el resultado.</string>
     <string name="span_month">30 días</string>
     <string name="span_quarter">3 meses</string>
     <string name="span_year">1 año</string>
@@ -573,6 +571,18 @@
     <string name="widget_graph_text">Las últimas 24 horas</string>
     <string name="plug_network">Solo funciona en la red Wi-Fi a la que estés conectado al activarlo.</string>
     <string name="skip_active">Esta vez se carga por encima del límite</string>
+    <string name="gauge_says">El chip de medición del móvil indica %1$s</string>
+    <string name="method_full">Leída directamente en una carga completa real</string>
+    <string name="method_level">Leída del contador de carga</string>
+    <string name="method_span">Medida durante esta carga</string>
+    <string name="loss_none">Sin pérdida medible por ahora.</string>
+    <string name="cycle_note">Un ciclo es una batería entera de carga que entra y sale, da igual cuántas veces lo enchufaras</string>
+    <string name="cycle_phone">Contados por tu móvil desde que la batería era nueva</string>
+    <string name="cycle_estimate">Estimados según tus hábitos desde el %1$s</string>
+    <string name="cycle_wait">BattNavo podrá estimarlo en una semana más o menos.</string>
+    <string name="per_year">Ciclos al año</string>
+    <string name="in_use_since">Móvil en uso desde</string>
+    <string name="wear_extra">El calor, el frío o la carga rápida añadieron %1$s</string>
 
     <plurals name="days_ago">
         <item quantity="one">Hace %1$d día</item>
@@ -580,9 +590,9 @@
         <item quantity="other">Hace %1$d días</item>
     </plurals>
     <plurals name="health_basis">
-        <item quantity="one">Basado en %1$d carga y %2$s medidos.</item>
-        <item quantity="many">Basado en %1$d de cargas y %2$s medidos.</item>
-        <item quantity="other">Basado en %1$d cargas y %2$s medidos.</item>
+        <item quantity="one">Basado en %1$d medición y %2$s de carga.</item>
+        <item quantity="many">Basado en %1$d de mediciones y %2$s de carga.</item>
+        <item quantity="other">Basado en %1$d mediciones y %2$s de carga.</item>
     </plurals>
     <plurals name="charges">
         <item quantity="one">%1$d carga</item>

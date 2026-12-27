@@ -228,6 +228,8 @@ fun BackgroundScreen(back: () -> Unit) {
                 }
             } else if (loading) card("wait") { Panel { Muted(stringResource(R.string.measuring)); Gap(10.dp); LinearProgressIndicator(Modifier.fillMaxWidth()) } }
             else if (x == null) card("failed") { Panel { Muted(stringResource(R.string.background_failed)) } }
+            // Right after a reset the report mixes in time on the charger, which yields absurd numbers.
+            else if (x.batteryMs < 10 * 60_000) card("early") { Panel { Muted(stringResource(R.string.usage_empty_text)) } }
             else {
                 card("list") {
                     Panel(stringResource(R.string.background_since), note = stringResource(R.string.background_span, f.duration(x.batteryMs))) {
@@ -276,8 +278,14 @@ private fun systemName(uid: Int) = when (uid) {
     1001 -> "Phone"
     1002 -> "Bluetooth"
     1010 -> "Wi-Fi"
-    1013, 1041 -> "Media"
+    1013, 1041, 1046 -> "Media"
     1021 -> "GPS"
+    1027 -> "NFC"
+    1036 -> "System log"
+    1051 -> "DNS"
+    1066 -> "System statistics"
+    1072 -> "Graphics"
+    1082 -> "App optimizer"
     1073 -> "Network stack"
     2000 -> "adb shell"
     else -> "UID $uid"

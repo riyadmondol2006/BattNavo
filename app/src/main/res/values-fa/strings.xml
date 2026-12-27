@@ -218,10 +218,8 @@
     <string name="detect">تشخیص</string>
     <string name="capacity_time_title">ظرفیت در طول زمان</string>
     <string name="capacity_time_wait">نمودار پس از دو شارژ قابل‌حساب نمایش داده می‌شود.</string>
-    <string name="legend_average">میانگین ۵ شارژ</string>
     <string name="legend_trend">روند</string>
     <string name="this_charge">این شارژ</string>
-    <string name="average_of_5">میانگین ۵</string>
     <string name="loss_year">افت سالانه</string>
     <string name="predicted_on">پیش‌بینی برای %1$s</string>
     <string name="open_session">باز کردن این شارژ</string>
@@ -234,7 +232,7 @@
     <string name="last_full_none" formatted="false">هنوز شارژ کاملی دیده نشده است. شارژ را از زیر 15% شروع کنید و شارژر را تا پر شدن واقعی باتری وصل نگه دارید.</string>
     <string name="last_full_note">گاهی یک شارژ کامل، درصد را دقیق نگه می‌دارد. ماهی یک بار کافی است.</string>
     <string name="tip_health_title">سلامت چگونه سنجیده می‌شود</string>
-    <string name="tip_health" formatted="false">BattNavo مقدار mAh واردشده را هنگام بالا رفتن درصد می‌شمارد. شارژهای طولانی گویاتر از کوتاه‌اند، پس فقط شارژهای 60% یا بیشتر حساب می‌شوند و نتیجه، میانگین پنج مورد آخر است.</string>
+    <string name="tip_health">BattNavo یاد می‌گیرد هر یک درصد روی گوشی شما چقدر ارزش دارد و آن‌ها را جمع می‌زند. شارژهای طولانی و شارژهای واقعاً کامل بیشترین وزن را دارند و اندازه‌های قدیمی و نامعمول کم‌کم کنار می‌روند. گاهی یک شارژ کامل نتیجه را دقیق‌تر می‌کند.</string>
     <string name="span_month">۳۰ روز</string>
     <string name="span_quarter">۳ ماه</string>
     <string name="span_year">۱ سال</string>
@@ -573,14 +571,26 @@
     <string name="widget_graph_text">24 ساعت گذشته</string>
     <string name="plug_network">فقط در شبکه Wi-Fi کار می‌کند که هنگام روشن کردن به آن وصل هستید.</string>
     <string name="skip_active">این بار فراتر از حد شارژ می‌شود</string>
+    <string name="gauge_says">تراشه اندازه‌گیری خود گوشی %1$s را نشان می‌دهد</string>
+    <string name="method_full">مستقیم در یک شارژ واقعاً کامل خوانده شده</string>
+    <string name="method_level">از شمارنده شارژ خوانده شده</string>
+    <string name="method_span">در همین نشست اندازه‌گیری شده</string>
+    <string name="loss_none">تا اینجا افت قابل اندازه‌گیری دیده نشده.</string>
+    <string name="cycle_note">هر چرخه یعنی ورود و خروج شارژ به اندازه یک باتری کامل، فرقی نمی‌کند چند بار به شارژر وصل کرده باشید</string>
+    <string name="cycle_phone">شمارش گوشی از زمانی که باتری نو بود</string>
+    <string name="cycle_estimate">تخمین از روی عادت‌های شما از %1$s</string>
+    <string name="cycle_wait">BattNavo حدوداً بعد از یک هفته می‌تواند این را تخمین بزند.</string>
+    <string name="per_year">چرخه در سال</string>
+    <string name="in_use_since">شروع استفاده از گوشی</string>
+    <string name="wear_extra">گرما، سرما یا شارژ سریع %1$s اضافه کرده است</string>
 
     <plurals name="days_ago">
         <item quantity="one">%1$d روز پیش</item>
         <item quantity="other">%1$d روز پیش</item>
     </plurals>
     <plurals name="health_basis">
-        <item quantity="one">بر اساس %1$d شارژ و %2$s اندازه‌گیری‌شده.</item>
-        <item quantity="other">بر اساس %1$d شارژ و %2$s اندازه‌گیری‌شده.</item>
+        <item quantity="one">بر پایه %1$d اندازه‌گیری و %2$s شارژ.</item>
+        <item quantity="other">بر پایه %1$d اندازه‌گیری و %2$s شارژ.</item>
     </plurals>
     <plurals name="charges">
         <item quantity="one">%1$d شارژ</item>

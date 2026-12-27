@@ -218,10 +218,8 @@
     <string name="detect">Otkrij</string>
     <string name="capacity_time_title">Kapacitet kroz vrijeme</string>
     <string name="capacity_time_wait">Graf se prikazuje nakon dva punjenja koja se računaju.</string>
-    <string name="legend_average">Prosjek 5 punjenja</string>
     <string name="legend_trend">Trend</string>
     <string name="this_charge">Ovo punjenje</string>
-    <string name="average_of_5">Prosjek 5</string>
     <string name="loss_year">Gubitak godišnje</string>
     <string name="predicted_on">Očekuje se %1$s</string>
     <string name="open_session">Otvori ovo punjenje</string>
@@ -234,7 +232,7 @@
     <string name="last_full_none" formatted="false">Još nismo zabilježili potpuno punjenje. Počnite ispod 15 % i ostavite punjač dok baterija ne bude stvarno puna.</string>
     <string name="last_full_note">Povremeno potpuno punjenje održava točnost postotka. Dovoljno je jednom mjesečno.</string>
     <string name="tip_health_title">Kako se mjeri zdravlje</string>
-    <string name="tip_health" formatted="false">BattNavo broji mAh koji uđu dok postotak raste. Duga punjenja govore više od kratkih, pa se računaju samo punjenja od 60 % ili više, a rezultat je prosjek zadnjih pet.</string>
+    <string name="tip_health">BattNavo uči koliko na vašem telefonu vrijedi svaki pojedini postotak i zbraja ih. Najviše se računaju duga i stvarno puna punjenja, dok stara i neobična očitanja postupno gube na važnosti. Potpuno punjenje s vremena na vrijeme daje precizniji rezultat.</string>
     <string name="span_month">30 dana</string>
     <string name="span_quarter">3 mjeseca</string>
     <string name="span_year">1 godina</string>
@@ -573,6 +571,18 @@
     <string name="widget_graph_text">Zadnja 24 sata</string>
     <string name="plug_network">Radi samo na Wi-Fi mreži na kojoj ste kada ovo uključite.</string>
     <string name="skip_active">Ovaj put puni se iznad granice</string>
+    <string name="gauge_says">Mjerni čip samog telefona pokazuje %1$s</string>
+    <string name="method_full">Očitano izravno pri stvarno punoj bateriji</string>
+    <string name="method_level">Očitano iz brojača naboja</string>
+    <string name="method_span">Izmjereno tijekom ove sesije</string>
+    <string name="loss_none">Zasad nema mjerljivog gubitka.</string>
+    <string name="cycle_note">Jedan ciklus je cijeli kapacitet baterije napunjen i potrošen, koliko god puta priključili punjač</string>
+    <string name="cycle_phone">Broji vaš telefon otkad je baterija bila nova</string>
+    <string name="cycle_estimate">Procjena prema vašim navikama od %1$s</string>
+    <string name="cycle_wait">BattNavo će to moći procijeniti za otprilike tjedan dana.</string>
+    <string name="per_year">Ciklusa godišnje</string>
+    <string name="in_use_since">Telefon u upotrebi od</string>
+    <string name="wear_extra">Vrućina, hladnoća ili brzo punjenje dodali su %1$s</string>
 
     <plurals name="days_ago">
         <item quantity="one">prije %1$d dan</item>
@@ -580,9 +590,9 @@
         <item quantity="other">prije %1$d dana</item>
     </plurals>
     <plurals name="health_basis">
-        <item quantity="one">Na temelju %1$d punjenja i izmjerenih %2$s.</item>
-        <item quantity="few">Na temelju %1$d punjenja i izmjerenih %2$s.</item>
-        <item quantity="other">Na temelju %1$d punjenja i izmjerenih %2$s.</item>
+        <item quantity="one">Na temelju %1$d mjerenja i %2$s naboja.</item>
+        <item quantity="few">Na temelju %1$d mjerenja i %2$s naboja.</item>
+        <item quantity="other">Na temelju %1$d mjerenja i %2$s naboja.</item>
     </plurals>
     <plurals name="charges">
         <item quantity="one">%1$d punjenje</item>

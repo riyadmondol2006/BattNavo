@@ -42,6 +42,19 @@ Download the APK from the [latest release](https://github.com/riyadmondol2006/Ba
 - Battery level of connected earbuds and watches
 - Light, dark, black and wallpaper colors, phones to tablets, 40 languages
 
+## How health is measured
+
+The percentage on a phone is not the true charge. A Pixel 6 showed 75% while its fuel gauge said 71%, and dividing mAh by a bent percentage is up to 16% off. BattNavo therefore
+
+- records the charge behind every single percent and learns what each one is worth on your phone,
+- reads the charge counter directly when the battery is really full, if the phone has a precise one,
+- weighs every measurement by how exact it is and how old, and keeps odd ones from pulling the result,
+- shows a range instead of a bare number, and a trend only when the loss is larger than the noise.
+
+In a simulation of 45 combinations of phones and habits, the average error is 1.0%, down from 2.2% in version 1.0.3, and the true value was inside the shown range in 266 of 270 runs. You can run it yourself: `./gradlew testDebugUnitTest --tests '*HealthSimulationTest*'`.
+
+Charge cycles come from the phone where it reports them. Elsewhere BattNavo counts full-battery equivalents of charge and estimates the time before it was installed from your habits.
+
 ## Privacy
 
 Everything is measured and stored on your phone. BattNavo goes online for two things only: asking GitHub for a new version, which you can turn off, and calling your smart plug, if you set one up.

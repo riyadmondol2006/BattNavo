@@ -218,10 +218,8 @@
     <string name="detect">Algıla</string>
     <string name="capacity_time_title">Zamanla kapasite</string>
     <string name="capacity_time_wait">Grafik, hesaba katılan iki şarjdan sonra görünür.</string>
-    <string name="legend_average">5 şarjın ortalaması</string>
     <string name="legend_trend">Eğilim</string>
     <string name="this_charge">Bu şarj</string>
-    <string name="average_of_5">5 ortalaması</string>
     <string name="loss_year">Yıllık kayıp</string>
     <string name="predicted_on">Beklenen tarih: %1$s</string>
     <string name="open_session">Bu şarjı aç</string>
@@ -234,7 +232,7 @@
     <string name="last_full_none" formatted="false">Henüz tam şarj görülmedi. %15\'in altından başlayın ve pil gerçekten dolana kadar şarjda bırakın.</string>
     <string name="last_full_note">Ara sıra tam şarj, yüzdenin doğru kalmasını sağlar. Ayda bir yeterli.</string>
     <string name="tip_health_title">Sağlık nasıl ölçülür?</string>
-    <string name="tip_health" formatted="false">BattNavo yüzde artarken giren mAh miktarını sayar. Uzun şarjlar kısalardan daha çok bilgi verir; bu yüzden yalnızca %60 ve üzeri şarjlar sayılır, sonuç son beşinin ortalamasıdır.</string>
+    <string name="tip_health">BattNavo telefonunuzda her bir yüzdenin ne kadara karşılık geldiğini öğrenip bunları toplar. Geniş aralıklı şarjlar ve gerçek tam şarjlar en çok ağırlığı taşır; eski ve tuhaf ölçümlerin etkisi azalır. Ara sıra tam şarj etmek sonucu keskinleştirir.</string>
     <string name="span_month">30 gün</string>
     <string name="span_quarter">3 ay</string>
     <string name="span_year">1 yıl</string>
@@ -573,14 +571,26 @@
     <string name="widget_graph_text">Son 24 saat</string>
     <string name="plug_network">Yalnızca bunu açtığınızda bağlı olduğunuz Wi-Fi ağında çalışır.</string>
     <string name="skip_active">Bu sefer sınırın üzerine şarj ediliyor</string>
+    <string name="gauge_says">Telefonunuzun kendi ölçüm çipine göre: %1$s</string>
+    <string name="method_full">Gerçek bir tam şarjda doğrudan okundu</string>
+    <string name="method_level">Şarj sayacından okundu</string>
+    <string name="method_span">Bu oturumda ölçüldü</string>
+    <string name="loss_none">Şimdilik ölçülebilir bir kayıp yok.</string>
+    <string name="cycle_note">Bir döngü, kaç kez şarja takmış olursanız olun, bir dolu pil kadar şarjın girip çıkmasıdır</string>
+    <string name="cycle_phone">Pil yeniyken başlayarak telefonunuz tarafından sayıldı</string>
+    <string name="cycle_estimate">Alışkanlıklarınızdan tahmin edildi (başlangıç: %1$s)</string>
+    <string name="cycle_wait">BattNavo bunu yaklaşık bir hafta sonra tahmin edebilir.</string>
+    <string name="per_year">Yıllık döngü</string>
+    <string name="in_use_since">Telefon kullanım başlangıcı</string>
+    <string name="wear_extra">Sıcak, soğuk veya hızlı şarj %1$s ekledi</string>
 
     <plurals name="days_ago">
         <item quantity="one">%1$d gün önce</item>
         <item quantity="other">%1$d gün önce</item>
     </plurals>
     <plurals name="health_basis">
-        <item quantity="one">%1$d şarj ve ölçülen %2$s verisine göre.</item>
-        <item quantity="other">%1$d şarj ve ölçülen %2$s verisine göre.</item>
+        <item quantity="one">%1$d ölçüme ve %2$s şarja dayanıyor.</item>
+        <item quantity="other">%1$d ölçüme ve %2$s şarja dayanıyor.</item>
     </plurals>
     <plurals name="charges">
         <item quantity="one">%1$d şarj</item>

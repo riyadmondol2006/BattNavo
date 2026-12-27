@@ -218,10 +218,8 @@
     <string name="detect">Phát hiện</string>
     <string name="capacity_time_title">Dung lượng theo thời gian</string>
     <string name="capacity_time_wait">Biểu đồ hiện sau hai lần sạc được tính.</string>
-    <string name="legend_average">Trung bình 5 lần sạc</string>
     <string name="legend_trend">Xu hướng</string>
     <string name="this_charge">Lần sạc này</string>
-    <string name="average_of_5">Trung bình 5</string>
     <string name="loss_year">Giảm mỗi năm</string>
     <string name="predicted_on">Dự kiến ngày %1$s</string>
     <string name="open_session">Mở lần sạc này</string>
@@ -234,7 +232,7 @@
     <string name="last_full_none" formatted="false">Chưa có lần sạc đầy nào. Hãy bắt đầu từ dưới 15% và cắm sạc đến khi pin đầy thật sự.</string>
     <string name="last_full_note">Thỉnh thoảng sạc đầy giúp phần trăm pin chính xác. Mỗi tháng một lần là đủ.</string>
     <string name="tip_health_title">Cách đo độ chai</string>
-    <string name="tip_health" formatted="false">BattNavo đếm số mAh nạp vào khi phần trăm tăng. Lần sạc dài cho biết nhiều hơn lần ngắn, nên chỉ tính lần sạc từ 60% trở lên và kết quả là trung bình năm lần gần nhất.</string>
+    <string name="tip_health">BattNavo tìm hiểu mỗi phần trăm trên điện thoại của bạn đáng giá bao nhiêu rồi cộng lại. Những lần sạc dài và sạc đầy thực sự có trọng số lớn nhất, còn số đo cũ và bất thường giảm dần ảnh hưởng. Thỉnh thoảng sạc đầy sẽ giúp kết quả chính xác hơn.</string>
     <string name="span_month">30 ngày</string>
     <string name="span_quarter">3 tháng</string>
     <string name="span_year">1 năm</string>
@@ -573,12 +571,24 @@
     <string name="widget_graph_text">24 giờ qua</string>
     <string name="plug_network">Chỉ hoạt động trên mạng Wi-Fi bạn đang kết nối khi bật tính năng này.</string>
     <string name="skip_active">Lần này sạc vượt giới hạn</string>
+    <string name="gauge_says">Chip đo pin của điện thoại báo %1$s</string>
+    <string name="method_full">Đọc trực tiếp khi sạc đầy thực sự</string>
+    <string name="method_level">Đọc từ bộ đếm điện tích</string>
+    <string name="method_span">Đo trong phiên này</string>
+    <string name="loss_none">Đến nay chưa thấy hao hụt đáng kể.</string>
+    <string name="cycle_note">Một chu kỳ là một lượng bằng cả bình pin được nạp vào và dùng ra, dù bạn cắm sạc bao nhiêu lần</string>
+    <string name="cycle_phone">Do điện thoại đếm từ khi pin còn mới</string>
+    <string name="cycle_estimate">Ước tính theo thói quen của bạn từ %1$s</string>
+    <string name="cycle_wait">BattNavo có thể ước tính sau khoảng một tuần.</string>
+    <string name="per_year">Chu kỳ mỗi năm</string>
+    <string name="in_use_since">Dùng máy từ</string>
+    <string name="wear_extra">Nóng, lạnh hoặc sạc nhanh làm tăng thêm %1$s</string>
 
     <plurals name="days_ago">
         <item quantity="other">%1$d ngày trước</item>
     </plurals>
     <plurals name="health_basis">
-        <item quantity="other">Dựa trên %1$d lần sạc và %2$s đã đo.</item>
+        <item quantity="other">Dựa trên %1$d lần đo và %2$s điện tích đã sạc.</item>
     </plurals>
     <plurals name="charges">
         <item quantity="other">%1$d lần sạc</item>

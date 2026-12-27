@@ -218,10 +218,8 @@
     <string name="detect">偵測</string>
     <string name="capacity_time_title">容量變化</string>
     <string name="capacity_time_wait">累積兩次可計入的充電後會顯示圖表。</string>
-    <string name="legend_average">5 次充電平均</string>
     <string name="legend_trend">趨勢</string>
     <string name="this_charge">本次</string>
-    <string name="average_of_5">5 次平均</string>
     <string name="loss_year">每年衰減</string>
     <string name="predicted_on">預計於 %1$s</string>
     <string name="open_session">開啟這次充電</string>
@@ -234,7 +232,7 @@
     <string name="last_full_none" formatted="false">尚未記錄到完整充飽。請從 15% 以下開始充電，直到電池真的充飽再拔掉。</string>
     <string name="last_full_note">偶爾充飽一次能讓百分比保持準確，每月一次就夠了。</string>
     <string name="tip_health_title">健康度如何測量</string>
-    <string name="tip_health" formatted="false">BattNavo 會計算百分比上升時流入的 mAh。長時間充電比短時間更具參考性，因此只計入 60% 以上的充電，結果取最近五次的平均。</string>
+    <string name="tip_health">BattNavo 會學習你手機上每 1% 電量實際是多少，再加總起來。充電幅度大和真正充飽的紀錄權重最高，老舊和異常的讀數影響會逐漸降低。偶爾充飽一次，結果會更準確。</string>
     <string name="span_month">30 天</string>
     <string name="span_quarter">3 個月</string>
     <string name="span_year">1 年</string>
@@ -573,12 +571,24 @@
     <string name="widget_graph_text">過去 24 小時</string>
     <string name="plug_network">僅在開啟此功能時所連線的 Wi-Fi 網路中有效。</string>
     <string name="skip_active">這次充電會超過上限</string>
+    <string name="gauge_says">手機內建電量計顯示 %1$s</string>
+    <string name="method_full">在真正充飽時直接讀取</string>
+    <string name="method_level">從電量計數器讀取</string>
+    <string name="method_span">依本次紀錄測得</string>
+    <string name="loss_none">目前沒有可測得的損耗。</string>
+    <string name="cycle_note">充入與放出相當於一整顆電池的電量算一次循環，與插拔次數無關</string>
+    <string name="cycle_phone">由手機從電池全新時開始計算</string>
+    <string name="cycle_estimate">依 %1$s 以來的使用習慣估算</string>
+    <string name="cycle_wait">大約一週後，BattNavo 即可估算。</string>
+    <string name="per_year">每年循環</string>
+    <string name="in_use_since">手機啟用時間</string>
+    <string name="wear_extra">高溫、低溫或快速充電額外增加了 %1$s</string>
 
     <plurals name="days_ago">
         <item quantity="other">%1$d 天前</item>
     </plurals>
     <plurals name="health_basis">
-        <item quantity="other">根據 %1$d 次充電，共測得 %2$s。</item>
+        <item quantity="other">依據 %1$d 次測量和 %2$s 充電量。</item>
     </plurals>
     <plurals name="charges">
         <item quantity="other">%1$d 次充電</item>

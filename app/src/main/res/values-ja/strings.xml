@@ -218,10 +218,8 @@
     <string name="detect">検出</string>
     <string name="capacity_time_title">容量の推移</string>
     <string name="capacity_time_wait">有効な充電が2回あるとグラフが表示されます。</string>
-    <string name="legend_average">直近5回の平均</string>
     <string name="legend_trend">傾向</string>
     <string name="this_charge">今回</string>
-    <string name="average_of_5">5回平均</string>
     <string name="loss_year">年間の低下</string>
     <string name="predicted_on">%1$sの予測</string>
     <string name="open_session">この充電を開く</string>
@@ -234,7 +232,7 @@
     <string name="last_full_none" formatted="false">満充電はまだ記録されていません。15%未満から充電し、完全に充電されるまで接続してください。</string>
     <string name="last_full_note">ときどき満充電すると残量表示が正確に保たれます。月1回で十分です。</string>
     <string name="tip_health_title">状態の測定方法</string>
-    <string name="tip_health" formatted="false">BattNavoは残量が増える間に流れ込むmAhを数えます。長い充電ほど正確なため、60%以上の充電のみを使い、直近5回の平均を結果とします。</string>
+    <string name="tip_health">BattNavoは、お使いのスマートフォンで1%がどれだけの量かを学習して積み上げます。幅の広い充電と実際の満充電ほど重視し、古い値や不自然な値の影響は薄れていきます。ときどき満充電にすると、結果がより正確になります。</string>
     <string name="span_month">30日</string>
     <string name="span_quarter">3か月</string>
     <string name="span_year">1年</string>
@@ -573,12 +571,24 @@
     <string name="widget_graph_text">過去24時間</string>
     <string name="plug_network">オンにしたときに接続していた Wi-Fi ネットワークでのみ動作します。</string>
     <string name="skip_active">今回は上限を超えて充電します</string>
+    <string name="gauge_says">スマートフォン内蔵の残量計の値は%1$sです</string>
+    <string name="method_full">実際の満充電時に直接読み取り</string>
+    <string name="method_level">電荷カウンターから読み取り</string>
+    <string name="method_span">今回のセッションで測定</string>
+    <string name="loss_none">今のところ、測定できるほどの低下はありません。</string>
+    <string name="cycle_note">充電器を何回つないでも、電池1本分の充電と放電で1サイクルです</string>
+    <string name="cycle_phone">電池が新品のときからスマートフォンが数えた値</string>
+    <string name="cycle_estimate">%1$s以降の使い方から推定</string>
+    <string name="cycle_wait">約1週間でBattNavoが推定できるようになります。</string>
+    <string name="per_year">年間サイクル数</string>
+    <string name="in_use_since">使用開始</string>
+    <string name="wear_extra">高温、低温、急速充電により%1$s増加しました</string>
 
     <plurals name="days_ago">
         <item quantity="other">%1$d日前</item>
     </plurals>
     <plurals name="health_basis">
-        <item quantity="other">%1$d回の充電と測定量%2$sに基づきます。</item>
+        <item quantity="other">%1$d回の測定と%2$sの充電量に基づいています。</item>
     </plurals>
     <plurals name="charges">
         <item quantity="other">充電%1$d回</item>

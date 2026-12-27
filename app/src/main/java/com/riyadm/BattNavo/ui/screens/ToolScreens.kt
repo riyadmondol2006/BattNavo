@@ -46,6 +46,7 @@ import com.riyadm.BattNavo.core.Calibration
 import com.riyadm.BattNavo.core.Calibrator
 import com.riyadm.BattNavo.core.CurrentSign
 import com.riyadm.BattNavo.core.CurrentUnit
+import com.riyadm.BattNavo.core.Cycles
 import com.riyadm.BattNavo.data.BackupEvery
 import com.riyadm.BattNavo.data.BackupWorker
 import com.riyadm.BattNavo.data.Metric
@@ -61,12 +62,12 @@ import com.riyadm.BattNavo.ui.components.LinkRow
 import com.riyadm.BattNavo.ui.components.Meter
 import com.riyadm.BattNavo.ui.components.Muted
 import com.riyadm.BattNavo.ui.components.Panel
-import com.riyadm.BattNavo.ui.components.TextAction
 import com.riyadm.BattNavo.ui.components.Screen
 import com.riyadm.BattNavo.ui.components.Stat
 import com.riyadm.BattNavo.ui.components.Stats
 import com.riyadm.BattNavo.ui.components.SwitchRow
 import com.riyadm.BattNavo.ui.components.TableRow
+import com.riyadm.BattNavo.ui.components.TextAction
 import com.riyadm.BattNavo.ui.components.card
 import com.riyadm.BattNavo.ui.theme.Figures
 import com.riyadm.BattNavo.ui.theme.LocalTones
@@ -209,8 +210,7 @@ fun BatteryFactsScreen(vm: MainViewModel, s: Settings, go: (String) -> Unit, bac
             }
             card("measured") {
                 Panel(stringResource(R.string.facts_measured)) {
-                    val charges = sessions.orEmpty().filter { it.charging }
-                    val cycles = charges.sumOf { it.levelDelta.coerceAtLeast(0) } / 100.0
+                    val cycles = Cycles.equivalent(sessions.orEmpty(), s.designMah.toDouble())
                     DataTable(
                         listOf(
                             TableRow(stringResource(R.string.design), listOf(f.mah(s.designMah.toDouble().takeIf { it > 0 }))),

@@ -218,10 +218,8 @@
     <string name="detect">Identifiera</string>
     <string name="capacity_time_title">Kapacitet över tid</string>
     <string name="capacity_time_wait">Diagrammet visas efter två laddningar som räknas.</string>
-    <string name="legend_average">Snitt av 5 laddningar</string>
     <string name="legend_trend">Trend</string>
     <string name="this_charge">Denna laddning</string>
-    <string name="average_of_5">Snitt av 5</string>
     <string name="loss_year">Förlust per år</string>
     <string name="predicted_on">Väntas %1$s</string>
     <string name="open_session">Öppna laddningen</string>
@@ -234,7 +232,7 @@
     <string name="last_full_none" formatted="false">Ingen fulladdning har setts än. Börja under 15 % och låt laddaren sitta i tills batteriet är helt fullt.</string>
     <string name="last_full_note">En fulladdning då och då håller procenttalet korrekt. En gång i månaden räcker.</string>
     <string name="tip_health_title">Så mäts hälsan</string>
-    <string name="tip_health" formatted="false">BattNavo räknar de mAh som går in medan procenten stiger. Långa laddningar säger mer än korta, så bara laddningar på 60 % eller mer räknas och resultatet är snittet av de fem senaste.</string>
+    <string name="tip_health">BattNavo lär sig vad varje enskild procent är värd på din telefon och lägger ihop dem. Stora laddningar och riktiga fulladdningar väger tyngst, medan gamla och udda värden tonas ned. En full laddning då och då ger ett skarpare resultat.</string>
     <string name="span_month">30 dagar</string>
     <string name="span_quarter">3 månader</string>
     <string name="span_year">1 år</string>
@@ -573,14 +571,26 @@
     <string name="widget_graph_text">De senaste 24 timmarna</string>
     <string name="plug_network">Fungerar bara på det Wi-Fi-nätverk du är ansluten till när du slår på detta.</string>
     <string name="skip_active">Laddar förbi gränsen den här gången</string>
+    <string name="gauge_says">Telefonens eget mätchip visar %1$s</string>
+    <string name="method_full">Avläst direkt vid en riktig full laddning</string>
+    <string name="method_level">Avläst från laddningsräknaren</string>
+    <string name="method_span">Uppmätt under den här laddningen</string>
+    <string name="loss_none">Ingen mätbar förlust än så länge.</string>
+    <string name="cycle_note">En cykel är ett helt batteri med laddning in och ut, oavsett hur många gånger du kopplat in</string>
+    <string name="cycle_phone">Räknat av telefonen sedan batteriet var nytt</string>
+    <string name="cycle_estimate">Uppskattat utifrån dina vanor sedan %1$s</string>
+    <string name="cycle_wait">BattNavo kan uppskatta detta efter ungefär en vecka.</string>
+    <string name="per_year">Cykler per år</string>
+    <string name="in_use_since">Telefonen används sedan</string>
+    <string name="wear_extra">Värme, kyla eller snabbladdning lade till %1$s</string>
 
     <plurals name="days_ago">
         <item quantity="one">%1$d dag sedan</item>
         <item quantity="other">%1$d dagar sedan</item>
     </plurals>
     <plurals name="health_basis">
-        <item quantity="one">Baserat på %1$d laddning och %2$s uppmätta.</item>
-        <item quantity="other">Baserat på %1$d laddningar och %2$s uppmätta.</item>
+        <item quantity="one">Baserat på %1$d mätning och %2$s laddning.</item>
+        <item quantity="other">Baserat på %1$d mätningar och %2$s laddning.</item>
     </plurals>
     <plurals name="charges">
         <item quantity="one">%1$d laddning</item>

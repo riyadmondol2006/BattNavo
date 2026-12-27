@@ -1,5 +1,6 @@
 package com.riyadm.BattNavo.core
 
+import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.Index
 import androidx.room.PrimaryKey
@@ -69,6 +70,18 @@ data class Session(
     val excluded: Boolean = false,
     val measured: Boolean = false,
     val gaps: Int = 0,
+    /** Every bit of this session came from a precise hardware counter. */
+    @ColumnInfo(defaultValue = "0") val counted: Boolean = false,
+    /** Level and charge so far at the first and the last moment the level changed. */
+    val edgeLevel0: Int? = null,
+    val edgeMah0: Double? = null,
+    val edgeLevel1: Int? = null,
+    val edgeMah1: Double? = null,
+    /** What the counter itself said at the last change, and once the battery was really full. */
+    val edgeCounter: Double? = null,
+    val fullCounter: Double? = null,
+    /** Charge for each single percent between the two edges, in 0.1 mAh, comma separated. */
+    val steps: String? = null,
 ) {
     val offMs get() = awakeMs + sleepMs
     val activeMs get() = onMs + offMs

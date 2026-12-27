@@ -218,10 +218,8 @@
     <string name="detect">पता लगाएं</string>
     <string name="capacity_time_title">समय के साथ क्षमता</string>
     <string name="capacity_time_wait">गिने जाने वाले दो चार्ज के बाद चार्ट दिखेगा.</string>
-    <string name="legend_average">5 चार्ज का औसत</string>
     <string name="legend_trend">रुझान</string>
     <string name="this_charge">यह चार्ज</string>
-    <string name="average_of_5">5 का औसत</string>
     <string name="loss_year">सालाना कमी</string>
     <string name="predicted_on">%1$s को अनुमानित</string>
     <string name="open_session">यह चार्ज खोलें</string>
@@ -234,7 +232,7 @@
     <string name="last_full_none" formatted="false">अभी तक कोई फ़ुल चार्ज नहीं दिखा. 15% से नीचे से शुरू करें और बैटरी सच में फ़ुल होने तक चार्जर लगा रहने दें.</string>
     <string name="last_full_note">कभी-कभार फ़ुल चार्ज करने से प्रतिशत सटीक रहता है. महीने में एक बार काफ़ी है.</string>
     <string name="tip_health_title">सेहत कैसे मापी जाती है</string>
-    <string name="tip_health" formatted="false">प्रतिशत बढ़ने के दौरान कितने mAh अंदर गए, BattNavo यह गिनता है. लंबे चार्ज छोटे चार्ज से ज़्यादा बताते हैं, इसलिए सिर्फ़ 60% या उससे ज़्यादा के चार्ज गिने जाते हैं और नतीजा पिछले पांच का औसत होता है.</string>
+    <string name="tip_health">BattNavo सीखता है कि आपके फ़ोन पर हर एक प्रतिशत कितने के बराबर है और उन्हें जोड़ता है. बड़े चार्ज और असली फ़ुल चार्ज सबसे ज़्यादा मायने रखते हैं, जबकि पुरानी और अजीब रीडिंग का असर घटता जाता है. कभी-कभार फ़ुल चार्ज करने से नतीजा और सटीक होता है.</string>
     <string name="span_month">30 दिन</string>
     <string name="span_quarter">3 महीने</string>
     <string name="span_year">1 साल</string>
@@ -573,14 +571,26 @@
     <string name="widget_graph_text">पिछले 24 घंटे</string>
     <string name="plug_network">यह केवल उसी Wi-Fi नेटवर्क पर काम करता है जिससे आप इसे चालू करते समय जुड़े हों।</string>
     <string name="skip_active">इस बार सीमा से ऊपर चार्ज हो रहा है</string>
+    <string name="gauge_says">आपके फ़ोन की अपनी मापने वाली चिप के अनुसार %1$s</string>
+    <string name="method_full">असली फ़ुल चार्ज पर सीधे पढ़ा गया</string>
+    <string name="method_level">चार्ज काउंटर से पढ़ा गया</string>
+    <string name="method_span">इस सेशन में मापा गया</string>
+    <string name="loss_none">अब तक मापने लायक कोई कमी नहीं.</string>
+    <string name="cycle_note">एक साइकल यानी पूरी बैटरी जितना चार्ज अंदर और बाहर होना, चाहे आपने कितनी भी बार प्लग लगाया हो</string>
+    <string name="cycle_phone">बैटरी नई होने से अब तक आपके फ़ोन की गिनती</string>
+    <string name="cycle_estimate">%1$s से आपकी आदतों के आधार पर अनुमान</string>
+    <string name="cycle_wait">BattNavo लगभग एक हफ़्ते बाद इसका अनुमान लगा सकता है.</string>
+    <string name="per_year">साइकल प्रति वर्ष</string>
+    <string name="in_use_since">फ़ोन का उपयोग कब से</string>
+    <string name="wear_extra">गर्मी, ठंड या तेज़ चार्जिंग ने %1$s और जोड़ा</string>
 
     <plurals name="days_ago">
         <item quantity="one">%1$d दिन पहले</item>
         <item quantity="other">%1$d दिन पहले</item>
     </plurals>
     <plurals name="health_basis">
-        <item quantity="one">%1$d चार्ज और मापे गए %2$s के आधार पर.</item>
-        <item quantity="other">%1$d चार्ज और मापे गए %2$s के आधार पर.</item>
+        <item quantity="one">%1$d माप और %2$s चार्ज के आधार पर.</item>
+        <item quantity="other">%1$d मापों और %2$s चार्ज के आधार पर.</item>
     </plurals>
     <plurals name="charges">
         <item quantity="one">%1$d चार्ज</item>

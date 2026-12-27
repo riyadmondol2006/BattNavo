@@ -104,7 +104,7 @@ fun HistoryScreen(vm: MainViewModel, s: Settings, go: (String) -> Unit) {
             val list = sessions ?: return@LazyColumn
             val wide = Modifier.widthIn(max = 760.dp)
             item("level") { Column(wide) { LevelCard(vm) } }
-            item("chart") { Column(wide) { PeriodChart(list) } }
+            item("chart") { Column(wide) { PeriodChart(list, s.designMah.toDouble()) } }
             item("filter") {
                 FlowRow(wide.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     FilterChip(show == Show.ALL, { show = Show.ALL }, { Text(stringResource(R.string.filter_all)) })
@@ -191,7 +191,7 @@ private fun SessionRow(x: Session, s: Settings, modifier: Modifier, onClick: () 
 }
 
 @Composable
-private fun PeriodChart(sessions: List<Session>) {
+private fun PeriodChart(sessions: List<Session>, designMah: Double) {
     val f = LocalFmt.current
     val t = LocalTones.current
     var period by rememberSaveable { mutableStateOf(Period.DAY) }
@@ -201,7 +201,7 @@ private fun PeriodChart(sessions: List<Session>) {
     val count = when (period) { Period.DAY -> if (wide) 30 else 14; Period.WEEK -> if (wide) 26 else 12; Period.MONTH -> 12 }
     val zone = ZoneId.systemDefault()
     val firstDay = WeekFields.of(f.locale).firstDayOfWeek
-    val data = remember(sessions, period, count) { Reports.buckets(sessions, period, count, System.currentTimeMillis(), zone, firstDay) }
+    val data = remember(sessions, period, count) { Reports.buckets(sessions, period, count, System.currentTimeMillis(), zone, firstDay, designMah) }
     val sel = if (picked in data.indices) picked else data.lastIndex
     val fmt = remember(period, f.locale) { DateTimeFormatter.ofPattern(DateFormat.getBestDateTimePattern(f.locale, if (period == Period.MONTH) "MMM" else "MMMd"), f.locale) }
     fun label(d: LocalDate) = d.format(fmt)
@@ -274,7 +274,7 @@ fun SessionScreen(vm: MainViewModel, s: Settings, id: Long, back: () -> Unit) {
             }
             if (samples.size >= 2) card("chart") { SessionChart(samples, x) }
             if (x.charging) {
-                card("wear") { WearCard(x) }
+                card("wear") { WearCard(x, s) }
                 card("capacity") {
                     Panel(stringResource(R.string.capacity_title)) {
                         Stats { Stat(stringResource(R.string.estimated), f.mah(Health.capacityOf(x).takeIf { x.levelDelta >= 5 })) }

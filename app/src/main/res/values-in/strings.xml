@@ -218,10 +218,8 @@
     <string name="detect">Deteksi</string>
     <string name="capacity_time_title">Kapasitas dari waktu ke waktu</string>
     <string name="capacity_time_wait">Grafik muncul setelah dua pengisian yang dihitung.</string>
-    <string name="legend_average">Rata-rata 5 pengisian</string>
     <string name="legend_trend">Tren</string>
     <string name="this_charge">Pengisian ini</string>
-    <string name="average_of_5">Rata-rata 5</string>
     <string name="loss_year">Penurunan per tahun</string>
     <string name="predicted_on">Diperkirakan pada %1$s</string>
     <string name="open_session">Buka pengisian ini</string>
@@ -234,7 +232,7 @@
     <string name="last_full_none" formatted="false">Belum ada isi penuh. Mulai dari di bawah 15% dan biarkan charger terpasang sampai benar-benar penuh.</string>
     <string name="last_full_note">Sesekali isi penuh menjaga persentase tetap akurat. Sebulan sekali sudah cukup.</string>
     <string name="tip_health_title">Cara mengukur kesehatan</string>
-    <string name="tip_health" formatted="false">BattNavo menghitung mAh yang masuk saat persentase naik. Pengisian panjang lebih informatif, jadi hanya pengisian 60% atau lebih yang dihitung dan hasilnya rata-rata lima terakhir.</string>
+    <string name="tip_health">BattNavo mempelajari nilai setiap persen di ponsel Anda lalu menjumlahkannya. Pengisian dengan rentang lebar dan isi penuh yang sebenarnya paling diperhitungkan, sedangkan pembacaan lama dan janggal makin diabaikan. Isi penuh sesekali membuat hasilnya lebih akurat.</string>
     <string name="span_month">30 hari</string>
     <string name="span_quarter">3 bulan</string>
     <string name="span_year">1 tahun</string>
@@ -573,12 +571,24 @@
     <string name="widget_graph_text">24 jam terakhir</string>
     <string name="plug_network">Hanya berfungsi di jaringan Wi-Fi yang tersambung saat Anda mengaktifkannya.</string>
     <string name="skip_active">Kali ini mengisi melewati batas</string>
+    <string name="gauge_says">Chip pengukur baterai ponsel Anda menunjukkan %1$s</string>
+    <string name="method_full">Dibaca langsung saat benar-benar terisi penuh</string>
+    <string name="method_level">Dibaca dari penghitung muatan</string>
+    <string name="method_span">Diukur selama sesi ini</string>
+    <string name="loss_none">Sejauh ini belum ada penurunan yang terukur.</string>
+    <string name="cycle_note">Satu siklus adalah daya sebanyak satu baterai penuh yang masuk dan keluar, berapa kali pun Anda mencolokkan pengisi daya</string>
+    <string name="cycle_phone">Dihitung ponsel Anda sejak baterai masih baru</string>
+    <string name="cycle_estimate">Diperkirakan dari kebiasaan Anda sejak %1$s</string>
+    <string name="cycle_wait">BattNavo dapat memperkirakannya setelah sekitar seminggu.</string>
+    <string name="per_year">Siklus per tahun</string>
+    <string name="in_use_since">Ponsel dipakai sejak</string>
+    <string name="wear_extra">Panas, dingin, atau pengisian cepat menambah %1$s</string>
 
     <plurals name="days_ago">
         <item quantity="other">%1$d hari lalu</item>
     </plurals>
     <plurals name="health_basis">
-        <item quantity="other">Berdasarkan %1$d pengisian dan %2$s terukur.</item>
+        <item quantity="other">Berdasarkan %1$d pengukuran dan %2$s muatan.</item>
     </plurals>
     <plurals name="charges">
         <item quantity="other">%1$d pengisian</item>

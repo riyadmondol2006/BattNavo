@@ -405,12 +405,12 @@ class Monitor(private val app: App) {
         if (trivial) app.dao.remove(s.id) else app.dao.update(s)
         // With the date set far ahead, everything would look old enough to delete.
         if (clockTrusted) app.dao.pruneSamples(System.currentTimeMillis() - settings.keepSamplesDays * 86_400_000L)
-        if (s.charging) refreshCapacity(settings)
+        refreshCapacity(settings)
         if (settings.broadcasts && !trivial) broadcast(if (s.charging) "charge_ended" else "discharge_ended")
     }
 
     suspend fun refreshCapacity(s: Settings): HealthSummary {
-        val h = Health.summarize(app.dao.charges(), s.rules)
+        val h = Health.summarize(app.dao.allSessions(), s.rules)
         capacity = h.capacityMah?.takeIf { !h.provisional } ?: s.designMah.toDouble()
         return h
     }

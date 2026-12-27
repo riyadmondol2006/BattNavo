@@ -5,13 +5,18 @@ data class Wakelock(val uid: Int, val packages: List<String>, val name: String, 
 data class KernelWakelock(val name: String, val ms: Long, val count: Int)
 
 /** What Android itself recorded since the last full charge. */
-data class SystemStats(val batteryMs: Long, val apps: List<UidUse>, val wakelocks: List<Wakelock>, val kernel: List<KernelWakelock>)
+data class SystemStats(
+    val batteryMs: Long,
+    /** Capacity the fuel gauge has learned, in mAh. */
+    val learnedMah: Double?,
+    val apps: List<UidUse>, val wakelocks: List<Wakelock>, val kernel: List<KernelWakelock>)
 
 /**
  * Reads the report of `dumpsys batterystats --charged`. The more regular `--checkin` format would need
  * a permission that reaches across user accounts, which is too much to ask for a statistic.
  */
 object BatteryStatsParser {
+    private val learned = Regex("""^\s+Last learned battery capacity: ([\d.]+) mAh""")
     private val total = Regex("""^\s+Time on battery: (.+?) \(""")
     private val power = Regex("""^\s+uid (\S+): ([\d.]+)""", RegexOption.IGNORE_CASE)
     private val partial = Regex("""^\s+Wake lock (\S+) (.*): ((?:\d+(?:d|h|ms|m|s) ?)+)\((\d+) times\)""")
@@ -38,10 +43,12 @@ object BatteryStatsParser {
         val locks = mutableListOf<Wakelock>()
         val kernel = mutableListOf<KernelWakelock>()
         var batteryMs = -1L
+        var capacity: Double? = null
         var current: Int? = null
         var inPower = false
         lines.forEach { line ->
             if (batteryMs < 0) total.find(line)?.let { batteryMs = duration(it.groupValues[1]) }
+            learned.find(line)?.let { capacity = it.groupValues[1].toDoubleOrNull()?.takeIf { v -> v > 0 } }
             if (line.trimStart().startsWith("Estimated power use")) inPower = true else if (line.isBlank()) inPower = false
             if (inPower) power.find(line)?.let { m -> uid(m.groupValues[1])?.let { mah[it] = m.groupValues[2].toDoubleOrNull() ?: 0.0 } }
             section.matchEntire(line)?.let { current = uid(it.groupValues[1]) }
@@ -59,6 +66,7 @@ object BatteryStatsParser {
         val awake = locks.groupBy { it.uid }.mapValues { (_, l) -> l.sumOf { it.ms } }
         return SystemStats(
             batteryMs = batteryMs,
+            learnedMah = capacity,
             apps = (mah.keys + awake.keys + alarms.filterValues { it > 0 }.keys).map { UidUse(it, packages(it), mah[it] ?: 0.0, awake[it] ?: 0, alarms[it] ?: 0) }
                 .sortedByDescending { it.mah },
             wakelocks = locks.filter { it.ms > 0 }.sortedByDescending { it.ms },

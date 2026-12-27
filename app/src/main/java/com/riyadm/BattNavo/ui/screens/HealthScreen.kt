@@ -7,10 +7,15 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.DatePicker
+import androidx.compose.material3.DatePickerDialog
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.SelectableDates
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -27,8 +32,11 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.riyadm.BattNavo.R
 import com.riyadm.BattNavo.core.Confidence
+import com.riyadm.BattNavo.core.CycleReport
+import com.riyadm.BattNavo.core.CycleSource
 import com.riyadm.BattNavo.core.HealthSummary
 import com.riyadm.BattNavo.core.Insights
+import com.riyadm.BattNavo.core.Method
 import com.riyadm.BattNavo.core.Session
 import com.riyadm.BattNavo.core.Verdict
 import com.riyadm.BattNavo.core.Wear
@@ -64,6 +72,8 @@ fun HealthScreen(vm: MainViewModel, s: Settings, go: (String) -> Unit) {
     val health by vm.health.collectAsStateWithLifecycle()
     val sessions by vm.sessions.collectAsStateWithLifecycle()
     val lastFull by vm.lastFull.collectAsStateWithLifecycle(null)
+    val cycles by vm.cycles.collectAsStateWithLifecycle()
+    val gauge by vm.gauge.collectAsStateWithLifecycle(null)
     var editing by rememberSaveable { mutableStateOf(false) }
     var replacing by rememberSaveable { mutableStateOf(false) }
     val context = LocalContext.current
@@ -77,9 +87,10 @@ fun HealthScreen(vm: MainViewModel, s: Settings, go: (String) -> Unit) {
     Screen(stringResource(R.string.tab_health)) { pad ->
         CardGrid(pad) {
             val h = health ?: return@CardGrid
-            card("health") { HealthCard(h, s, vm.quickEstimate(s)) { editing = true } }
+            card("health") { HealthCard(h, s, vm.quickEstimate(s), gauge) { editing = true } }
+            cycles?.let { c -> card("cycles") { CycleCard(vm, s, c) } }
             card("capacity") { CapacityChart(h, s, go) }
-            card("wear") { WearChart(sessions.orEmpty().filter { it.charging }) }
+            card("wear") { WearChart(sessions.orEmpty().filter { it.charging }, s.designMah.toDouble()) }
             card("full") { LastFullCard(lastFull) }
             card("more") {
                 Panel(stringResource(R.string.health_more)) {
@@ -98,7 +109,7 @@ fun HealthScreen(vm: MainViewModel, s: Settings, go: (String) -> Unit) {
 }
 
 @Composable
-private fun HealthCard(h: HealthSummary, s: Settings, quickMah: Double?, edit: () -> Unit) {
+private fun HealthCard(h: HealthSummary, s: Settings, quickMah: Double?, gaugeMah: Double?, edit: () -> Unit) {
     val f = LocalFmt.current
     val t = LocalTones.current
     Panel(stringResource(R.string.health_title)) {
@@ -148,12 +159,61 @@ private fun HealthCard(h: HealthSummary, s: Settings, quickMah: Double?, edit: (
             )
             Muted(pluralStringResource(R.plurals.health_basis, h.sessionsUsed, h.sessionsUsed, f.mah(h.chargedMah)))
         }
+        if (gaugeMah != null) {
+            Gap(6.dp)
+            Muted(stringResource(R.string.gauge_says, f.mah(gaugeMah) + if (s.designMah > 0) " (" + f.pct(gaugeMah / s.designMah * 100) + ")" else ""))
+        }
         Gap(14.dp)
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Stat(stringResource(R.string.estimated), f.mah(cap), Modifier.weight(1f), style = Figures.small)
             Stat(stringResource(R.string.design), f.mah(s.designMah.toDouble().takeIf { it > 0 }), Modifier.weight(1f), style = Figures.small)
         }
         TextAction(stringResource(R.string.set_design), onClick = edit)
+    }
+}
+
+/** Full-charge equivalents over the whole life of the battery. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun CycleCard(vm: MainViewModel, s: Settings, c: CycleReport) {
+    val f = LocalFmt.current
+    var picking by rememberSaveable { mutableStateOf(false) }
+    val since = remember(s.inUseSince) { vm.inServiceSince(s) }
+    Panel(stringResource(R.string.cycle_count), note = stringResource(R.string.cycle_note)) {
+        val total = c.total
+        if (total != null) {
+            Text((if (c.source == CycleSource.ESTIMATE) "≈ " else "") + f.num(total), style = Figures.large)
+            Gap(4.dp)
+        }
+        Muted(
+            when (c.source) {
+                CycleSource.PHONE -> stringResource(R.string.cycle_phone)
+                CycleSource.ESTIMATE -> stringResource(R.string.cycle_estimate, f.date(if (s.batterySince > 0) s.batterySince else since))
+                CycleSource.NONE -> stringResource(R.string.cycle_wait)
+            },
+        )
+        Gap(12.dp)
+        Stats {
+            Stat(stringResource(R.string.cycles_seen), f.num(c.seen, 1), style = Figures.small)
+            c.perDay?.let {
+                Stat(stringResource(R.string.per_day), f.num(it, 2), style = Figures.small)
+                Stat(stringResource(R.string.per_year), f.num(it * 365), style = Figures.small)
+            }
+        }
+        if (c.source != CycleSource.PHONE && s.batterySince == 0L) LinkRow(stringResource(R.string.in_use_since), value = if (since > 0) f.date(since) else stringResource(R.string.not_set)) { picking = true }
+    }
+    if (picking) {
+        val state = rememberDatePickerState(
+            initialSelectedDateMillis = since.takeIf { it > 0 },
+            selectableDates = object : SelectableDates {
+                override fun isSelectableDate(utcTimeMillis: Long) = utcTimeMillis <= System.currentTimeMillis()
+            },
+        )
+        DatePickerDialog(
+            { picking = false },
+            confirmButton = { TextButton({ state.selectedDateMillis?.let { d -> vm.edit { it.copy(inUseSince = d) } }; picking = false }) { Text(stringResource(R.string.save)) } },
+            dismissButton = { TextButton({ picking = false }) { Text(stringResource(R.string.cancel)) } },
+        ) { DatePicker(state) }
     }
 }
 
@@ -201,8 +261,8 @@ private fun CapacityChart(h: HealthSummary, s: Settings, go: (String) -> Unit) {
         val primary = MaterialTheme.colorScheme.primary
         val lines = buildList {
             add(Line(points.map { it.session.startTime.toDouble() to it.capacityMah }, primary.copy(alpha = 0.55f), dots = true, width = 0f))
-            add(Line(points.map { it.session.startTime.toDouble() to it.movingAvgMah }, primary, width = 2.5f))
-            h.trend?.let { tr -> add(Line(listOf(lo to tr.at(lo.toLong()), hi to tr.at(hi.toLong())), t.drain, dashed = true)) }
+            add(Line(points.map { it.session.startTime.toDouble() to it.estimateMah }, primary, width = 2.5f))
+            h.trend?.takeIf { it.certain }?.let { tr -> add(Line(listOf(lo to tr.at(lo.toLong()), hi to tr.at(hi.toLong())), t.drain, dashed = true)) }
         }
         LineChart(
             lines, lo, hi, { f.num(it) }, { f.date(it.toLong()) }, stringResource(R.string.capacity_time_title),
@@ -211,8 +271,8 @@ private fun CapacityChart(h: HealthSummary, s: Settings, go: (String) -> Unit) {
         )
         Legend(
             buildList {
-                add(stringResource(R.string.legend_average) to primary)
-                if (h.trend != null) add(stringResource(R.string.legend_trend) to t.drain)
+                add(stringResource(R.string.estimated) to primary)
+                if (h.trend?.certain == true) add(stringResource(R.string.legend_trend) to t.drain)
             },
         )
         Gap(12.dp)
@@ -220,11 +280,22 @@ private fun CapacityChart(h: HealthSummary, s: Settings, go: (String) -> Unit) {
         Gap(6.dp)
         Stats {
             Stat(stringResource(R.string.this_charge), f.mah(sel.capacityMah), style = Figures.small)
-            Stat(stringResource(R.string.average_of_5), f.mah(sel.movingAvgMah), style = Figures.small)
-            if (s.designMah > 0) Stat(stringResource(R.string.health_title), f.pct(sel.movingAvgMah / s.designMah * 100), style = Figures.small)
+            Stat(stringResource(R.string.estimated), f.mah(sel.estimateMah), style = Figures.small)
+            if (s.designMah > 0) Stat(stringResource(R.string.health_title), f.pct(sel.estimateMah / s.designMah * 100), style = Figures.small)
         }
+        Gap(8.dp)
+        Muted(
+            stringResource(
+                when (sel.method) {
+                    Method.FULL -> R.string.method_full
+                    Method.LEVEL -> R.string.method_level
+                    Method.SPAN -> R.string.method_span
+                },
+            ),
+        )
         h.trend?.let { tr ->
             Gap(12.dp)
+            if (!tr.certain) return@let Muted(stringResource(R.string.loss_none))
             Stats {
                 val year = tr.perYear
                 Stat(stringResource(R.string.loss_year), if (s.designMah > 0) f.pct(-year / s.designMah * 100, 1) else f.mah(-year), style = Figures.small)
@@ -237,7 +308,7 @@ private fun CapacityChart(h: HealthSummary, s: Settings, go: (String) -> Unit) {
 }
 
 @Composable
-private fun WearChart(charges: List<Session>) {
+private fun WearChart(charges: List<Session>, designMah: Double) {
     val f = LocalFmt.current
     val t = LocalTones.current
     var span by rememberSaveable { mutableStateOf(Span.QUARTER) }
@@ -248,7 +319,7 @@ private fun WearChart(charges: List<Session>) {
         val list = remember(charges, span) {
             var sum = 0.0
             charges.filter { it.levelDelta > 0 && (span.days == 0 || it.startTime > now - span.days * 86_400_000L) }.sortedBy { it.startTime }
-                .map { s -> sum += Wear.cycles(s.startLevel, s.endLevel); s to sum }
+                .map { s -> sum += Wear.of(s, designMah); s to sum }
         }
         if (list.isEmpty()) return@Panel Muted(stringResource(R.string.wear_wait), Modifier.padding(top = 8.dp))
         val lo = list.first().first.startTime
@@ -268,7 +339,7 @@ private fun WearChart(charges: List<Session>) {
         }
         Gap(10.dp)
         val x = sel.first
-        Muted(stringResource(R.string.wear_selected, f.dateTime(x.startTime), f.pct(x.startLevel), f.pct(x.endLevel), f.cycles(Wear.cycles(x.startLevel, x.endLevel))))
+        Muted(stringResource(R.string.wear_selected, f.dateTime(x.startTime), f.pct(x.startLevel), f.pct(x.endLevel), f.cycles(Wear.of(x, designMah))))
     }
 }
 

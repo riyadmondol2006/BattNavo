@@ -218,10 +218,8 @@
     <string name="detect">Zistiť</string>
     <string name="capacity_time_title">Kapacita v čase</string>
     <string name="capacity_time_wait">Graf sa zobrazí po dvoch započítaných nabíjaniach.</string>
-    <string name="legend_average">Priemer z 5 nabíjaní</string>
     <string name="legend_trend">Trend</string>
     <string name="this_charge">Toto nabíjanie</string>
-    <string name="average_of_5">Priemer z 5</string>
     <string name="loss_year">Strata za rok</string>
     <string name="predicted_on">Očakávané %1$s</string>
     <string name="open_session">Otvoriť toto nabíjanie</string>
@@ -234,7 +232,7 @@
     <string name="last_full_none" formatted="false">Úplné nabitie sme zatiaľ nezaznamenali. Začnite pod 15 % a nechajte nabíjačku pripojenú, kým nebude batéria naozaj plná.</string>
     <string name="last_full_note">Občasné úplné nabitie udržiava ukazovateľ percent presný. Stačí raz za mesiac.</string>
     <string name="tip_health_title">Ako sa meria kondícia</string>
-    <string name="tip_health" formatted="false">BattNavo počíta mAh, ktoré natečú, kým percentá rastú. Dlhé nabíjania vypovedajú viac ako krátke, preto sa počítajú iba nabitia o 60 % a viac a výsledkom je priemer z posledných piatich.</string>
+    <string name="tip_health">BattNavo zisťuje, koľko na vašom telefóne znamená každé jedno percento, a hodnoty sčítava. Najväčšiu váhu majú dlhé a skutočné plné nabitia, staré a zvláštne údaje postupne slabnú. Občasné plné nabitie výsledok spresní.</string>
     <string name="span_month">30 dní</string>
     <string name="span_quarter">3 mesiace</string>
     <string name="span_year">1 rok</string>
@@ -573,6 +571,18 @@
     <string name="widget_graph_text">Posledných 24 hodín</string>
     <string name="plug_network">Funguje iba v sieti Wi-Fi, ku ktorej ste pripojení pri zapnutí.</string>
     <string name="skip_active">Tentoraz sa nabíja nad limit</string>
+    <string name="gauge_says">Merací čip v telefóne uvádza %1$s</string>
+    <string name="method_full">Odčítané priamo pri skutočnom plnom nabití</string>
+    <string name="method_level">Odčítané z počítadla náboja</string>
+    <string name="method_span">Namerané počas tejto relácie</string>
+    <string name="loss_none">Zatiaľ žiadna merateľná strata.</string>
+    <string name="cycle_note">Jeden cyklus je celá kapacita batérie nabitá a vybitá, bez ohľadu na to, koľkokrát ste pripojili nabíjačku</string>
+    <string name="cycle_phone">Počíta váš telefón od čias, keď bola batéria nová</string>
+    <string name="cycle_estimate">Odhad podľa vašich zvyklostí od %1$s</string>
+    <string name="cycle_wait">BattNavo to dokáže odhadnúť asi po týždni.</string>
+    <string name="per_year">Cyklov za rok</string>
+    <string name="in_use_since">Telefón sa používa od</string>
+    <string name="wear_extra">Horúčava, chlad alebo rýchle nabíjanie pridali %1$s</string>
 
     <plurals name="days_ago">
         <item quantity="one">pred %1$d dňom</item>
@@ -581,10 +591,10 @@
         <item quantity="other">pred %1$d dňami</item>
     </plurals>
     <plurals name="health_basis">
-        <item quantity="one">Vychádza z %1$d nabíjania a nameraných %2$s.</item>
-        <item quantity="few">Vychádza z %1$d nabíjaní a nameraných %2$s.</item>
-        <item quantity="many">Vychádza z %1$d nabíjaní a nameraných %2$s.</item>
-        <item quantity="other">Vychádza z %1$d nabíjaní a nameraných %2$s.</item>
+        <item quantity="one">Vychádza z %1$d merania a %2$s náboja.</item>
+        <item quantity="few">Vychádza z %1$d meraní a %2$s náboja.</item>
+        <item quantity="many">Vychádza z %1$d merania a %2$s náboja.</item>
+        <item quantity="other">Vychádza z %1$d meraní a %2$s náboja.</item>
     </plurals>
     <plurals name="charges">
         <item quantity="one">%1$d nabíjanie</item>

@@ -1,6 +1,7 @@
 package com.riyadm.BattNavo.data
 
 import android.content.Context
+import androidx.room.AutoMigration
 import androidx.room.Dao
 import androidx.room.Database
 import androidx.room.Insert
@@ -25,10 +26,10 @@ interface BatteryDao {
     @Update suspend fun update(s: Session)
     @Query("SELECT * FROM sessions WHERE open = 1 ORDER BY id DESC") suspend fun openSessions(): List<Session>
     @Query("SELECT * FROM sessions WHERE id = :id") fun session(id: Long): Flow<Session?>
+    @Query("SELECT * FROM sessions ORDER BY startTime") fun sessionsFlow(): Flow<List<Session>>
     @Query("SELECT * FROM sessions ORDER BY startTime DESC") fun sessions(): Flow<List<Session>>
     @Query("SELECT * FROM sessions ORDER BY startTime") suspend fun allSessions(): List<Session>
     @Query("SELECT * FROM sessions WHERE charging = 0 AND endTime >= :since") suspend fun dischargesSince(since: Long): List<Session>
-    @Query("SELECT * FROM sessions WHERE charging = 1 ORDER BY startTime") suspend fun charges(): List<Session>
     @Query("SELECT * FROM sessions WHERE charging = 1 ORDER BY startTime") fun chargesFlow(): Flow<List<Session>>
     @Query("UPDATE sessions SET excluded = :excluded WHERE id = :id") suspend fun setExcluded(id: Long, excluded: Boolean)
     @Query("UPDATE sessions SET charger = :name WHERE id = :id") suspend fun setCharger(id: Long, name: String?)
@@ -86,7 +87,7 @@ interface BatteryDao {
     }
 }
 
-@Database(entities = [Session::class, Sample::class, AppUsage::class, Gap::class, ChargerTest::class], version = 1)
+@Database(entities = [Session::class, Sample::class, AppUsage::class, Gap::class, ChargerTest::class], version = 2, autoMigrations = [AutoMigration(from = 1, to = 2)])
 abstract class BatteryDb : RoomDatabase() {
     abstract fun dao(): BatteryDao
 

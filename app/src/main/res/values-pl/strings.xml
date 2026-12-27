@@ -218,10 +218,8 @@
     <string name="detect">Wykryj</string>
     <string name="capacity_time_title">Pojemność w czasie</string>
     <string name="capacity_time_wait">Wykres pojawi się po dwóch liczących się ładowaniach.</string>
-    <string name="legend_average">Średnia z 5 ładowań</string>
     <string name="legend_trend">Trend</string>
     <string name="this_charge">To ładowanie</string>
-    <string name="average_of_5">Średnia z 5</string>
     <string name="loss_year">Ubytek rocznie</string>
     <string name="predicted_on">Przewidywane: %1$s</string>
     <string name="open_session">Otwórz to ładowanie</string>
@@ -234,7 +232,7 @@
     <string name="last_full_none" formatted="false">Nie było jeszcze pełnego ładowania. Zacznij poniżej 15% i nie odłączaj, aż bateria będzie naprawdę pełna.</string>
     <string name="last_full_note">Pełne ładowanie co jakiś czas utrzymuje dokładność procentów. Wystarczy raz w miesiącu.</string>
     <string name="tip_health_title">Jak mierzona jest kondycja</string>
-    <string name="tip_health" formatted="false">BattNavo liczy mAh wpływające, gdy rośnie procent. Długie ładowania mówią więcej niż krótkie, więc liczą się tylko te o 60% lub więcej, a wynik to średnia z pięciu ostatnich.</string>
+    <string name="tip_health">BattNavo uczy się, ile na Twoim telefonie wart jest każdy pojedynczy procent, i sumuje te wartości. Najbardziej liczą się długie i prawdziwe pełne ładowania, a stare i nietypowe odczyty z czasem tracą znaczenie. Pełne ładowanie od czasu do czasu daje dokładniejszy wynik.</string>
     <string name="span_month">30 dni</string>
     <string name="span_quarter">3 miesiące</string>
     <string name="span_year">1 rok</string>
@@ -573,6 +571,18 @@
     <string name="widget_graph_text">Ostatnie 24 godziny</string>
     <string name="plug_network">Działa tylko w sieci Wi-Fi, z którą masz połączenie w chwili włączenia.</string>
     <string name="skip_active">Tym razem ładuje się powyżej limitu</string>
+    <string name="gauge_says">Układ pomiarowy w telefonie podaje %1$s</string>
+    <string name="method_full">Odczytane bezpośrednio przy prawdziwym pełnym naładowaniu</string>
+    <string name="method_level">Odczytane z licznika ładunku</string>
+    <string name="method_span">Zmierzone podczas tej sesji</string>
+    <string name="loss_none">Na razie brak mierzalnej utraty.</string>
+    <string name="cycle_note">Jeden cykl to cała pojemność baterii naładowana i zużyta, niezależnie od tego, ile razy podłączasz telefon</string>
+    <string name="cycle_phone">Liczone przez telefon, odkąd bateria była nowa</string>
+    <string name="cycle_estimate">Szacunek na podstawie Twoich nawyków od %1$s</string>
+    <string name="cycle_wait">BattNavo oszacuje to po około tygodniu.</string>
+    <string name="per_year">Cykle rocznie</string>
+    <string name="in_use_since">Telefon w użyciu od</string>
+    <string name="wear_extra">Upał, zimno lub szybkie ładowanie dodały %1$s</string>
 
     <plurals name="days_ago">
         <item quantity="one">%1$d dzień temu</item>
@@ -581,10 +591,10 @@
         <item quantity="other">%1$d dnia temu</item>
     </plurals>
     <plurals name="health_basis">
-        <item quantity="one">Na podstawie %1$d ładowania i %2$s zmierzonych.</item>
-        <item quantity="few">Na podstawie %1$d ładowań i %2$s zmierzonych.</item>
-        <item quantity="many">Na podstawie %1$d ładowań i %2$s zmierzonych.</item>
-        <item quantity="other">Na podstawie %1$d ładowania i %2$s zmierzonych.</item>
+        <item quantity="one">Na podstawie %1$d pomiaru i %2$s ładunku.</item>
+        <item quantity="few">Na podstawie %1$d pomiarów i %2$s ładunku.</item>
+        <item quantity="many">Na podstawie %1$d pomiarów i %2$s ładunku.</item>
+        <item quantity="other">Na podstawie %1$d pomiaru i %2$s ładunku.</item>
     </plurals>
     <plurals name="charges">
         <item quantity="one">%1$d ładowanie</item>

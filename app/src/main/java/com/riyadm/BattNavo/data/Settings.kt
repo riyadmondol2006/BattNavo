@@ -62,7 +62,10 @@ data class Settings(
 
     val ignoreHigh: Boolean = true,
     val ignoreLow: Boolean = true,
-    val minDelta: Int = 60,
+    /** Smallest session that counts towards health, in percent. */
+    val minSpan: Int = 15,
+    /** When this phone went into service, if the user corrected the guess; 0 otherwise. */
+    val inUseSince: Long = 0,
 
     val alarmOn: Boolean = true,
     val target: Int = 80,
@@ -133,7 +136,7 @@ data class Settings(
     val keepSamplesDays: Int = 90,
 ) {
     val alerts get() = AlertConfig(alarmOn, target, repeatMin, fullOn, hotOn, hotC, lowOn, low, drainOn, coldOn, coldC)
-    val rules get() = HealthRules(designMah.toDouble(), minDelta, ignoreHigh, ignoreLow, batterySince)
+    val rules get() = HealthRules(designMah.toDouble(), minSpan, ignoreHigh, ignoreLow, batterySince)
     val useCounter get() = when (measure) {
         MeasureMode.AUTO -> counterTrusted == true
         MeasureMode.COUNTER -> true
@@ -145,7 +148,7 @@ data class Settings(
         // An older backup must not bring the previous battery back.
         batterySince = maxOf(batterySince, o.batterySince), osUpdates = (osUpdates + o.osUpdates).distinct().sortedBy { it.time }.takeLast(10),
     ) else copy(
-        designMah = o.designMah, designByUser = o.designByUser, dualCell = o.dualCell, seriesCells = o.seriesCells, measure = o.measure, batterySince = o.batterySince, osUpdates = o.osUpdates,
+        designMah = o.designMah, designByUser = o.designByUser, dualCell = o.dualCell, seriesCells = o.seriesCells, measure = o.measure, batterySince = o.batterySince, osUpdates = o.osUpdates, inUseSince = o.inUseSince,
     )).copy(
         onboarded = o.onboarded, monitorOn = o.monitorOn, currentUnit = o.currentUnit, currentSign = o.currentSign,
         sensorByUser = o.sensorByUser, signDraining = o.signDraining, signCharging = o.signCharging,

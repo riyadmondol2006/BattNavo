@@ -218,10 +218,8 @@
     <string name="detect">ตรวจหา</string>
     <string name="capacity_time_title">ความจุตามช่วงเวลา</string>
     <string name="capacity_time_wait">กราฟจะแสดงหลังมีการชาร์จที่นับได้สองครั้ง</string>
-    <string name="legend_average">เฉลี่ย 5 ครั้ง</string>
     <string name="legend_trend">แนวโน้ม</string>
     <string name="this_charge">ครั้งนี้</string>
-    <string name="average_of_5">เฉลี่ย 5 ครั้ง</string>
     <string name="loss_year">ลดลงต่อปี</string>
     <string name="predicted_on">คาดว่าวันที่ %1$s</string>
     <string name="open_session">เปิดการชาร์จนี้</string>
@@ -234,7 +232,7 @@
     <string name="last_full_none" formatted="false">ยังไม่พบการชาร์จเต็ม ลองเริ่มจากต่ำกว่า 15% แล้วเสียบไว้จนแบตเต็มจริง</string>
     <string name="last_full_note">ชาร์จเต็มเป็นครั้งคราวช่วยให้เปอร์เซ็นต์แม่นยำ เดือนละครั้งก็พอ</string>
     <string name="tip_health_title">วัดสุขภาพอย่างไร</string>
-    <string name="tip_health" formatted="false">BattNavo นับ mAh ที่ไหลเข้าขณะเปอร์เซ็นต์เพิ่มขึ้น การชาร์จยาวบอกได้มากกว่าสั้น จึงนับเฉพาะการชาร์จตั้งแต่ 60% ขึ้นไป และใช้ค่าเฉลี่ยห้าครั้งล่าสุด</string>
+    <string name="tip_health">BattNavo เรียนรู้ว่าแต่ละเปอร์เซ็นต์บนโทรศัพท์ของคุณมีค่าเท่าไร แล้วนำมารวมกัน การชาร์จช่วงกว้างและการชาร์จเต็มจริงมีน้ำหนักมากที่สุด ส่วนค่าที่เก่าและค่าที่ผิดปกติจะค่อยๆ ลดน้ำหนักลง ชาร์จให้เต็มเป็นครั้งคราวจะช่วยให้ผลแม่นยำขึ้น</string>
     <string name="span_month">30 วัน</string>
     <string name="span_quarter">3 เดือน</string>
     <string name="span_year">1 ปี</string>
@@ -573,12 +571,24 @@
     <string name="widget_graph_text">24 ชั่วโมงที่ผ่านมา</string>
     <string name="plug_network">ใช้ได้เฉพาะบนเครือข่าย Wi-Fi ที่คุณเชื่อมต่ออยู่ตอนเปิดใช้</string>
     <string name="skip_active">ครั้งนี้ชาร์จเกินขีดจำกัด</string>
+    <string name="gauge_says">ชิปวัดแบตในโทรศัพท์ของคุณแจ้งว่า %1$s</string>
+    <string name="method_full">อ่านค่าโดยตรงตอนชาร์จเต็มจริง</string>
+    <string name="method_level">อ่านจากตัวนับประจุ</string>
+    <string name="method_span">วัดจากเซสชันนี้</string>
+    <string name="loss_none">ยังไม่พบการสูญเสียที่วัดได้</string>
+    <string name="cycle_note">หนึ่งรอบคือการชาร์จเข้าและใช้ออกรวมเท่ากับแบตเต็มหนึ่งก้อน ไม่ว่าจะเสียบชาร์จกี่ครั้ง</string>
+    <string name="cycle_phone">โทรศัพท์นับไว้ตั้งแต่แบตยังใหม่</string>
+    <string name="cycle_estimate">ประมาณจากพฤติกรรมการใช้ของคุณตั้งแต่ %1$s</string>
+    <string name="cycle_wait">BattNavo จะประมาณค่านี้ได้หลังผ่านไปราวหนึ่งสัปดาห์</string>
+    <string name="per_year">รอบต่อปี</string>
+    <string name="in_use_since">เริ่มใช้โทรศัพท์</string>
+    <string name="wear_extra">ความร้อน ความเย็น หรือการชาร์จเร็วเพิ่มการสึกหรอ %1$s</string>
 
     <plurals name="days_ago">
         <item quantity="other">%1$d วันก่อน</item>
     </plurals>
     <plurals name="health_basis">
-        <item quantity="other">คำนวณจากการชาร์จ %1$d ครั้งและวัดได้ %2$s</item>
+        <item quantity="other">คำนวณจากการวัด %1$d ครั้ง และประจุ %2$s</item>
     </plurals>
     <plurals name="charges">
         <item quantity="other">ชาร์จ %1$d ครั้ง</item>

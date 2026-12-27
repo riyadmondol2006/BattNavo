@@ -218,10 +218,8 @@
     <string name="detect">اكتشاف</string>
     <string name="capacity_time_title">السعة مع مرور الوقت</string>
     <string name="capacity_time_wait">يظهر الرسم البياني بعد شحنتين محتسبتين.</string>
-    <string name="legend_average">متوسط 5 شحنات</string>
     <string name="legend_trend">الاتجاه</string>
     <string name="this_charge">هذه الشحنة</string>
-    <string name="average_of_5">متوسط 5</string>
     <string name="loss_year">الفقد سنويًا</string>
     <string name="predicted_on">المتوقع في %1$s</string>
     <string name="open_session">فتح هذه الشحنة</string>
@@ -234,7 +232,7 @@
     <string name="last_full_none" formatted="false">لم يُرصد شحن كامل بعد. ابدأ الشحن من أقل من 15% واترك الشاحن حتى تمتلئ البطارية تمامًا.</string>
     <string name="last_full_note">الشحن الكامل من حين لآخر يحافظ على دقة النسبة. مرة في الشهر تكفي.</string>
     <string name="tip_health_title">كيف تُقاس الصحة</string>
-    <string name="tip_health" formatted="false">يحسب BattNavo عدد mAh التي تدخل بينما ترتفع النسبة. الشحنات الطويلة أدق من القصيرة، لذا لا تُحتسب إلا الشحنات بمقدار 60% أو أكثر، والنتيجة هي متوسط آخر خمس.</string>
+    <string name="tip_health">يتعلّم BattNavo ما يساويه كل 1% على هاتفك ثم يجمعها. للشحنات الكبيرة والشحنات الكاملة الفعلية الوزن الأكبر، بينما يتلاشى تأثير القراءات القديمة والغريبة. والشحن الكامل من حين لآخر يجعل النتيجة أدق.</string>
     <string name="span_month">30 يومًا</string>
     <string name="span_quarter">3 أشهر</string>
     <string name="span_year">سنة</string>
@@ -573,6 +571,18 @@
     <string name="widget_graph_text">آخر 24 ساعة</string>
     <string name="plug_network">يعمل فقط على شبكة Wi-Fi التي تتصل بها عند التفعيل.</string>
     <string name="skip_active">يتجاوز الشحن الحد هذه المرة</string>
+    <string name="gauge_says">تشير شريحة القياس في هاتفك إلى %1$s</string>
+    <string name="method_full">قُرئت مباشرةً عند شحن كامل فعلي</string>
+    <string name="method_level">قُرئت من عدّاد الشحن</string>
+    <string name="method_span">قيست خلال هذه الجلسة</string>
+    <string name="loss_none">لا يوجد فقدان يمكن قياسه حتى الآن.</string>
+    <string name="cycle_note">الدورة الواحدة هي شحن بطارية كاملة وتفريغها، مهما كان عدد مرات توصيل الشاحن</string>
+    <string name="cycle_phone">عدّها هاتفك منذ أن كانت البطارية جديدة</string>
+    <string name="cycle_estimate">مقدَّرة من عاداتك منذ %1$s</string>
+    <string name="cycle_wait">يمكن لتطبيق BattNavo تقدير ذلك بعد أسبوع تقريبًا.</string>
+    <string name="per_year">الدورات سنويًا</string>
+    <string name="in_use_since">الهاتف مستخدم منذ</string>
+    <string name="wear_extra">أضافت الحرارة أو البرودة أو الشحن السريع %1$s</string>
 
     <plurals name="days_ago">
         <item quantity="zero">قبل %1$d يوم</item>
@@ -583,12 +593,12 @@
         <item quantity="other">قبل %1$d يوم</item>
     </plurals>
     <plurals name="health_basis">
-        <item quantity="zero">استنادًا إلى %1$d شحنة و%2$s مقاسة.</item>
-        <item quantity="one">استنادًا إلى شحنة واحدة و%2$s مقاسة.</item>
-        <item quantity="two">استنادًا إلى شحنتين و%2$s مقاسة.</item>
-        <item quantity="few">استنادًا إلى %1$d شحنات و%2$s مقاسة.</item>
-        <item quantity="many">استنادًا إلى %1$d شحنة و%2$s مقاسة.</item>
-        <item quantity="other">استنادًا إلى %1$d شحنة و%2$s مقاسة.</item>
+        <item quantity="zero">استنادًا إلى %1$d قياس و%2$s من الشحن.</item>
+        <item quantity="one">استنادًا إلى قياس واحد و%2$s من الشحن.</item>
+        <item quantity="two">استنادًا إلى قياسين و%2$s من الشحن.</item>
+        <item quantity="few">استنادًا إلى %1$d قياسات و%2$s من الشحن.</item>
+        <item quantity="many">استنادًا إلى %1$d قياسًا و%2$s من الشحن.</item>
+        <item quantity="other">استنادًا إلى %1$d قياس و%2$s من الشحن.</item>
     </plurals>
     <plurals name="charges">
         <item quantity="zero">%1$d شحنة</item>

@@ -3,6 +3,7 @@ package com.riyadm.BattNavo.core
 import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.min
+import kotlin.math.roundToInt
 
 data class MeasureConfig(
     /** Use the hardware charge counter instead of integrating current. */
@@ -81,6 +82,7 @@ class SessionEngine {
             it.copy(
                 onMah = abs(it.onMah * factor), awakeMah = abs(it.awakeMah * factor), sleepMah = abs(it.sleepMah * factor), gapMah = abs(it.gapMah * factor),
                 energyMwh = abs(it.energyMwh * factor), peakMa = it.peakMa * factor, peakMw = it.peakMw * factor,
+                counted = false, edgeLevel0 = null, edgeMah0 = null, edgeLevel1 = null, edgeMah1 = null, edgeCounter = null, steps = null,
             )
         }
     }
@@ -113,7 +115,10 @@ class SessionEngine {
             pct.coerceAtLeast(0) * cfg.capacityMah / 100
         }
         val material = gap > MATERIAL_GAP
-        session = stored.copy(
+        val exact = cfg.useCounter && lastCounterMah != null && now.counterMah != null
+        // A guessed amount must not end up as evidence, so exact measuring starts over after it.
+        val base = if (exact || pct <= 0) stored else stored.copy(counted = false, edgeLevel0 = null, edgeMah0 = null, edgeLevel1 = null, edgeMah1 = null, edgeCounter = null, steps = null)
+        session = base.copy(
             endTime = now.wallMs,
             endLevel = now.level,
             gapMs = stored.gapMs + gap,
@@ -212,6 +217,7 @@ class SessionEngine {
             tempMsSum = s0.tempMsSum + (prev.tempC + now.tempC) / 2.0 * (countMs + countSleep),
             peakMa = max(s0.peakMa, (i1 ?: 0.0) * sign),
             peakMw = max(s0.peakMw, if ((i1 ?: 0.0) * sign > 0) power else 0.0),
+            counted = byCounter != null && (s0.counted || s0.activeMs + s0.gapMs == 0L),
             measured = s0.measured || i1 != null || byCounter != null,
             plug = if (now.charging) now.plug.name else s0.plug,
         )
@@ -239,6 +245,18 @@ class SessionEngine {
                         sleepPct = s.sleepPct + moved * wSleep / sum,
                     )
                 } else if (on) s.copy(onPct = s.onPct + moved) else s.copy(awakePct = s.awakePct + moved)
+                val total = s.totalMah
+                val before = s.edgeMah1
+                val steps = if (before == null) null else {
+                    // A phone that slept through several percent reports them at once; share them out evenly.
+                    val each = ((total - before) / moved * 10).roundToInt().toString()
+                    (listOfNotNull(s.steps) + List(moved) { each }).joinToString(",")
+                }
+                s = s.copy(
+                    steps = steps,
+                    edgeLevel0 = s.edgeLevel0 ?: now.level, edgeMah0 = s.edgeMah0 ?: total,
+                    edgeLevel1 = now.level, edgeMah1 = total, edgeCounter = now.counterMah,
+                )
                 clearPending()
             }
             s = s.copy(endLevel = now.level)
@@ -248,7 +266,7 @@ class SessionEngine {
             // One low reading can be a load spike or the charger renegotiating, so wait for it to last.
             val since = if (isReallyFull(now, cfg)) fullSince ?: now.elapsedMs else null
             fullSince = since
-            if (since != null && now.elapsedMs - since >= FULL_HOLD) s = s.copy(fullTime = now.wallMs)
+            if (since != null && now.elapsedMs - since >= FULL_HOLD) s = s.copy(fullTime = now.wallMs, fullCounter = now.counterMah)
         }
         return Triple(s, awakeMah + sleepMah, slept)
     }

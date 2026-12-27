@@ -86,7 +86,7 @@ object Reports {
     }
 
     /** The last [count] periods, oldest first, including empty ones so the axis stays regular. */
-    fun buckets(sessions: List<Session>, period: Period, count: Int, now: Long, zone: ZoneId, weekStart: DayOfWeek = DayOfWeek.MONDAY): List<Bucket> {
+    fun buckets(sessions: List<Session>, period: Period, count: Int, now: Long, zone: ZoneId, weekStart: DayOfWeek = DayOfWeek.MONDAY, designMah: Double = 0.0): List<Bucket> {
         val current = bucketStart(now, period, zone, weekStart)
         val starts = (count - 1 downTo 0).map {
             when (period) {
@@ -117,7 +117,7 @@ object Reports {
                 val pct = s.levelDelta.coerceAtLeast(0) * share
                 if (s.charging) {
                     charged += pct
-                    wear += Wear.cycles(s.startLevel, s.endLevel) * share
+                    wear += Wear.of(s, designMah) * share
                 } else {
                     used += pct
                     mah += s.totalMah * share

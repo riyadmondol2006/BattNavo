@@ -218,10 +218,8 @@
     <string name="detect">감지</string>
     <string name="capacity_time_title">용량 변화</string>
     <string name="capacity_time_wait">반영되는 충전이 두 번 쌓이면 그래프가 표시됩니다.</string>
-    <string name="legend_average">최근 5회 평균</string>
     <string name="legend_trend">추세</string>
     <string name="this_charge">이번 충전</string>
-    <string name="average_of_5">5회 평균</string>
     <string name="loss_year">연간 감소</string>
     <string name="predicted_on">%1$s 예상</string>
     <string name="open_session">이 충전 열기</string>
@@ -234,7 +232,7 @@
     <string name="last_full_none" formatted="false">아직 완충 기록이 없습니다. 15% 미만에서 시작해 완전히 충전될 때까지 연결해 두세요.</string>
     <string name="last_full_note">가끔 완충하면 잔량 표시가 정확하게 유지됩니다. 한 달에 한 번이면 충분합니다.</string>
     <string name="tip_health_title">상태 측정 방식</string>
-    <string name="tip_health" formatted="false">BattNavo는 잔량이 오르는 동안 들어오는 mAh를 셉니다. 긴 충전일수록 정확하므로 60% 이상 충전만 반영하며, 결과는 최근 5회의 평균입니다.</string>
+    <string name="tip_health">BattNavo는 내 휴대전화에서 1%가 실제로 얼마인지 학습해 모두 더합니다. 폭이 넓은 충전과 실제 완전 충전이 가장 크게 반영되고, 오래되거나 이상한 측정값의 영향은 점차 줄어듭니다. 가끔 완전히 충전하면 결과가 더 정확해집니다.</string>
     <string name="span_month">30일</string>
     <string name="span_quarter">3개월</string>
     <string name="span_year">1년</string>
@@ -573,12 +571,24 @@
     <string name="widget_graph_text">지난 24시간</string>
     <string name="plug_network">이 기능을 켤 때 연결된 Wi-Fi 네트워크에서만 작동합니다.</string>
     <string name="skip_active">이번에는 한도를 넘어 충전합니다</string>
+    <string name="gauge_says">휴대전화 자체 배터리 측정 칩의 값은 %1$s입니다</string>
+    <string name="method_full">실제 완전 충전 시 직접 읽음</string>
+    <string name="method_level">충전량 카운터에서 읽음</string>
+    <string name="method_span">이번 세션에서 측정</string>
+    <string name="loss_none">아직 측정될 만큼의 손실은 없습니다.</string>
+    <string name="cycle_note">충전기를 몇 번 연결하든, 배터리 전체 용량만큼 충전하고 사용하면 1사이클입니다</string>
+    <string name="cycle_phone">배터리가 새것일 때부터 휴대전화가 센 값</string>
+    <string name="cycle_estimate">%1$s 이후의 사용 습관으로 추정</string>
+    <string name="cycle_wait">약 일주일 후부터 BattNavo가 추정할 수 있습니다.</string>
+    <string name="per_year">연간 사이클</string>
+    <string name="in_use_since">휴대전화 사용 시작</string>
+    <string name="wear_extra">고온, 저온 또는 고속 충전으로 %1$s 추가됨</string>
 
     <plurals name="days_ago">
         <item quantity="other">%1$d일 전</item>
     </plurals>
     <plurals name="health_basis">
-        <item quantity="other">충전 %1$d회, 측정량 %2$s 기준입니다.</item>
+        <item quantity="other">측정 %1$d회와 충전량 %2$s 기준입니다.</item>
     </plurals>
     <plurals name="charges">
         <item quantity="other">충전 %1$d회</item>

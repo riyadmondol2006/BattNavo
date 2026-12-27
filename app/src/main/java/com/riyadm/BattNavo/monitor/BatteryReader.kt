@@ -4,6 +4,7 @@ import android.annotation.SuppressLint
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
+import android.content.pm.ApplicationInfo
 import android.os.BatteryManager
 import android.os.Build
 import android.os.PowerManager
@@ -138,6 +139,16 @@ class BatteryReader(private val context: Context) {
             needsGrant = denied,
         )
     }
+
+    /**
+     * Best guess for when this phone was set up: nothing the user installed can be older.
+     * Restoring onto a new phone installs everything again, so the date starts over there as it should.
+     */
+    fun setUpAround(): Long? = runCatching {
+        context.packageManager.getInstalledPackages(0)
+            .filter { (it.applicationInfo?.flags ?: 0) and ApplicationInfo.FLAG_SYSTEM == 0 }
+            .minOfOrNull { it.firstInstallTime }?.takeIf { it > 1_262_304_000_000 }
+    }.getOrNull()
 
     /** Capacity the manufacturer built into the phone's power profile, or null when it looks like a placeholder. */
     @SuppressLint("PrivateApi")

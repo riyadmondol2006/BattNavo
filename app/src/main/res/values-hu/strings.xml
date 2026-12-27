@@ -218,10 +218,8 @@
     <string name="detect">Észlelés</string>
     <string name="capacity_time_title">Kapacitás az idő során</string>
     <string name="capacity_time_wait">A grafikon két beszámított töltés után jelenik meg.</string>
-    <string name="legend_average">5 töltés átlaga</string>
     <string name="legend_trend">Trend</string>
     <string name="this_charge">Ez a töltés</string>
-    <string name="average_of_5">5 átlaga</string>
     <string name="loss_year">Éves veszteség</string>
     <string name="predicted_on">Várható: %1$s</string>
     <string name="open_session">Töltés megnyitása</string>
@@ -234,7 +232,7 @@
     <string name="last_full_none" formatted="false">Még nem láttunk teljes töltést. Kezdje 15% alatt, és hagyja rajta a töltőt, amíg az akkumulátor tényleg tele nem lesz.</string>
     <string name="last_full_note">Az időnkénti teljes töltés pontosan tartja a százalékot. Havonta egyszer elég.</string>
     <string name="tip_health_title">Hogyan mérjük az állapotot?</string>
-    <string name="tip_health" formatted="false">A BattNavo a százalék emelkedése közben befolyó mAh-t számolja. A hosszú töltések többet mondanak, ezért csak a 60% vagy nagyobb töltések számítanak, az eredmény pedig az utolsó öt átlaga.</string>
+    <string name="tip_health">A BattNavo megtanulja, mennyit ér minden egyes százalék az Ön telefonján, és összeadja őket. A hosszú és a valódi teljes töltések számítanak a legtöbbet, a régi és furcsa értékek súlya pedig fokozatosan csökken. Egy-egy teljes töltés pontosabbá teszi az eredményt.</string>
     <string name="span_month">30 nap</string>
     <string name="span_quarter">3 hónap</string>
     <string name="span_year">1 év</string>
@@ -573,14 +571,26 @@
     <string name="widget_graph_text">Az elmúlt 24 óra</string>
     <string name="plug_network">Csak azon a Wi-Fi-hálózaton működik, amelyhez a bekapcsoláskor csatlakozol.</string>
     <string name="skip_active">Most a határérték fölé tölt</string>
+    <string name="gauge_says">A telefon saját mérőchipje szerint: %1$s</string>
+    <string name="method_full">Közvetlenül kiolvasva egy valódi teljes töltésnél</string>
+    <string name="method_level">A töltésszámlálóból kiolvasva</string>
+    <string name="method_span">Ebben a munkamenetben mérve</string>
+    <string name="loss_none">Egyelőre nincs mérhető veszteség.</string>
+    <string name="cycle_note">Egy ciklus egy teljes akkumulátornyi töltés be és ki, akárhányszor is csatlakoztatta a töltőt</string>
+    <string name="cycle_phone">A telefon számolja, amióta az akkumulátor új volt</string>
+    <string name="cycle_estimate">Becslés a szokásai alapján, kezdete: %1$s</string>
+    <string name="cycle_wait">A BattNavo körülbelül egy hét után tudja ezt megbecsülni.</string>
+    <string name="per_year">Ciklus évente</string>
+    <string name="in_use_since">Telefon használatban:</string>
+    <string name="wear_extra">A hő, a hideg vagy a gyorstöltés ennyit adott hozzá: %1$s</string>
 
     <plurals name="days_ago">
         <item quantity="one">%1$d napja</item>
         <item quantity="other">%1$d napja</item>
     </plurals>
     <plurals name="health_basis">
-        <item quantity="one">%1$d töltés és %2$s mért adat alapján.</item>
-        <item quantity="other">%1$d töltés és %2$s mért adat alapján.</item>
+        <item quantity="one">%1$d mérés és %2$s töltés alapján.</item>
+        <item quantity="other">%1$d mérés és %2$s töltés alapján.</item>
     </plurals>
     <plurals name="charges">
         <item quantity="one">%1$d töltés</item>

@@ -218,10 +218,8 @@
     <string name="detect">Определить</string>
     <string name="capacity_time_title">Ёмкость со временем</string>
     <string name="capacity_time_wait">График появится после двух учтённых зарядок.</string>
-    <string name="legend_average">Среднее за 5 зарядок</string>
     <string name="legend_trend">Тренд</string>
     <string name="this_charge">Эта зарядка</string>
-    <string name="average_of_5">Среднее из 5</string>
     <string name="loss_year">Потеря за год</string>
     <string name="predicted_on">Ожидается %1$s</string>
     <string name="open_session">Открыть зарядку</string>
@@ -234,7 +232,7 @@
     <string name="last_full_none" formatted="false">Полных зарядок пока не было. Начните с уровня ниже 15% и не отключайте, пока батарея не зарядится полностью.</string>
     <string name="last_full_note">Полная зарядка время от времени сохраняет точность процентов. Хватит раза в месяц.</string>
     <string name="tip_health_title">Как измеряется здоровье</string>
-    <string name="tip_health" formatted="false">BattNavo считает mAh, поступающие, пока растёт процент. Долгие зарядки информативнее коротких, поэтому учитываются только зарядки от 60%, а результат – среднее по последним пяти.</string>
+    <string name="tip_health">BattNavo узнаёт, сколько заряда приходится на каждый процент именно на вашем телефоне, и складывает эти значения. Больше всего веса у длинных и настоящих полных зарядок, а старые и странные показания постепенно теряют значение. Полная зарядка время от времени делает результат точнее.</string>
     <string name="span_month">30 дней</string>
     <string name="span_quarter">3 месяца</string>
     <string name="span_year">1 год</string>
@@ -573,6 +571,18 @@
     <string name="widget_graph_text">Последние 24 часа</string>
     <string name="plug_network">Работает только в той сети Wi-Fi, к которой вы подключены при включении.</string>
     <string name="skip_active">В этот раз заряжается выше предела</string>
+    <string name="gauge_says">Измерительный чип самого телефона показывает %1$s</string>
+    <string name="method_full">Считано напрямую при настоящей полной зарядке</string>
+    <string name="method_level">Считано со счётчика заряда</string>
+    <string name="method_span">Измерено за этот сеанс</string>
+    <string name="loss_none">Заметных потерь пока нет.</string>
+    <string name="cycle_note">Один цикл – это полный объём батареи, полученный и отданный, сколько бы раз вы ни подключали зарядку</string>
+    <string name="cycle_phone">Подсчитано вашим телефоном с тех пор, как батарея была новой</string>
+    <string name="cycle_estimate">Оценка по вашим привычкам с %1$s</string>
+    <string name="cycle_wait">BattNavo сможет это оценить примерно через неделю.</string>
+    <string name="per_year">Циклов в год</string>
+    <string name="in_use_since">Телефон используется с</string>
+    <string name="wear_extra">Жара, холод или быстрая зарядка добавили %1$s</string>
 
     <plurals name="days_ago">
         <item quantity="one">%1$d день назад</item>
@@ -581,10 +591,10 @@
         <item quantity="other">%1$d дня назад</item>
     </plurals>
     <plurals name="health_basis">
-        <item quantity="one">Учтена %1$d зарядка, измерено %2$s.</item>
-        <item quantity="few">Учтено %1$d зарядки, измерено %2$s.</item>
-        <item quantity="many">Учтено %1$d зарядок, измерено %2$s.</item>
-        <item quantity="other">Учтено %1$d зарядки, измерено %2$s.</item>
+        <item quantity="one">На основе %1$d измерения и %2$s заряда.</item>
+        <item quantity="few">На основе %1$d измерений и %2$s заряда.</item>
+        <item quantity="many">На основе %1$d измерений и %2$s заряда.</item>
+        <item quantity="other">На основе %1$d измерения и %2$s заряда.</item>
     </plurals>
     <plurals name="charges">
         <item quantity="one">%1$d зарядка</item>

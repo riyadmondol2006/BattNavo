@@ -218,10 +218,8 @@
     <string name="detect">Zbulo</string>
     <string name="capacity_time_title">Kapaciteti me kalimin e kohës</string>
     <string name="capacity_time_wait">Grafiku shfaqet pas dy karikimeve që llogariten.</string>
-    <string name="legend_average">Mesatarja e 5 karikimeve</string>
     <string name="legend_trend">Prirja</string>
     <string name="this_charge">Ky karikim</string>
-    <string name="average_of_5">Mesatarja e 5</string>
     <string name="loss_year">Humbja në vit</string>
     <string name="predicted_on">Pritet më %1$s</string>
     <string name="open_session">Hap këtë karikim</string>
@@ -234,7 +232,7 @@
     <string name="last_full_none" formatted="false">Ende asnjë karikim i plotë. Filloni një nga nën 15% dhe lëreni karikuesin derisa bateria të jetë vërtet plot.</string>
     <string name="last_full_note">Një karikim i plotë herë pas here e mban përqindjen të saktë. Një herë në muaj mjafton.</string>
     <string name="tip_health_title">Si matet shëndeti</string>
-    <string name="tip_health" formatted="false">BattNavo numëron mAh që hyjnë ndërsa përqindja rritet. Karikimet e gjata tregojnë më shumë se të shkurtrat, ndaj llogariten vetëm ato prej 60% ose më shumë dhe rezultati është mesatarja e pesë të fundit.</string>
+    <string name="tip_health">BattNavo mëson sa vlen çdo përqindje në telefonin tuaj dhe i mbledh. Karikimet e gjata dhe ato vërtet të plota peshojnë më shumë, ndërsa matjet e vjetra dhe të çuditshme zbehen. Një karikim i plotë herë pas here e bën rezultatin më të saktë.</string>
     <string name="span_month">30 ditë</string>
     <string name="span_quarter">3 muaj</string>
     <string name="span_year">1 vit</string>
@@ -573,14 +571,26 @@
     <string name="widget_graph_text">24 orët e fundit</string>
     <string name="plug_network">Funksionon vetëm në rrjetin Wi-Fi ku je kur e aktivizon.</string>
     <string name="skip_active">Këtë herë karikohet mbi kufirin</string>
+    <string name="gauge_says">Çipi matës i telefonit tuaj tregon %1$s</string>
+    <string name="method_full">Lexuar drejtpërdrejt në një karikim vërtet të plotë</string>
+    <string name="method_level">Lexuar nga numëruesi i karikimit</string>
+    <string name="method_span">Matur gjatë këtij sesioni</string>
+    <string name="loss_none">Deri tani nuk ka humbje të matshme.</string>
+    <string name="cycle_note">Një cikël është një bateri e tërë e karikuar dhe e harxhuar, pavarësisht sa herë e keni vënë në karikim</string>
+    <string name="cycle_phone">Numëruar nga telefoni juaj që kur bateria ishte e re</string>
+    <string name="cycle_estimate">Vlerësuar sipas zakoneve tuaja që nga %1$s</string>
+    <string name="cycle_wait">BattNavo mund ta vlerësojë këtë pas rreth një jave.</string>
+    <string name="per_year">Cikle në vit</string>
+    <string name="in_use_since">Telefoni në përdorim që</string>
+    <string name="wear_extra">Nxehtësia, i ftohti ose karikimi i shpejtë shtuan %1$s</string>
 
     <plurals name="days_ago">
         <item quantity="one">%1$d ditë më parë</item>
         <item quantity="other">%1$d ditë më parë</item>
     </plurals>
     <plurals name="health_basis">
-        <item quantity="one">Bazuar në %1$d karikim dhe %2$s të matura.</item>
-        <item quantity="other">Bazuar në %1$d karikime dhe %2$s të matura.</item>
+        <item quantity="one">Bazuar në %1$d matje dhe %2$s karikim.</item>
+        <item quantity="other">Bazuar në %1$d matje dhe %2$s karikim.</item>
     </plurals>
     <plurals name="charges">
         <item quantity="one">%1$d karikim</item>

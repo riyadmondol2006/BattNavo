@@ -218,10 +218,8 @@
     <string name="detect">Détecter</string>
     <string name="capacity_time_title">Évolution de la capacité</string>
     <string name="capacity_time_wait">Le graphique apparaît après deux charges prises en compte.</string>
-    <string name="legend_average">Moyenne de 5 charges</string>
     <string name="legend_trend">Tendance</string>
     <string name="this_charge">Cette charge</string>
-    <string name="average_of_5">Moyenne de 5</string>
     <string name="loss_year">Perte par an</string>
     <string name="predicted_on">Prévu le %1$s</string>
     <string name="open_session">Ouvrir cette charge</string>
@@ -234,7 +232,7 @@
     <string name="last_full_none" formatted="false">Aucune charge complète pour l\'instant. Commencez-en une sous 15% et laissez le chargeur branché jusqu\'à ce que la batterie soit vraiment pleine.</string>
     <string name="last_full_note">Une charge complète de temps en temps garde le pourcentage précis. Une fois par mois suffit.</string>
     <string name="tip_health_title">Comment la santé est mesurée</string>
-    <string name="tip_health" formatted="false">BattNavo compte les mAh qui entrent pendant que le pourcentage monte. Les longues charges en disent plus que les courtes : seules celles de 60% ou plus comptent, et le résultat est la moyenne des cinq dernières.</string>
+    <string name="tip_health">BattNavo apprend ce que vaut chaque pour cent sur votre téléphone et les additionne. Les longues charges et les vraies charges complètes comptent le plus, tandis que les mesures anciennes ou inhabituelles s\'effacent. Une charge complète de temps en temps affine le résultat.</string>
     <string name="span_month">30 jours</string>
     <string name="span_quarter">3 mois</string>
     <string name="span_year">1 an</string>
@@ -573,6 +571,18 @@
     <string name="widget_graph_text">Les dernières 24 heures</string>
     <string name="plug_network">Fonctionne uniquement sur le réseau Wi-Fi utilisé lors de l’activation.</string>
     <string name="skip_active">Charge au-delà de la limite cette fois</string>
+    <string name="gauge_says">La puce de mesure de votre téléphone indique %1$s</string>
+    <string name="method_full">Lu directement lors d\'une vraie charge complète</string>
+    <string name="method_level">Lu sur le compteur de charge</string>
+    <string name="method_span">Mesuré pendant cette session</string>
+    <string name="loss_none">Aucune perte mesurable pour l\'instant.</string>
+    <string name="cycle_note">Un cycle correspond à une batterie entière chargée puis déchargée, quel que soit le nombre de branchements</string>
+    <string name="cycle_phone">Compté par votre téléphone depuis que la batterie est neuve</string>
+    <string name="cycle_estimate">Estimé d\'après vos habitudes depuis %1$s</string>
+    <string name="cycle_wait">BattNavo pourra l\'estimer au bout d\'une semaine environ.</string>
+    <string name="per_year">Cycles par an</string>
+    <string name="in_use_since">Téléphone utilisé depuis</string>
+    <string name="wear_extra">La chaleur, le froid ou la charge rapide ont ajouté %1$s</string>
 
     <plurals name="days_ago">
         <item quantity="one">Il y a %1$d jour</item>
@@ -580,9 +590,9 @@
         <item quantity="other">Il y a %1$d jours</item>
     </plurals>
     <plurals name="health_basis">
-        <item quantity="one">D\'après %1$d charge et %2$s mesurés.</item>
-        <item quantity="many">D\'après %1$d de charges et %2$s mesurés.</item>
-        <item quantity="other">D\'après %1$d charges et %2$s mesurés.</item>
+        <item quantity="one">D\'après %1$d mesure et %2$s de charge.</item>
+        <item quantity="many">D\'après %1$d mesures et %2$s de charge.</item>
+        <item quantity="other">D\'après %1$d mesures et %2$s de charge.</item>
     </plurals>
     <plurals name="charges">
         <item quantity="one">%1$d charge</item>

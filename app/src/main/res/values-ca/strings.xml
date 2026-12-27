@@ -218,10 +218,8 @@
     <string name="detect">Detecta</string>
     <string name="capacity_time_title">Capacitat al llarg del temps</string>
     <string name="capacity_time_wait">El gràfic apareix després de dues càrregues que comptin.</string>
-    <string name="legend_average">Mitjana de 5 càrregues</string>
     <string name="legend_trend">Tendència</string>
     <string name="this_charge">Aquesta càrrega</string>
-    <string name="average_of_5">Mitjana de 5</string>
     <string name="loss_year">Pèrdua per any</string>
     <string name="predicted_on">Previst per al %1$s</string>
     <string name="open_session">Obre aquesta càrrega</string>
@@ -234,7 +232,7 @@
     <string name="last_full_none" formatted="false">Encara no s\'ha vist cap càrrega completa. Comença\'n una des de menys del 15 % i deixa el carregador fins que la bateria sigui plena del tot.</string>
     <string name="last_full_note">Una càrrega completa de tant en tant manté el percentatge precís. Amb una al mes n\'hi ha prou.</string>
     <string name="tip_health_title">Com es mesura la salut</string>
-    <string name="tip_health" formatted="false">BattNavo compta els mAh que entren mentre puja el percentatge. Les càrregues llargues diuen més que les curtes, així que només compten les del 60 % o més i el resultat és la mitjana de les cinc últimes.</string>
+    <string name="tip_health">BattNavo aprèn quant val cada punt percentual al teu telèfon i els suma. Les càrregues àmplies i les completes reals són les que més compten, i les lectures antigues o estranyes van perdent pes. Una càrrega completa de tant en tant afina el resultat.</string>
     <string name="span_month">30 dies</string>
     <string name="span_quarter">3 mesos</string>
     <string name="span_year">1 any</string>
@@ -573,6 +571,18 @@
     <string name="widget_graph_text">Les últimes 24 hores</string>
     <string name="plug_network">Només funciona a la xarxa Wi-Fi on siguis quan ho activis.</string>
     <string name="skip_active">Aquesta vegada es carrega per sobre del límit</string>
+    <string name="gauge_says">El xip de mesura del telèfon indica %1$s</string>
+    <string name="method_full">Llegida directament en una càrrega completa real</string>
+    <string name="method_level">Llegida del comptador de càrrega</string>
+    <string name="method_span">Mesurada durant aquesta càrrega</string>
+    <string name="loss_none">De moment, cap pèrdua mesurable.</string>
+    <string name="cycle_note">Un cicle és una bateria sencera de càrrega que entra i surt, tant se val quantes vegades l\'hagis endollat</string>
+    <string name="cycle_phone">Comptats pel telèfon des que la bateria era nova</string>
+    <string name="cycle_estimate">Estimats segons els teus hàbits des del %1$s</string>
+    <string name="cycle_wait">BattNavo ho podrà estimar d\'aquí a una setmana aproximadament.</string>
+    <string name="per_year">Cicles per any</string>
+    <string name="in_use_since">Telèfon en ús des de</string>
+    <string name="wear_extra">La calor, el fred o la càrrega ràpida hi han afegit %1$s</string>
 
     <plurals name="days_ago">
         <item quantity="one">Fa %1$d dia</item>
@@ -580,9 +590,9 @@
         <item quantity="other">Fa %1$d dies</item>
     </plurals>
     <plurals name="health_basis">
-        <item quantity="one">Basat en %1$d càrrega i %2$s mesurats.</item>
-        <item quantity="many">Basat en %1$d de càrregues i %2$s mesurats.</item>
-        <item quantity="other">Basat en %1$d càrregues i %2$s mesurats.</item>
+        <item quantity="one">Basat en %1$d mesura i %2$s de càrrega.</item>
+        <item quantity="many">Basat en %1$d de mesures i %2$s de càrrega.</item>
+        <item quantity="other">Basat en %1$d mesures i %2$s de càrrega.</item>
     </plurals>
     <plurals name="charges">
         <item quantity="one">%1$d càrrega</item>

@@ -218,10 +218,8 @@
     <string name="detect">Erkennen</string>
     <string name="capacity_time_title">Kapazität im Zeitverlauf</string>
     <string name="capacity_time_wait">Das Diagramm erscheint nach zwei gewerteten Ladungen.</string>
-    <string name="legend_average">Mittel aus 5 Ladungen</string>
     <string name="legend_trend">Trend</string>
     <string name="this_charge">Diese Ladung</string>
-    <string name="average_of_5">Mittel aus 5</string>
     <string name="loss_year">Verlust pro Jahr</string>
     <string name="predicted_on">Erwartet am %1$s</string>
     <string name="open_session">Diese Ladung öffnen</string>
@@ -234,7 +232,7 @@
     <string name="last_full_none" formatted="false">Noch keine Vollladung erfasst. Starte bei unter 15 % und lass das Ladegerät angeschlossen, bis der Akku wirklich voll ist.</string>
     <string name="last_full_note">Ab und zu eine Vollladung hält die Prozentanzeige genau. Einmal im Monat reicht.</string>
     <string name="tip_health_title">So wird der Zustand gemessen</string>
-    <string name="tip_health" formatted="false">BattNavo zählt die mAh, die beim Anstieg der Prozente hineinfließen. Lange Ladungen sagen mehr als kurze, daher zählen nur Ladungen ab 60 % und das Ergebnis ist der Mittelwert der letzten fünf.</string>
+    <string name="tip_health">BattNavo lernt, was jedes einzelne Prozent auf deinem Smartphone wert ist, und addiert sie. Große Ladungen und echte Vollladungen zählen am meisten, alte und auffällige Werte verlieren an Gewicht. Ab und zu eine volle Ladung macht das Ergebnis genauer.</string>
     <string name="span_month">30 Tage</string>
     <string name="span_quarter">3 Monate</string>
     <string name="span_year">1 Jahr</string>
@@ -573,14 +571,26 @@
     <string name="widget_graph_text">Die letzten 24 Stunden</string>
     <string name="plug_network">Funktioniert nur in dem WLAN, mit dem du beim Einschalten verbunden bist.</string>
     <string name="skip_active">Lädt dieses Mal über das Limit hinaus</string>
+    <string name="gauge_says">Der Messchip deines Smartphones meldet %1$s</string>
+    <string name="method_full">Direkt bei einer echten Vollladung abgelesen</string>
+    <string name="method_level">Aus dem Ladungszähler abgelesen</string>
+    <string name="method_span">Während dieser Ladung gemessen</string>
+    <string name="loss_none">Bisher kein messbarer Verlust.</string>
+    <string name="cycle_note">Ein Zyklus ist eine volle Akkuladung rein und raus, egal wie oft du angesteckt hast</string>
+    <string name="cycle_phone">Von deinem Smartphone gezählt, seit der Akku neu war</string>
+    <string name="cycle_estimate">Seit %1$s aus deinen Gewohnheiten geschätzt</string>
+    <string name="cycle_wait">BattNavo kann das nach etwa einer Woche schätzen.</string>
+    <string name="per_year">Zyklen pro Jahr</string>
+    <string name="in_use_since">Smartphone genutzt seit</string>
+    <string name="wear_extra">Hitze, Kälte oder Schnellladen kamen mit %1$s hinzu</string>
 
     <plurals name="days_ago">
         <item quantity="one">Vor %1$d Tag</item>
         <item quantity="other">Vor %1$d Tagen</item>
     </plurals>
     <plurals name="health_basis">
-        <item quantity="one">Basiert auf %1$d Ladung und %2$s gemessen.</item>
-        <item quantity="other">Basiert auf %1$d Ladungen und %2$s gemessen.</item>
+        <item quantity="one">Basiert auf %1$d Messung und %2$s Ladung.</item>
+        <item quantity="other">Basiert auf %1$d Messungen und %2$s Ladung.</item>
     </plurals>
     <plurals name="charges">
         <item quantity="one">%1$d Ladung</item>

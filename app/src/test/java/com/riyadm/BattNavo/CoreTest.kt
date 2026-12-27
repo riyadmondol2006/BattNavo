@@ -12,6 +12,9 @@ import com.riyadm.BattNavo.core.Calibrator
 import com.riyadm.BattNavo.core.Chargers
 import com.riyadm.BattNavo.core.CounterProbe
 import com.riyadm.BattNavo.core.CurrentSign
+import com.riyadm.BattNavo.core.Method
+import com.riyadm.BattNavo.core.Cycles
+import com.riyadm.BattNavo.core.CycleSource
 import com.riyadm.BattNavo.core.CurrentUnit
 import com.riyadm.BattNavo.core.Health
 import com.riyadm.BattNavo.core.HealthRules
@@ -38,6 +41,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.time.LocalDateTime
 import java.time.ZoneOffset
+import kotlin.math.abs
 
 private const val MIN = 60_000L
 private const val HOUR = 3_600_000L
@@ -51,7 +55,7 @@ private fun snap(
 
 private fun charge(from: Int, to: Int, capacity: Double, day: Int = 0, id: Long = day.toLong() + 1) = Session(
     id = id, charging = true, startTime = 1_700_000_000_000 + day * 24 * HOUR, endTime = 1_700_000_000_000 + day * 24 * HOUR + HOUR, open = false,
-    startLevel = from, endLevel = to, onMs = HOUR, onMah = capacity * (to - from) / 100, onPct = (to - from).toDouble(), measured = true,
+    startLevel = from, endLevel = to, onMs = HOUR, onMah = capacity * (to - from) / 100, onPct = (to - from).toDouble(), measured = true, tempMsSum = 28.0 * HOUR,
 )
 
 class WearTest {
@@ -63,6 +67,16 @@ class WearTest {
         assertTrue(Wear.cycles(80, 100) > Wear.cycles(0, 80))
         assertTrue(Wear.efficiency(0, 80) > 1.5)
         assertTrue(Wear.efficiency(50, 100) < 1.0)
+    }
+
+    @Test fun heatColdAndSpeedCostExtra() {
+        assertEquals(1.0, Wear.stress(25.0, 0.4), 0.0)
+        assertEquals(2.0, Wear.stress(45.0, 0.4), 1e-9)
+        assertTrue(Wear.stress(0.0, 0.4) > 1.5)
+        assertTrue(Wear.stress(25.0, 1.5) in 1.2..1.5)
+        val cool = charge(20, 80, 5000.0).copy(tempMsSum = 28.0 * HOUR)
+        assertEquals(Wear.cycles(20, 80), Wear.of(cool, 5000.0), 1e-9)
+        assertEquals(Wear.cycles(20, 80) * 2, Wear.of(cool.copy(tempMsSum = 45.0 * HOUR), 5000.0), 1e-9)
     }
 
     @Test fun emptyRangeIsFree() {
@@ -253,19 +267,57 @@ class SessionEngineTest {
 class HealthTest {
     private val rules = HealthRules(designMah = 5000.0)
 
-    @Test fun averagesTheLastFiveValidCharges() {
-        val list = (0..6).map { charge(20, 90, if (it < 2) 4900.0 else 4500.0, it) }
+    @Test fun oneOddChargeHardlyMovesTheEstimate() {
+        val list = (0..9).map { charge(5, 100, if (it == 8) 5400.0 else 4500.0, it) }
         val h = Health.summarize(list, rules)
-        assertEquals(4500.0, h.capacityMah!!, 0.01)
-        assertEquals(90.0, h.percent!!, 0.01)
-        assertEquals(7, h.sessionsUsed)
-        assertFalse(h.provisional)
-        assertEquals(com.riyadm.BattNavo.core.Confidence.HIGH, h.confidence)
+        // A plain average would say 4590.
+        assertEquals(4500.0, h.capacityMah!!, 60.0)
+        assertEquals(10, h.sessionsUsed)
+        assertTrue(4500.0 in h.lowMah!!..h.highMah!!)
+    }
+
+    @Test fun learnsWhatEachPercentIsWorth() {
+        // The top quarter of the scale holds more charge per percent, as on a Pixel 6 with its bent percentage.
+        fun s(day: Int, from: Int, to: Int): Session {
+            val steps = (from until to).map { if (it < 75) 36.0 else 46.0 }
+            return charge(from, to, 4000.0, day).copy(
+                onMah = steps.sum(), edgeLevel0 = from, edgeMah0 = 0.0, edgeLevel1 = to, edgeMah1 = steps.sum(), steps = steps.joinToString(",") { (it * 10).toInt().toString() },
+            )
+        }
+        val truth = 75 * 36.0 + 25 * 46.0
+        val list = listOf(s(0, 40, 90), s(1, 76, 98), s(2, 50, 95), s(3, 30, 72))
+        assertEquals(4600.0, Health.capacityOf(list[1])!!, 1.0)
+        assertEquals(3600.0, Health.capacityOf(list[3])!!, 1.0)
+        val h = Health.summarize(list, rules)
+        assertEquals(truth, h.capacityMah!!, truth * 0.01)
+        h.points.forEach { assertEquals(truth, it.capacityMah, truth * 0.02) }
+    }
+
+    @Test fun oldReadingsFade() {
+        val list = (0..4).map { charge(5, 100, 4800.0, it) } + (300..304).map { charge(5, 100, 4300.0, it) }
+        assertEquals(4300.0, Health.summarize(list, rules).capacityMah!!, 45.0)
+    }
+
+    @Test fun fullChargeReadsTheCounterDirectly() {
+        // Three sessions with a counter that starts at zero, as on a Pixel 6. The last one only tops up 80 to 100 %.
+        fun s(day: Int, from: Int, to: Int, charging: Boolean, full: Boolean = false) = charge(from, to, 4000.0, day).copy(
+            charging = charging, counted = true, edgeLevel0 = from, edgeMah0 = 0.0, edgeLevel1 = to, edgeMah1 = abs(to - from) * 40.0,
+            edgeCounter = (if (charging) to else to + 1) * 40.0, fullTime = if (full) 1 else null, fullCounter = if (full) 3990.0 else null,
+        )
+        val list = listOf(s(0, 20, 70, true), s(1, 70, 30, false), s(2, 80, 100, true, full = true))
+        assertTrue(Health.counterIsAbsolute(list, 5000.0))
+        val r = Health.reading(list.last(), rules, true)!!
+        assertEquals(Method.FULL, r.method)
+        assertEquals(3990.0, r.capacityMah, 0.0)
+        assertTrue(r.sigma < 0.03)
+        // A counter that started at some arbitrary value must not be taken for the contents.
+        assertFalse(Health.counterIsAbsolute(list.map { it.copy(edgeCounter = it.edgeCounter!! + 3000) }, 5000.0))
     }
 
     @Test fun shortChargesGiveAProvisionalRange() {
         val h = Health.summarize(listOf(charge(40, 65, 4600.0)), rules)
         assertTrue(h.provisional)
+        assertEquals(com.riyadm.BattNavo.core.Confidence.LOW, h.confidence)
         assertTrue(h.lowMah!! < 4600 && h.highMah!! > 4600)
         assertNull(h.trend)
     }
@@ -275,13 +327,18 @@ class HealthTest {
         assertEquals(Validity.OUTLIER_LOW, Health.validity(charge(10, 90, 2000.0), rules))
         assertEquals(Validity.VALID, Health.validity(charge(10, 90, 7000.0), rules.copy(ignoreHigh = false)))
         assertEquals(Validity.EXCLUDED, Health.validity(charge(10, 90, 4500.0).copy(excluded = true), rules))
-        assertEquals(Validity.TOO_SHORT, Health.validity(charge(50, 90, 4500.0), rules))
+        assertEquals(Validity.TOO_SHORT, Health.validity(charge(80, 90, 4500.0), rules))
     }
 
     @Test fun trendFindsLoss() {
         val list = (0..10).map { charge(10, 90, 4800.0 - it * 10, it * 30) }
         val t = Health.summarize(list, rules).trend!!
         assertEquals(-10.0 / 30 * 365.25, t.perYear, 0.1)
+        assertTrue(t.certain)
+        // Pure noise, and a battery that seems to heal, are not a trend.
+        assertFalse(Health.summarize((0..10).map { charge(10, 90, 4500.0 + if (it % 2 == 0) 60 else -60, it * 30) }, rules).trend!!.certain)
+        assertFalse(Health.summarize((0..10).map { charge(10, 90, 4300.0 + it * 10, it * 30) }, rules).trend!!.certain)
+        assertNull(Health.summarize(list.take(3), rules).trend)
     }
 
     @Test fun suspectsDualCell() {
@@ -295,6 +352,49 @@ class HealthTest {
         val h = Health.summarize(emptyList(), rules)
         assertNull(h.capacityMah)
         assertNull(h.percent)
+    }
+}
+
+class CycleTest {
+    private val day = 24 * HOUR
+    private val t0 = 1_700_000_000_000
+
+    /** [n] days of using and refilling half of a 5000 mAh battery. */
+    private fun days(n: Int) = (0 until n).flatMap { d ->
+        listOf(
+            charge(50, 100, 5000.0).copy(id = d * 2L, startTime = t0 + d * day, endTime = t0 + d * day + HOUR),
+            charge(50, 100, 5000.0).copy(id = d * 2L + 1, charging = false, startLevel = 100, endLevel = 50, startTime = t0 + d * day + 2 * HOUR, endTime = t0 + d * day + 20 * HOUR),
+        )
+    }
+
+    @Test fun twoHalvesMakeOneCycle() {
+        assertEquals(1.0, Cycles.equivalent(days(2), 5000.0), 1e-9)
+        // The rated capacity counts: a worn battery moves less charge per full charge.
+        assertEquals(0.8, Cycles.equivalent(days(2).map { it.copy(onMah = it.onMah * 0.8) }, 5000.0), 1e-9)
+        // Without a sensor the percentage has to do.
+        assertEquals(1.0, Cycles.equivalent(days(2).map { it.copy(measured = false) }, 5000.0), 1e-9)
+    }
+
+    @Test fun phoneCountWinsUnlessTheBatteryIsNew() {
+        val list = days(20)
+        val now = t0 + 20 * day
+        val a = Cycles.report(list, 5000.0, 609, 0, 0, now)
+        assertEquals(CycleSource.PHONE, a.source)
+        assertEquals(609.0, a.total!!, 0.0)
+        assertEquals(10.0, a.seen, 1e-9)
+        assertEquals(0.5, a.perDay!!, 0.01)
+        val b = Cycles.report(list, 5000.0, 609, 0, t0 + 10 * day, now)
+        assertEquals(CycleSource.ESTIMATE, b.source)
+        assertEquals(5.0, b.total!!, 0.1)
+    }
+
+    @Test fun estimatesTheYearsBeforeInstallation() {
+        val r = Cycles.report(days(20), 5000.0, null, t0 - 400 * day, 0, t0 + 20 * day)
+        assertEquals(CycleSource.ESTIMATE, r.source)
+        assertEquals(210.0, r.total!!, 2.0)
+        assertEquals(CycleSource.NONE, Cycles.report(days(20), 5000.0, null, 0, 0, t0 + 20 * day).source)
+        assertEquals(CycleSource.NONE, Cycles.report(days(2), 5000.0, null, t0 - 400 * day, 0, t0 + 2 * day).source)
+        assertNull(Cycles.report(emptyList(), 5000.0, null, 0, 0, t0).perDay)
     }
 }
 
@@ -706,6 +806,7 @@ class FeatureTest {
     @Test fun readsSystemStatistics() {
         val s = javaClass.getResourceAsStream("/batterystats.txt")!!.bufferedReader().useLines { l -> BatteryStatsParser.parse(l) { listOf("uid$it") } }!!
         assertEquals(134_997L, s.batteryMs)
+        assertEquals(3000.0, s.learnedMah!!, 0.0)
         val top = s.wakelocks.first()
         assertEquals(10077, top.uid)
         assertEquals("name: with (odd) parts", top.name)

@@ -218,10 +218,8 @@
     <string name="detect">শনাক্ত করুন</string>
     <string name="capacity_time_title">সময়ের সাথে ধারণক্ষমতা</string>
     <string name="capacity_time_wait">হিসাবে ধরার মতো দুটি চার্জের পর চার্ট দেখা যাবে।</string>
-    <string name="legend_average">৫টি চার্জের গড়</string>
     <string name="legend_trend">প্রবণতা</string>
     <string name="this_charge">এই চার্জ</string>
-    <string name="average_of_5">৫টির গড়</string>
     <string name="loss_year">বছরে ক্ষতি</string>
     <string name="predicted_on">%1$s তারিখে প্রত্যাশিত</string>
     <string name="open_session">এই চার্জ খুলুন</string>
@@ -234,7 +232,7 @@
     <string name="last_full_none" formatted="false">এখনও কোনো ফুল চার্জ দেখা যায়নি। 15%-এর নিচ থেকে শুরু করুন এবং ব্যাটারি সত্যিই ফুল না হওয়া পর্যন্ত চার্জার লাগিয়ে রাখুন।</string>
     <string name="last_full_note">মাঝে মাঝে ফুল চার্জ করলে শতাংশ সঠিক থাকে। মাসে একবারই যথেষ্ট।</string>
     <string name="tip_health_title">স্বাস্থ্য যেভাবে মাপা হয়</string>
-    <string name="tip_health" formatted="false">শতাংশ বাড়ার সময় কত mAh ঢোকে, BattNavo তা গোনে। ছোট চার্জের চেয়ে লম্বা চার্জ বেশি তথ্য দেয়, তাই শুধু 60% বা তার বেশি চার্জ ধরা হয় এবং ফলাফল শেষ পাঁচটির গড়।</string>
+    <string name="tip_health">আপনার ফোনে প্রতি এক শতাংশ কতটুকু, BattNavo তা শিখে যোগ করে। বড় চার্জ আর সত্যিকারের ফুল চার্জের গুরুত্ব সবচেয়ে বেশি, আর পুরোনো ও অস্বাভাবিক রিডিংয়ের প্রভাব কমে যায়। মাঝেমধ্যে ফুল চার্জ দিলে ফলাফল আরও নিখুঁত হয়।</string>
     <string name="span_month">৩০ দিন</string>
     <string name="span_quarter">৩ মাস</string>
     <string name="span_year">১ বছর</string>
@@ -573,14 +571,26 @@
     <string name="widget_graph_text">গত 24 ঘণ্টা</string>
     <string name="plug_network">এটি চালু করার সময় যে Wi-Fi নেটওয়ার্কে আছেন, শুধু সেখানেই কাজ করে।</string>
     <string name="skip_active">এবার সীমার বেশি চার্জ হচ্ছে</string>
+    <string name="gauge_says">আপনার ফোনের নিজস্ব মাপার চিপ বলছে %1$s</string>
+    <string name="method_full">সত্যিকারের ফুল চার্জে সরাসরি পড়া</string>
+    <string name="method_level">চার্জ কাউন্টার থেকে পড়া</string>
+    <string name="method_span">এই সেশনে মাপা</string>
+    <string name="loss_none">এখন পর্যন্ত মাপার মতো কোনো ক্ষতি নেই।</string>
+    <string name="cycle_note">এক সাইকেল মানে পুরো এক ব্যাটারি সমান চার্জ ঢোকা ও বের হওয়া, যতবারই প্লাগ লাগান না কেন</string>
+    <string name="cycle_phone">ব্যাটারি নতুন থাকা থেকে আপনার ফোনের গোনা</string>
+    <string name="cycle_estimate">%1$s থেকে আপনার অভ্যাস দেখে আনুমানিক</string>
+    <string name="cycle_wait">প্রায় এক সপ্তাহ পর BattNavo এটি অনুমান করতে পারবে।</string>
+    <string name="per_year">বছরে সাইকেল</string>
+    <string name="in_use_since">ফোন ব্যবহার শুরু</string>
+    <string name="wear_extra">গরম, ঠান্ডা বা ফাস্ট চার্জিং বাড়তি %1$s যোগ করেছে</string>
 
     <plurals name="days_ago">
         <item quantity="one">%1$d দিন আগে</item>
         <item quantity="other">%1$d দিন আগে</item>
     </plurals>
     <plurals name="health_basis">
-        <item quantity="one">%1$dটি চার্জ ও %2$s পরিমাপের ভিত্তিতে।</item>
-        <item quantity="other">%1$dটি চার্জ ও %2$s পরিমাপের ভিত্তিতে।</item>
+        <item quantity="one">%1$dটি মাপ ও %2$s চার্জের ভিত্তিতে।</item>
+        <item quantity="other">%1$dটি মাপ ও %2$s চার্জের ভিত্তিতে।</item>
     </plurals>
     <plurals name="charges">
         <item quantity="one">%1$dটি চার্জ</item>

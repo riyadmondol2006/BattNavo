@@ -225,7 +225,7 @@ fun SettingsScreen(vm: MainViewModel, s: Settings, go: (String) -> Unit, back: (
                     SwitchRow(stringResource(R.string.set_wake), s.wakeWhileCharging, { v -> vm.edit { it.copy(wakeWhileCharging = v) } }, stringResource(R.string.set_wake_note))
                     SwitchRow(stringResource(R.string.set_ignore_high), s.ignoreHigh, { v -> vm.editMeasurement { it.copy(ignoreHigh = v) } }, stringResource(R.string.set_ignore_high_note))
                     SwitchRow(stringResource(R.string.set_ignore_low), s.ignoreLow, { v -> vm.editMeasurement { it.copy(ignoreLow = v) } }, stringResource(R.string.set_ignore_low_note))
-                    SliderRow(stringResource(R.string.set_min_delta), s.minDelta, 30..80, { f.pct(it) }, 5) { v -> vm.editMeasurement { it.copy(minDelta = v) } }
+                    SliderRow(stringResource(R.string.set_min_delta), s.minSpan, 10..80, { f.pct(it) }, 5) { v -> vm.editMeasurement { it.copy(minSpan = v) } }
                 }
             }
             card("data") {

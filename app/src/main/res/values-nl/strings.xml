@@ -218,10 +218,8 @@
     <string name="detect">Detecteren</string>
     <string name="capacity_time_title">Capaciteit in de tijd</string>
     <string name="capacity_time_wait">De grafiek verschijnt na twee meetellende laadbeurten.</string>
-    <string name="legend_average">Gemiddelde van 5 laadbeurten</string>
     <string name="legend_trend">Trend</string>
     <string name="this_charge">Deze laadbeurt</string>
-    <string name="average_of_5">Gemiddelde van 5</string>
     <string name="loss_year">Verlies per jaar</string>
     <string name="predicted_on">Verwacht op %1$s</string>
     <string name="open_session">Deze laadbeurt openen</string>
@@ -234,7 +232,7 @@
     <string name="last_full_none" formatted="false">Nog geen volle lading gezien. Begin onder 15% en laat de oplader aangesloten tot de batterij echt vol is.</string>
     <string name="last_full_note">Af en toe volledig opladen houdt het percentage nauwkeurig. Eén keer per maand is genoeg.</string>
     <string name="tip_health_title">Zo wordt de conditie gemeten</string>
-    <string name="tip_health" formatted="false">BattNavo telt de mAh die binnenkomen terwijl het percentage stijgt. Lange laadbeurten zeggen meer dan korte, dus alleen laadbeurten van 60% of meer tellen en de uitkomst is het gemiddelde van de laatste vijf.</string>
+    <string name="tip_health">BattNavo leert wat elke afzonderlijke procent op je telefoon waard is en telt ze op. Grote laadbeurten en echte volle ladingen tellen het zwaarst, oude en vreemde metingen steeds minder. Af en toe volledig opladen maakt het resultaat nauwkeuriger.</string>
     <string name="span_month">30 dagen</string>
     <string name="span_quarter">3 maanden</string>
     <string name="span_year">1 jaar</string>
@@ -573,14 +571,26 @@
     <string name="widget_graph_text">De laatste 24 uur</string>
     <string name="plug_network">Werkt alleen op het wifi-netwerk waarmee je verbonden bent als je dit inschakelt.</string>
     <string name="skip_active">Laadt deze keer door tot boven de limiet</string>
+    <string name="gauge_says">De eigen meetchip van je telefoon geeft %1$s aan</string>
+    <string name="method_full">Direct afgelezen bij een echte volle lading</string>
+    <string name="method_level">Afgelezen van de ladingsteller</string>
+    <string name="method_span">Gemeten tijdens deze laadbeurt</string>
+    <string name="loss_none">Nog geen meetbaar verlies.</string>
+    <string name="cycle_note">Eén cyclus is een volle batterij aan lading erin en eruit, hoe vaak je ook de stekker erin deed</string>
+    <string name="cycle_phone">Geteld door je telefoon sinds de batterij nieuw was</string>
+    <string name="cycle_estimate">Geschat op basis van je gewoonten sinds %1$s</string>
+    <string name="cycle_wait">BattNavo kan dit na ongeveer een week schatten.</string>
+    <string name="per_year">Cycli per jaar</string>
+    <string name="in_use_since">Telefoon in gebruik sinds</string>
+    <string name="wear_extra">Hitte, kou of snelladen voegde %1$s toe</string>
 
     <plurals name="days_ago">
         <item quantity="one">%1$d dag geleden</item>
         <item quantity="other">%1$d dagen geleden</item>
     </plurals>
     <plurals name="health_basis">
-        <item quantity="one">Op basis van %1$d laadbeurt en %2$s gemeten.</item>
-        <item quantity="other">Op basis van %1$d laadbeurten en %2$s gemeten.</item>
+        <item quantity="one">Op basis van %1$d meting en %2$s lading.</item>
+        <item quantity="other">Op basis van %1$d metingen en %2$s lading.</item>
     </plurals>
     <plurals name="charges">
         <item quantity="one">%1$d laadbeurt</item>

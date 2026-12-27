@@ -218,10 +218,8 @@
     <string name="detect">Ανίχνευση</string>
     <string name="capacity_time_title">Χωρητικότητα στον χρόνο</string>
     <string name="capacity_time_wait">Το γράφημα εμφανίζεται μετά από δύο φορτίσεις που μετρούν.</string>
-    <string name="legend_average">Μέσος όρος 5 φορτίσεων</string>
     <string name="legend_trend">Τάση</string>
     <string name="this_charge">Αυτή η φόρτιση</string>
-    <string name="average_of_5">Μέσος όρος 5</string>
     <string name="loss_year">Απώλεια ανά έτος</string>
     <string name="predicted_on">Αναμένεται στις %1$s</string>
     <string name="open_session">Άνοιγμα φόρτισης</string>
@@ -234,7 +232,7 @@
     <string name="last_full_none" formatted="false">Δεν υπάρχει ακόμη πλήρης φόρτιση. Ξεκινήστε μία κάτω από 15% και αφήστε τον φορτιστή ώσπου να γεμίσει πραγματικά.</string>
     <string name="last_full_note">Μια πλήρης φόρτιση πού και πού κρατά ακριβές το ποσοστό. Μία φορά τον μήνα αρκεί.</string>
     <string name="tip_health_title">Πώς μετριέται η υγεία</string>
-    <string name="tip_health" formatted="false">Το BattNavo μετρά τα mAh που μπαίνουν όσο ανεβαίνει το ποσοστό. Οι μεγάλες φορτίσεις λένε περισσότερα, οπότε μετρούν μόνο όσες είναι 60% ή παραπάνω και το αποτέλεσμα είναι ο μέσος όρος των τελευταίων πέντε.</string>
+    <string name="tip_health">Το BattNavo μαθαίνει πόσο αξίζει κάθε ποσοστιαία μονάδα στο τηλέφωνό σας και τις αθροίζει. Οι μεγάλες φορτίσεις και οι πραγματικά πλήρεις μετρούν περισσότερο, ενώ οι παλιές και οι ασυνήθιστες μετρήσεις ξεθωριάζουν. Μια πλήρης φόρτιση πού και πού κάνει το αποτέλεσμα πιο ακριβές.</string>
     <string name="span_month">30 ημέρες</string>
     <string name="span_quarter">3 μήνες</string>
     <string name="span_year">1 έτος</string>
@@ -573,14 +571,26 @@
     <string name="widget_graph_text">Το τελευταίο 24ωρο</string>
     <string name="plug_network">Λειτουργεί μόνο στο δίκτυο Wi-Fi στο οποίο είστε όταν το ενεργοποιείτε.</string>
     <string name="skip_active">Αυτή τη φορά φορτίζει πάνω από το όριο</string>
+    <string name="gauge_says">Το τσιπ μέτρησης του τηλεφώνου σας δείχνει %1$s</string>
+    <string name="method_full">Διαβάστηκε απευθείας σε πραγματικά πλήρη φόρτιση</string>
+    <string name="method_level">Διαβάστηκε από τον μετρητή φόρτισης</string>
+    <string name="method_span">Μετρήθηκε σε αυτή τη συνεδρία</string>
+    <string name="loss_none">Καμία μετρήσιμη απώλεια μέχρι στιγμής.</string>
+    <string name="cycle_note">Ένας κύκλος είναι μια ολόκληρη μπαταρία φορτίου που μπαίνει και βγαίνει, όσες φορές κι αν συνδέσατε τον φορτιστή</string>
+    <string name="cycle_phone">Μετρημένοι από το τηλέφωνό σας από τότε που η μπαταρία ήταν καινούρια</string>
+    <string name="cycle_estimate">Εκτίμηση με βάση τις συνήθειές σας από %1$s</string>
+    <string name="cycle_wait">Το BattNavo μπορεί να το εκτιμήσει μετά από περίπου μία εβδομάδα.</string>
+    <string name="per_year">Κύκλοι τον χρόνο</string>
+    <string name="in_use_since">Τηλέφωνο σε χρήση από</string>
+    <string name="wear_extra">Η ζέστη, το κρύο ή η γρήγορη φόρτιση πρόσθεσαν %1$s</string>
 
     <plurals name="days_ago">
         <item quantity="one">Πριν από %1$d ημέρα</item>
         <item quantity="other">Πριν από %1$d ημέρες</item>
     </plurals>
     <plurals name="health_basis">
-        <item quantity="one">Βάσει %1$d φόρτισης και %2$s που μετρήθηκαν.</item>
-        <item quantity="other">Βάσει %1$d φορτίσεων και %2$s που μετρήθηκαν.</item>
+        <item quantity="one">Με βάση %1$d μέτρηση και %2$s φόρτισης.</item>
+        <item quantity="other">Με βάση %1$d μετρήσεις και %2$s φόρτισης.</item>
     </plurals>
     <plurals name="charges">
         <item quantity="one">%1$d φόρτιση</item>

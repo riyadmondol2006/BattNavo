@@ -11,6 +11,8 @@ import com.riyadm.BattNavo.core.ChargerStats
 import com.riyadm.BattNavo.core.ChargerTest
 import com.riyadm.BattNavo.core.Chargers
 import com.riyadm.BattNavo.core.CurrentSign
+import com.riyadm.BattNavo.core.CycleReport
+import com.riyadm.BattNavo.core.Cycles
 import com.riyadm.BattNavo.core.Health
 import com.riyadm.BattNavo.core.HealthSummary
 import com.riyadm.BattNavo.core.NightReport
@@ -21,6 +23,7 @@ import com.riyadm.BattNavo.monitor.Gadget
 import com.riyadm.BattNavo.monitor.Gadgets
 import com.riyadm.BattNavo.monitor.Log
 import com.riyadm.BattNavo.monitor.MonitorService
+import com.riyadm.BattNavo.monitor.SystemStatsReader
 import com.riyadm.BattNavo.update.Release
 import java.io.IOException
 import java.time.ZoneId
@@ -34,6 +37,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
@@ -55,8 +59,22 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     private val rules = app.settings.data.map { it.rules to it.dualCell }.distinctUntilChanged()
 
-    val health: StateFlow<HealthSummary?> = combine(app.dao.chargesFlow(), rules) { charges, (r, _) -> Health.summarize(charges, r) }
+    val health: StateFlow<HealthSummary?> = combine(app.dao.sessionsFlow(), rules) { all, (r, _) -> Health.summarize(all, r) }
         .flowOn(Dispatchers.Default).stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+
+    /** When this battery went into service: what the user said, what the phone knows, or a guess. */
+    fun inServiceSince(s: Settings): Long =
+        if (s.inUseSince > 0) s.inUseSince else app.reader.facts(s.dualCell).firstUsed ?: app.reader.setUpAround() ?: 0
+
+    val cycles: StateFlow<CycleReport?> = combine(app.dao.sessionsFlow(), app.settings.data, live.map { it?.now?.cycleCount }.distinctUntilChanged()) { all, s, count ->
+        Cycles.report(all, s.designMah.toDouble(), count, inServiceSince(s), s.batterySince, System.currentTimeMillis())
+    }.flowOn(Dispatchers.Default).stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+
+    /** Capacity learned by the phone's own fuel gauge, available after the adb grants for background activity. */
+    val gauge: Flow<Double?> = flow {
+        val design = app.settings.data.first().designMah
+        emit(SystemStatsReader.read(app)?.learnedMah?.takeIf { design == 0 || it / design in 0.3..1.3 })
+    }.flowOn(Dispatchers.IO)
 
     val dualCellHint: Flow<Boolean> = combine(app.dao.chargesFlow(), rules) { c, (r, dual) -> Health.looksDualCell(c, r.designMah, dual) }
 
@@ -184,7 +202,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         done(ok)
     }
 
-    fun exportSessions(uri: Uri, done: (Boolean) -> Unit) = fileJob(done) { app.backup.exportSessionsCsv(uri) }
+    fun exportSessions(uri: Uri, done: (Boolean) -> Unit) = fileJob(done) { app.backup.exportSessionsCsv(uri, (settings.value?.designMah ?: 0).toDouble()) }
     fun exportSamples(uri: Uri, done: (Boolean) -> Unit) = fileJob(done) { app.backup.exportSamplesCsv(uri) }
     fun writeBackup(uri: Uri, done: (Boolean) -> Unit) = fileJob(done) {
         val s = settings.value ?: Settings()

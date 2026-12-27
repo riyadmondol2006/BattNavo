@@ -218,10 +218,8 @@
     <string name="detect">Открий</string>
     <string name="capacity_time_title">Капацитет във времето</string>
     <string name="capacity_time_wait">Графиката се появява след две зачетени зареждания.</string>
-    <string name="legend_average">Средно от 5 зареждания</string>
     <string name="legend_trend">Тенденция</string>
     <string name="this_charge">Това зареждане</string>
-    <string name="average_of_5">Средно от 5</string>
     <string name="loss_year">Загуба на година</string>
     <string name="predicted_on">Очаквано на %1$s</string>
     <string name="open_session">Отваряне на зареждането</string>
@@ -234,7 +232,7 @@
     <string name="last_full_none" formatted="false">Още няма пълно зареждане. Започнете от под 15% и оставете зарядното, докато батерията е наистина пълна.</string>
     <string name="last_full_note">Пълно зареждане от време на време поддържа процента точен. Веднъж месечно стига.</string>
     <string name="tip_health_title">Как се измерва състоянието</string>
-    <string name="tip_health" formatted="false">BattNavo брои mAh, които влизат, докато процентът расте. Дългите зареждания казват повече от кратките, затова се броят само тези с 60% и повече, а резултатът е средното от последните пет.</string>
+    <string name="tip_health">BattNavo научава колко струва всеки отделен процент на вашия телефон и ги събира. Дългите и истинските пълни зареждания тежат най-много, а старите и странните отчитания постепенно избледняват. Пълно зареждане от време на време прави резултата по-точен.</string>
     <string name="span_month">30 дни</string>
     <string name="span_quarter">3 месеца</string>
     <string name="span_year">1 година</string>
@@ -573,14 +571,26 @@
     <string name="widget_graph_text">Последните 24 часа</string>
     <string name="plug_network">Работи само в Wi-Fi мрежата, към която сте свързани при включването.</string>
     <string name="skip_active">Този път зарежда над лимита</string>
+    <string name="gauge_says">Измервателният чип на самия телефон показва %1$s</string>
+    <string name="method_full">Отчетено директно при истинско пълно зареждане</string>
+    <string name="method_level">Отчетено от брояча на заряд</string>
+    <string name="method_span">Измерено по време на тази сесия</string>
+    <string name="loss_none">Засега няма забележима загуба.</string>
+    <string name="cycle_note">Един цикъл е цяла батерия заряд навътре и навън, колкото и пъти да сте включвали зарядното</string>
+    <string name="cycle_phone">Преброени от телефона, откакто батерията е нова</string>
+    <string name="cycle_estimate">Оценка според навиците ви от %1$s</string>
+    <string name="cycle_wait">BattNavo ще може да оцени това след около седмица.</string>
+    <string name="per_year">Цикли годишно</string>
+    <string name="in_use_since">Телефонът се ползва от</string>
+    <string name="wear_extra">Горещина, студ или бързо зареждане добавиха %1$s</string>
 
     <plurals name="days_ago">
         <item quantity="one">Преди %1$d ден</item>
         <item quantity="other">Преди %1$d дни</item>
     </plurals>
     <plurals name="health_basis">
-        <item quantity="one">Въз основа на %1$d зареждане и %2$s измерени.</item>
-        <item quantity="other">Въз основа на %1$d зареждания и %2$s измерени.</item>
+        <item quantity="one">Въз основа на %1$d измерване и %2$s заряд.</item>
+        <item quantity="other">Въз основа на %1$d измервания и %2$s заряд.</item>
     </plurals>
     <plurals name="charges">
         <item quantity="one">%1$d зареждане</item>
