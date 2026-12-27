@@ -24,6 +24,9 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         val repo = "riyadmondol2006/BattNavo"
         buildConfigField("String", "UPDATE_REPO", "\"$repo\"")
+        // GitHub's API allows 60 anonymous requests an hour per address, which whole neighbourhoods share.
+        // Plain downloads have no such limit, so every release carries this file; the API is the fallback.
+        buildConfigField("String", "UPDATE_FILE", "\"https://github.com/$repo/releases/latest/download/latest.json\"")
         buildConfigField("String", "UPDATE_API", "\"https://api.github.com/repos/$repo/releases/latest\"")
     }
 
@@ -49,7 +52,7 @@ android {
         debug {
             applicationIdSuffix = ".debug"
             // Lets the updater be tested against a local server: ./gradlew assembleDebug -PupdateApi=http://10.0.2.2:8000/latest.json
-            providers.gradleProperty("updateApi").orNull?.let { buildConfigField("String", "UPDATE_API", "\"$it\"") }
+            providers.gradleProperty("updateApi").orNull?.let { buildConfigField("String", "UPDATE_FILE", "\"$it\"") }
         }
     }
 

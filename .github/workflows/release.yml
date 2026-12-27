@@ -113,10 +113,16 @@ jobs:
           previous=$(git describe --tags --abbrev=0 --match 'v*' 2>/dev/null || true)
           git log --no-merges --format='- %s' "${previous:+$previous..}HEAD" | head -n 40 > notes.md
           [ -s notes.md ] || echo "- Maintenance build" > notes.md
+          # The app reads this file instead of GitHub's API, which allows only 60 requests an hour per address.
+          apk="BattNavo-1.0.$BUILD_NUMBER.apk"
+          page="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases"
+          jq -n --arg tag "$tag" --rawfile body notes.md --arg page "$page/tag/$tag" --arg name "$apk" --arg url "$page/download/$tag/$apk" \
+            --argjson size "$(stat -c %s "dist/$apk")" --arg digest "sha256:$(sha256sum "dist/$apk" | cut -d' ' -f1)" \
+            '{tag_name: $tag, body: $body, html_url: $page, assets: [{name: $name, size: $size, digest: $digest, browser_download_url: $url}]}' > dist/latest.json
           if gh release view "$tag" > /dev/null 2>&1; then
-            gh release upload "$tag" dist/*.apk --clobber
+            gh release upload "$tag" dist/*.apk dist/latest.json --clobber
           else
-            gh release create "$tag" dist/*.apk --title "BattNavo 1.0.$BUILD_NUMBER" --notes-file notes.md --target "$GITHUB_SHA"
+            gh release create "$tag" dist/*.apk dist/latest.json --title "BattNavo 1.0.$BUILD_NUMBER" --notes-file notes.md --target "$GITHUB_SHA"
           fi
           # Runs can finish out of order. The app updates to "latest", so that must be the highest version.
           newest=$(gh release list --limit 50 --exclude-drafts --exclude-pre-releases --json tagName --jq '.[].tagName' | sort -V | tail -n 1)

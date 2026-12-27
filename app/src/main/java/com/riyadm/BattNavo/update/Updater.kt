@@ -105,17 +105,19 @@ class Updater(private val app: App) {
         }
     }
 
-    private suspend fun fetch(): Release? = withContext(Dispatchers.IO) {
-        val c = open(BuildConfig.UPDATE_API)
+    /** Null means there is no release. */
+    private suspend fun fetch(): Release? = withContext(Dispatchers.IO) { fetch(BuildConfig.UPDATE_FILE) ?: fetch(BuildConfig.UPDATE_API) }
+
+    private fun fetch(url: String): Release? {
+        val c = open(url)
         try {
-            c.setRequestProperty("Accept", "application/vnd.github+json")
-            if (c.responseCode == 404) return@withContext null
+            if (c.responseCode == 404) return null
             if (c.responseCode != 200) throw IOException("HTTP ${c.responseCode}")
             val r = AppJson.decodeFromString(GhRelease.serializer(), c.inputStream.use { it.readBytes().decodeToString() })
             val apk = r.assets.firstOrNull { it.name.endsWith(".apk") }
-            if (r.draft || r.prerelease || apk == null) return@withContext null
+            if (r.draft || r.prerelease || apk == null) return null
             if (!BuildConfig.DEBUG && !apk.url.startsWith("https://")) throw IOException("Refusing an insecure download")
-            Release(r.tag.removePrefix("v"), r.body.orEmpty().trim(), r.page, apk.url, apk.size, apk.digest?.removePrefix("sha256:"))
+            return Release(r.tag.removePrefix("v"), r.body.orEmpty().trim(), r.page, apk.url, apk.size, apk.digest?.removePrefix("sha256:"))
         } finally {
             c.disconnect()
         }
@@ -300,7 +302,8 @@ class UpdateWorker(context: Context, params: WorkerParameters) : CoroutineWorker
         val app = applicationContext as App
         val s = app.settings.data.first()
         if (!s.checkUpdates) return Result.success()
-        val r = app.updater.check() ?: return Result.success()
+        val r = app.updater.check()
+        if (r == null) return if (app.updater.state.value is UpdateState.Failed && runAttemptCount < 3) Result.retry() else Result.success()
         if (r.version != s.skippedVersion) app.notifications.showUpdate(r)
         return Result.success()
     }
