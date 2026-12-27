@@ -293,6 +293,17 @@ class HealthTest {
         h.points.forEach { assertEquals(truth, it.capacityMah, truth * 0.02) }
     }
 
+    /** Recorded on a real Pixel 6 whose fuel gauge had learned 3942 mAh; the app had seen only this much of it. */
+    @Test fun firstReadingOfARealPhoneIsHonestAboutItsError() {
+        val steps = listOf(32.0, 36.0, 42.0)
+        val s = charge(76, 79, 4614.0).copy(
+            onMah = steps.sum(), counted = true, edgeLevel0 = 76, edgeMah0 = 0.0, edgeLevel1 = 79, edgeMah1 = steps.sum(), edgeCounter = 2952.0, tempMsSum = 32.0 * HOUR,
+        )
+        val r = Health.reading(s, HealthRules(4614.0), absolute = true)!!
+        assertEquals(Method.LEVEL, r.method)
+        assertTrue("${r.capacityMah} ± ${r.sigma}", abs(r.capacityMah / 3942.0 - 1) < r.sigma)
+    }
+
     @Test fun oldReadingsFade() {
         val list = (0..4).map { charge(5, 100, 4800.0, it) } + (300..304).map { charge(5, 100, 4300.0, it) }
         assertEquals(4300.0, Health.summarize(list, rules).capacityMah!!, 45.0)

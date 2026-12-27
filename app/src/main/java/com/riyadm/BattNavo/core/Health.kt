@@ -1,6 +1,7 @@
 package com.riyadm.BattNavo.core
 
 import kotlin.math.abs
+import kotlin.math.ceil
 import kotlin.math.exp
 import kotlin.math.sqrt
 
@@ -145,7 +146,8 @@ object Health {
         val l0 = s.edgeLevel0 ?: return emptyList()
         if (!s.counted) return emptyList()
         val moved = (s.edgeMah1 ?: 0.0) - (s.edgeMah0 ?: 0.0)
-        val shift = if (s.charging) 0.0 else 1.0
+        // Some phones cut the percentage off, others (the Pixel 6) round it, so take the middle of the two.
+        val shift = if (s.charging) -0.25 else 0.75
         return listOf(l0 + shift to if (s.charging) c1 - moved else c1 + moved, l1 + shift to c1)
     }
 
@@ -244,12 +246,15 @@ object Health {
         val meter = if (s.counted) 0.01 else 0.03
         fun noise(rounding: Double) = sqrt(rounding * rounding + meter * meter + cold * cold + 0.012 * 0.012)
         val hidden = if (scale.topKnown) 0.0 else 0.01
+        // Until the scale is learned, its bend is anyone's guess. A Pixel 6 read this way was 5 % low at 79 %.
+        val guess = GUESS + 0.12 * (1 - scale.known)
         val options = buildList {
             val full = s.fullCounter
             if (absolute && s.charging && s.fullTime != null && full != null) add(Reading(s, full, noise(0.0), 0.008, Method.FULL))
             anchors(s).lastOrNull()?.takeIf { absolute && it.first >= 50 }?.let { (level, counter) ->
-                val part = scale.between(0, level.toInt())
-                add(Reading(s, counter / part, noise(0.6 / level), 0.015 + hidden + GUESS * (1 - part), Method.LEVEL))
+                val slot = ceil(level).toInt()
+                val part = scale.between(0, slot) * level / slot
+                add(Reading(s, counter / part, noise(0.6 / level), 0.015 + hidden + guess * (1 - part), Method.LEVEL))
             }
             if (validity(s, r) == Validity.VALID) span(s)?.let { (even, pct) ->
                 val l0 = s.edgeLevel0
@@ -265,7 +270,7 @@ object Health {
                     else -> m1 - m0 to scale.between(l1 + 1, l0 + 1)
                 }
                 val rounding = (if (l0 != null) 0.4 else 0.9) / pct
-                if (part > 0.03) add(Reading(s, charge / part, noise(rounding), 0.015 + hidden + GUESS * (1 - maxOf(scale.known, part)), Method.SPAN))
+                if (part > 0.03) add(Reading(s, charge / part, noise(rounding), 0.015 + hidden + guess * (1 - maxOf(scale.known, part)), Method.SPAN))
             }
         }.filter {
             r.designMah <= 0 || (!r.ignoreHigh || it.capacityMah <= r.designMah * 1.25) && (!r.ignoreLow || it.capacityMah >= r.designMah * 0.60)
