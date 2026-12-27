@@ -15,6 +15,8 @@
 
 Download the APK from the [latest release](https://github.com/riyadmondol2006/BattNavo/releases/latest). Android 8 or newer. BattNavo then checks for new versions by itself and installs them when you agree.
 
+Google Play Protect may offer to scan BattNavo first. It does that for apps it has not seen before, and every new version is new to it.
+
 ## What it does
 
 **Measure**
@@ -51,7 +53,7 @@ The percentage on a phone is not the true charge. A Pixel 6 showed 75% while its
 - weighs every measurement by how exact it is and how old, and keeps odd ones from pulling the result,
 - shows a range instead of a bare number, and a trend only when the loss is larger than the noise.
 
-In a simulation of 45 combinations of phones and habits, the average error is 1.0%, down from 2.2% in version 1.0.3, and the true value was inside the shown range in 266 of 270 runs. You can run it yourself: `./gradlew testDebugUnitTest --tests '*HealthSimulationTest*'`.
+In a simulation of 45 combinations of phones and habits, the average error is 1.0%, down from 2.2% in version 1.0.3, and the true value was inside the shown range in all 270 runs. You can run it yourself: `./gradlew testDebugUnitTest --tests '*HealthSimulationTest*'`.
 
 Charge cycles come from the phone where it reports them. Elsewhere BattNavo counts full-battery equivalents of charge and estimates the time before it was installed from your habits.
 
@@ -63,6 +65,7 @@ Everything is measured and stored on your phone. BattNavo goes online for two th
 
 - An app cannot stop charging by itself on Android. That is why BattNavo reminds you, or switches off a smart plug.
 - Accuracy depends on the sensor in your phone. BattNavo detects its unit and direction, and you can correct both by hand under **Settings → Sensor check**.
+- When a phone stops at its own limit, such as 80%, BattNavo says so and does not count the wait as charging time.
 - Some phone makers stop background apps. BattNavo tells you when that happened and how to prevent it.
 - Translations were made by machine and have not been checked by native speakers. Corrections are welcome.
 
