@@ -216,7 +216,7 @@ fun BatteryFactsScreen(vm: MainViewModel, s: Settings, go: (String) -> Unit, bac
                             TableRow(stringResource(R.string.design), listOf(f.mah(s.designMah.toDouble().takeIf { it > 0 }))),
                             TableRow(stringResource(R.string.voltage), listOf(live?.let { f.volts(it.now.voltageMv) } ?: "–")),
                             TableRow(stringResource(R.string.temperature), listOf(live?.let { f.temp(it.now.tempC) } ?: "–")),
-                            TableRow(stringResource(R.string.cycles_seen), listOf(f.num(cycles, 1))),
+                            TableRow(stringResource(R.string.cycles_seen), listOf(f.num(cycles, if (cycles < 1) 2 else 1))),
                             TableRow(stringResource(R.string.raw_reading), listOf(live?.now?.rawCurrent?.toString() ?: "–")),
                         ),
                     )

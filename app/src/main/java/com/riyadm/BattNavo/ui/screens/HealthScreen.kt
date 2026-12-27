@@ -194,7 +194,7 @@ private fun CycleCard(vm: MainViewModel, s: Settings, c: CycleReport) {
         )
         Gap(12.dp)
         Stats {
-            Stat(stringResource(R.string.cycles_seen), f.num(c.seen, 1), style = Figures.small)
+            Stat(stringResource(R.string.cycles_seen), f.num(c.seen, if (c.seen < 1) 2 else 1), style = Figures.small)
             c.perDay?.let {
                 Stat(stringResource(R.string.per_day), f.num(it, 2), style = Figures.small)
                 Stat(stringResource(R.string.per_year), f.num(it * 365), style = Figures.small)
@@ -265,7 +265,7 @@ private fun CapacityChart(h: HealthSummary, s: Settings, go: (String) -> Unit) {
             h.trend?.takeIf { it.certain }?.let { tr -> add(Line(listOf(lo to tr.at(lo.toLong()), hi to tr.at(hi.toLong())), t.drain, dashed = true)) }
         }
         LineChart(
-            lines, lo, hi, { f.num(it) }, { f.date(it.toLong()) }, stringResource(R.string.capacity_time_title),
+            lines, lo, hi, { f.num(it) }, { f.moment(it.toLong(), (hi - lo).toLong()) }, stringResource(R.string.capacity_time_title),
             selectedX = sel.session.startTime.toDouble(), spoken = f.date(sel.session.startTime) + ", " + f.mah(sel.capacityMah),
             onPick = { x -> picked = points.minBy { abs(it.session.startTime - x) }.session.id },
         )
@@ -323,13 +323,14 @@ private fun WearChart(charges: List<Session>, designMah: Double) {
         }
         if (list.isEmpty()) return@Panel Muted(stringResource(R.string.wear_wait), Modifier.padding(top = 8.dp))
         val lo = list.first().first.startTime
-        val hi = maxOf(list.last().first.endTime, lo + 3_600_000)
+        val hi = maxOf(list.last().first.endTime, lo + 60_000)
         val sel = list.firstOrNull { it.first.id == picked } ?: list.last()
         val total = list.last().second
         val days = ((now - lo) / 86_400_000.0).coerceAtLeast(1.0)
+        val digits = if (total < 0.4) 2 else if (total < 4) 1 else 0
         LineChart(
             listOf(Line(listOf(lo.toDouble() to 0.0) + list.map { it.first.endTime.toDouble() to it.second }, t.drain, fill = true)),
-            lo.toDouble(), hi.toDouble(), { f.num(it, if (total < 4) 1 else 0) }, { f.date(it.toLong()) }, stringResource(R.string.wear_chart_title),
+            lo.toDouble(), hi.toDouble(), { f.num(it, digits) }, { f.moment(it.toLong(), hi - lo) }, stringResource(R.string.wear_chart_title),
             includeZero = true, selectedX = sel.first.endTime.toDouble(), spoken = f.date(sel.first.endTime) + ", " + f.cycles(sel.second), onPick = { x -> picked = list.minBy { abs(it.first.endTime - x) }.first.id },
         )
         Gap(12.dp)

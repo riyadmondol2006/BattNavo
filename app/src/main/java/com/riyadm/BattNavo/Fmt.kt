@@ -60,6 +60,8 @@ class Fmt(private val context: Context, private val tempUnit: TempUnit) {
     )
     fun date(ms: Long): String = Instant.ofEpochMilli(ms).atZone(ZoneId.systemDefault()).toLocalDate()
         .format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).withLocale(locale))
+    /** Label on a time axis: the date says nothing when the whole chart covers a day or two. */
+    fun moment(ms: Long, span: Long): String = if (span < 2 * 86_400_000L) time(ms) else date(ms)
     fun shortDate(ms: Long): String = DateUtils.formatDateTime(context, ms, DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_ABBREV_MONTH or DateUtils.FORMAT_NO_YEAR)
     fun clock(minutes: Int): String {
         val start = java.time.LocalDate.now().atStartOfDay(ZoneId.systemDefault()).plusMinutes(minutes.toLong())
